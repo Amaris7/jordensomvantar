@@ -1,0 +1,347 @@
+<!--HEAD-->
+<title>Klimatmodellerna – Jorden som väntar</title>
+<meta name="description" content="Bevakning av klimatmodellerna: CMIP7, TIPMIP och underlaget till IPCC:s sjunde rapport. Vem använder de nya modellerna och scenarierna, och vad visar de?">
+<style>
+/* Klimatmodellerna: hero med ett solfjäderdiagram av scenarier, lägesbild, vem som använder CMIP7 (filtrerbar tabell), tidslinje, studier. */
+main { padding-bottom: 40px }
+.hero { background: var(--hdr); color: var(--hdr-fg) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 56px); align-items: center; padding-block: clamp(40px, 4.5vw, 96px) }
+.hero .txt { display: grid; gap: 18px }
+.hero .eyebrow { color: var(--hdr-mark) }
+.hero .eyebrow a { color: inherit }
+.hero h1 { font: 400 clamp(2.2rem, 1.3rem + 2.8vw, 4.4rem)/1.04 var(--f-display); margin: 0; letter-spacing: -.01em }
+.hero .lead { font: italic 400 clamp(1.15rem, 1rem + .5vw, 1.6rem)/1.35 var(--f-display); color: #F2EEE6; margin: 0; max-width: 36ch }
+.hero p { margin: 0; color: var(--hdr-muted); font-size: clamp(1rem, .93rem + .25vw, 1.25rem); max-width: 56ch }
+.hero .meta { font-size: .88rem; color: #7E8694 }
+.chart #chart { width: 100%; min-height: 300px }
+.chart svg { display: block; overflow: visible }
+.chart svg text { font-family: var(--f-body) }
+.chart figcaption { font-size: .8rem; line-height: 1.45; color: #8A919E; margin-top: 10px; max-width: 70ch }
+.chart figcaption a { color: #A3AAB5 }
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px }
+nav.jump a { font: 500 .88rem var(--f-body); color: var(--hdr-fg); text-decoration: none; padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) }
+nav.jump a:hover { background: rgba(255,255,255,.08) }
+
+section.blk { padding-top: clamp(44px, 4.5vw, 72px); display: grid; gap: 24px; scroll-margin-top: 80px }
+.bhead { display: grid; gap: 8px; max-width: 780px }
+.bhead p { margin: 0; color: var(--muted) }
+h2 { font: 500 clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem)/1.12 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+h3 { font: 500 1.3rem/1.2 var(--f-display); margin: 0; text-wrap: balance }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px 26px; display: grid; gap: 12px; align-content: start; min-width: 0 }
+.panel p, .panel li { color: var(--muted) }
+.panel p { margin: 0 }
+.panel b { color: var(--fg) }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.src { font-size: .82rem; color: var(--muted) }
+.src a { color: var(--muted) }
+
+/* lägesbild */
+.lage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.lage .panel { border-top: 3px solid var(--kc) }
+.lage .k { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+
+/* användare */
+.counts { display: flex; flex-wrap: wrap; gap: 12px }
+.counts div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; display: grid; min-width: 150px; border-left: 4px solid var(--kc) }
+.counts b { font: 500 2rem/1.1 var(--f-display); font-variant-numeric: tabular-nums }
+.counts span { font-size: .85rem; color: var(--muted) }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.controls button { font: 500 .88rem var(--f-body); color: var(--fg); background: var(--surface); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 999px; padding: 7px 14px; cursor: pointer }
+.controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); box-shadow: none }
+.controls .count { margin-left: auto; font-size: .88rem; color: var(--muted) }
+.tblwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow) }
+table.u { border-collapse: collapse; width: 100%; font-size: .93rem; min-width: 820px }
+table.u th { text-align: left; font: 600 .7rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--accent); background: var(--surface-2); white-space: nowrap }
+table.u th:nth-child(5) { width: 36% }
+table.u td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+table.u td.n { font-weight: 600 }
+table.u td.n span { display: block; font-weight: 400; color: var(--muted); font-size: .85rem }
+table.u tr:last-child td { border-bottom: 0 }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .76rem/1.3 var(--f-body); padding: 3px 10px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap }
+.chip.s::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kc) }
+.chip.ny { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 600 }
+.chip.warn { background: var(--signal-soft); color: var(--signal); box-shadow: none }
+/* mobil: tabellen blir kort */
+@media (max-width: 760px) {
+  table.u, table.u tbody, table.u tr, table.u td { display: block; min-width: 0; width: 100% }
+  table.u thead { display: none }
+  table.u tr { padding: 14px 16px; border-bottom: 1px solid var(--line) }
+  table.u td { border: 0; padding: 3px 0 }
+  table.u td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; color: var(--muted); font-size: .8rem }
+}
+
+/* skillnader */
+.diffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px }
+
+/* tidslinje */
+.ms { list-style: none; margin: 0; padding: 0; display: grid; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 8px 0 }
+.ms li { display: grid; grid-template-columns: 118px 18px minmax(0, 1fr); gap: 0 14px; padding: 10px 24px; align-items: baseline }
+.ms .d { font: 500 .82rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; text-align: right }
+.ms .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--kc); align-self: center }
+.ms li.plan .dot { background: transparent; box-shadow: inset 0 0 0 2px var(--kc) }
+.ms li.plan .t { font-style: italic; color: var(--muted) }
+.ms li.now { padding-block: 4px }
+.ms li.now .t { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+.ms li.now .dot { height: 2px; width: 18px; border-radius: 2px; background: var(--accent) }
+.ms .t a { color: var(--muted); font-size: .82rem; margin-left: 6px }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .85rem; color: var(--muted) }
+.key span { display: inline-flex; align-items: center; gap: 8px }
+.key i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc) }
+
+/* studier */
+.studies { display: grid; gap: 14px }
+.study { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 22px; display: grid; gap: 8px; min-width: 0; scroll-margin-top: 90px; border-left: 4px solid var(--kc) }
+.study .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
+.study .who { font-weight: 600 }
+.study .src2 { color: var(--muted); font-size: .88rem }
+.study .ttl { font: italic 400 1.02rem/1.4 var(--f-display); color: var(--muted) }
+.study .ttl a { color: inherit }
+.study .fynd { margin: 0; max-width: 76ch }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .9rem; width: fit-content }
+details.more dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: .92rem }
+details.more dt { font: 600 .7rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px }
+details.more dd { margin: 0 }
+
+.explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0 }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr }
+  .lage, .explain { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .ms li { grid-template-columns: 14px minmax(0, 1fr); padding: 10px 16px }
+  .ms .d { grid-column: 2; text-align: left; order: -1 }
+  .ms .dot { grid-row: 1 / span 2; align-self: start; margin-top: 6px }
+  .study { padding: 16px }
+  details.more dl { grid-template-columns: 1fr; gap: 2px }
+  details.more dd { margin-bottom: 8px }
+  .controls .count { margin-left: 0; width: 100% }
+  .counts div { min-width: 0; flex: 1 1 40% }
+}
+</style>
+</head>
+<body>
+<!--SIDHUVUD-->
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="eyebrow">Bevakning · från <a href="../avsnitt/index.html#avsnitt-1">avsnitt 1 med Erik Kjellström</a></span>
+      <h1>Klimatmodellerna</h1>
+      <p class="lead">Så räknar forskarna fram framtidens klimat.</p>
+      <p>Klimatmodellerna är grunden för det mesta vi vet om framtiden, från IPCC:s rapporter till SMHI:s klimatscenarier för Sverige. Här följer vi den nya generationen modeller och scenarier i CMIP7, jämförelsen av tippunkter i TIPMIP och vägen fram till IPCC:s sjunde rapport.</p>
+      <div class="meta" id="meta"></div>
+      <nav class="jump" aria-label="På sidan"><a href="#lage">Läget</a><a href="#vem">Vem använder CMIP7?</a><a href="#tidslinje">Tidslinje</a><a href="#studier">Studierna</a><a href="#vad">Vad är CMIP?</a></nav>
+    </div>
+    <figure class="chart" style="margin:0">
+      <div id="chart"></div>
+      <figcaption id="chart-cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="blk" id="lage">
+    <div class="bhead"><span class="eyebrow">Lägesbild</span><h2>Var står det just nu?</h2></div>
+    <div class="lage" id="lagebild"></div>
+  </section>
+
+  <section class="blk" id="vem">
+    <div class="bhead"><span class="eyebrow">Användning</span><h2>Vem använder CMIP7?</h2>
+      <p>Modellcenter som kör de nya modellerna, och klimattjänster, forskare och andra som börjat använda de nya scenarierna och datan. SMHI finns med som jämförelse. Status gäller det vi har hittat belägg för.</p></div>
+    <div class="counts" id="counts"></div>
+    <div class="controls" id="ucontrols"></div>
+    <div class="tblwrap"><table class="u" id="utable"></table></div>
+  </section>
+
+  <section class="blk" id="nytt">
+    <div class="bhead"><span class="eyebrow">CMIP6 → CMIP7</span><h2>Vad är nytt?</h2></div>
+    <div class="diffs" id="diffs"></div>
+  </section>
+
+  <section class="blk" id="tidslinje">
+    <div class="bhead"><span class="eyebrow">Tidslinje</span><h2>Från modellkörningar till IPCC-rapport</h2>
+      <p>Det som har hänt och det som är planerat. Planerade händelser är kursiva och har en ofylld punkt.</p></div>
+    <div class="key" id="mkey"></div>
+    <ol class="ms" id="ms"></ol>
+  </section>
+
+  <section class="blk" id="studier">
+    <div class="bhead"><span class="eyebrow">Källor</span><h2>Studierna</h2>
+      <p>Viktiga publikationer om CMIP7, TIPMIP, tippunkter och klimatkänslighet, de senaste först. Varje studie är kontrollerad mot originalet.</p></div>
+    <div class="controls" id="scontrols"></div>
+    <div class="studies" id="slist"></div>
+  </section>
+
+  <section class="blk" id="vad">
+    <div class="bhead"><span class="eyebrow">Bakgrund</span><h2>Vad är CMIP och TIPMIP?</h2></div>
+    <div class="explain">
+      <div class="panel">
+        <h3>CMIP: samma experiment, många modeller</h3>
+        <p><b>CMIP</b> (Coupled Model Intercomparison Project) är ett samarbete där klimatmodellgrupper världen över kör sina modeller med samma förutsättningar: samma historiska utsläpp, samma framtidsscenarier och samma standardexperiment. Det gör det möjligt att jämföra modellerna och se hur säkra resultaten är.</p>
+        <p>Projektet drivs inom Världsklimatforskningsprogrammet (WCRP). Resultaten från varje omgång är ett av de viktigaste underlagen för IPCC. CMIP6 låg till grund för IPCC:s sjätte rapport 2021, och CMIP7 är nästa omgång.</p>
+        <p>Modellerna räknar fram <b>projektioner</b>, inte prognoser: vad som händer <i>om</i> utsläppen följer ett visst scenario.</p>
+      </div>
+      <div class="panel">
+        <h3>TIPMIP: jämförelse av tippunkter</h3>
+        <p><b>TIPMIP</b> (Tipping Point Modelling Intercomparison Project) gör samma sak för tippunkter: delar av klimatsystemet som kan förändras snabbt och svårt kan gå tillbaka när en gräns passeras, till exempel inlandsisar, AMOC och Amazonas regnskog. Modellerna körs med gemensamma experiment för att se var gränserna kan gå och hur säkra bedömningarna är.</p>
+        <h3 style="margin-top:6px">Från modell till Sverige</h3>
+        <p>Globala modeller har grov upplösning. För att säga något om Sverige skalas resultaten ned med regionala modeller, till exempel inom CORDEX. Det är så SMHI tar fram klimatscenarier för län och kommuner. Därför dröjer det ofta flera år innan en ny CMIP-omgång syns i nationella klimattjänster.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="om">
+    <div class="bhead"><span class="eyebrow">Metod</span><h2>Om bevakningen</h2></div>
+    <div class="panel" id="om-text"></div>
+  </section>
+</main>
+
+<!--SIDFOT-->
+<script>
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const M = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+const dTxt = d => { if (!d) return ""; const [y, mo, da] = String(d).split("-"); return da ? `${+da} ${M[+mo - 1]} ${y}` : mo ? `${M[+mo - 1]} ${y}` : y };
+const el = id => document.getElementById(id);
+const C = DATA.cmip7 || {}, T = DATA.tip || {};
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, "") } catch (e) { return "källa" } };
+const srcLink = u => u ? `<a href="${esc(u)}" rel="noopener">${esc(host(u))}</a>` : "";
+const today = DATA.idag;
+
+/* hero: CMIP7-scenarierna (median, MAGICC) och observerad temperatur (HadCRUT 5.2), °C över 1850–1900 */
+const SC = DATA.scenarier;
+const fmt1 = v => v.toLocaleString("sv-SE", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+function rita() {
+  const el = document.getElementById("chart"), W = Math.max(280, el.clientWidth);
+  const smal = W < 520, H = Math.round(Math.min(520, Math.max(300, W * (smal ? 0.95 : 0.7))));
+  const fs = smal ? 12 : 13;
+  // högermarginalen anpassas efter den längsta etiketten (mäts med samma typsnitt)
+  const ctx = (rita.c ||= document.createElement("canvas").getContext("2d"));
+  ctx.font = `600 ${fs}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const lblW = Math.max(...SC.map(s => ctx.measureText(`${fmt1(s.ar2100)} °C ${s.namn}`).width));
+  const m = {t: 30, r: Math.ceil(lblW) + 14, b: 30, l: smal ? 40 : 48};
+  const x0 = 1950, x1 = 2100, yMax = 3.8, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = y => m.l + (y - x0) / (x1 - x0) * pw, Y = v => m.t + (1 - v / yMax) * ph;
+  const path = (ar, vals) => ar.map((y, i) => `${i ? "L" : "M"}${X(y).toFixed(1)},${Y(vals[i]).toFixed(1)}`).join("");
+  let g = "";
+  // rutnät och y-axel
+  for (const v of [0, 1, 2, 3]) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222B3C"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#A3AAB5" font-size="${fs}">${v ? "+" + v : "0"} °C</text>`;
+  for (const v of [1.5, 2]) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#4A5366" stroke-dasharray="4 5"/><text x="${m.l + 6}" y="${Y(v) - 5}" fill="#8A919E" font-size="${fs - 1}">${fmt1(v)} °C</text>`;
+  for (const yr of [1950, 2000, 2050, 2100]) g += `<text x="${X(yr)}" y="${H - 8}" text-anchor="middle" fill="#A3AAB5" font-size="${fs}">${yr}</text>`;
+  g += `<text x="${m.l - (smal ? 34 : 42)}" y="${m.t - 14}" fill="#A3AAB5" font-size="${fs - 1}">${smal ? "°C jämfört med 1850–1900" : "Global uppvärmning, °C jämfört med 1850–1900"}</text>`;
+  const nu = DATA.observerat_sista + 1;
+  g += `<line x1="${X(nu)}" x2="${X(nu)}" y1="${m.t}" y2="${m.t + ph}" stroke="#323D52"/><text x="${X(nu) + 5}" y="${m.t + ph - 6}" fill="#8A919E" font-size="${fs - 1}">i dag</text>`;
+  // osäkerhetsband (33–67 %) för lägsta och högsta scenariot
+  for (const s of SC.filter(s => s.kod === "VL" || s.kod === "H")) {
+    const up = s.ar.map((y, i) => `${i ? "L" : "M"}${X(y).toFixed(1)},${Y(s.p67[i]).toFixed(1)}`).join("");
+    const dn = s.ar.slice().reverse().map((y, i) => `L${X(y).toFixed(1)},${Y(s.p33[s.ar.length - 1 - i]).toFixed(1)}`).join("");
+    g += `<path d="${up}${dn}Z" fill="${s.farg}" opacity=".16"/>`;
+  }
+  // observerat
+  const ob = DATA.observerat.filter(o => o[0] >= x0);
+  g += `<path d="${path(ob.map(o => o[0]), ob.map(o => o[1]))}" fill="none" stroke="#CDD2DA" stroke-width="1.6"/>`;
+  g += `<text x="${X(1952)}" y="${Y(1.3)}" fill="#CDD2DA" font-size="${fs - 1}" letter-spacing="1">OBSERVERAT</text>`;
+  // scenarierna
+  for (const s of SC.slice().reverse()) g += `<path d="${path(s.ar, s.median)}" fill="none" stroke="${s.farg}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  // etiketter till höger, flyttade så att de inte krockar
+  const gap = fs + 3; let pos = SC.map(s => ({s, y: Y(s.ar2100)}));
+  for (let i = 1; i < pos.length; i++) if (pos[i].y - pos[i - 1].y < gap) pos[i].y = pos[i - 1].y + gap;
+  const over = pos[pos.length - 1].y - (m.t + ph); if (over > 0) pos.forEach(p => p.y -= over);
+  for (const p of pos) g += `<text x="${m.l + pw + 8}" y="${(p.y + 4).toFixed(1)}" fill="${p.s.farg}" font-size="${fs}" class="lbl" data-kod="${p.s.kod}"><tspan font-weight="600">${fmt1(p.s.ar2100)} °C</tspan> ${p.s.namn}</text>`;
+  g += `<text x="${m.l + pw + 8}" y="${m.t - 14}" fill="#A3AAB5" font-size="${fs - 1}">År 2100</text>`;
+  const sammanf = SC.map(s => `${s.namn} ${fmt1(s.ar2100)} °C`).join(", ");
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Global uppvärmning jämfört med 1850–1900. Observerat till ${DATA.observerat_sista}: ${fmt1(DATA.observerat_senaste)} °C. CMIP7-scenarierna år 2100 (median): ${sammanf}.">${g}</svg>`;
+}
+document.getElementById("chart-cap").innerHTML = `Median för CMIP7:s sju huvudscenarier, beräknad med klimatemulatorn MAGICC. Skuggat: spannet där två tredjedelar av beräkningarna hamnar (33–67 %) för Mycket låg och Hög. Observerat: årsmedel till ${DATA.observerat_sista}. Källor: <a href="${esc(DATA.kallor.scenarier_url)}" rel="noopener">ScenarioMIP-CMIP7, IIASA</a> · <a href="${esc(DATA.kallor.observerat_url)}" rel="noopener">HadCRUT 5.2</a>.`;
+rita();
+new ResizeObserver(() => rita()).observe(document.getElementById("chart"));
+
+el("meta").textContent = `Senast genomgången ${dTxt(DATA.genomgang_datum)}`;
+
+/* lägesbild */
+el("lagebild").innerHTML = [
+  ["CMIP7", "var(--l5)", C.sammanfattning, null],
+  ["TIPMIP", "var(--l1)", T.tipmip?.status || T.tipmip?.vad, T.tipmip?.kalla],
+  ["IPCC:s sjunde rapport", "var(--l4)", T.ipcc_ar7?.status, T.ipcc_ar7?.kalla],
+].filter(x => x[2]).map(([k, c, t, u]) => `<div class="panel" style="--kc:${c}"><span class="k">${k}</span><p>${esc(t)}</p>${u ? `<span class="src">Källa: ${srcLink(u)}</span>` : ""}</div>`).join("");
+
+/* användare */
+const ST = {"publicerat": ["Data publicerad", "var(--l5)"], "körs": ["Körs", "var(--l4)"], "planerar": ["Planerar", "var(--l2)"], "använder ännu CMIP6": ["Använder ännu CMIP6", "var(--muted)"]};
+const st = s => ST[s] || [s, "var(--muted)"];
+const U = (C.anvandare || []).slice().sort((a, b) => Object.keys(ST).indexOf(a.status) - Object.keys(ST).indexOf(b.status) || a.namn.localeCompare(b.namn, "sv"));
+el("counts").innerHTML = Object.keys(ST).map(k => [k, U.filter(u => u.status === k).length]).filter(([, n]) => n).map(([k, n]) => `<div style="--kc:${st(k)[1]}"><b>${n}</b><span>${st(k)[0]}</span></div>`).join("");
+let ufilt = "alla";
+const TYPN = {"modellcenter": "Modellcenter", "klimattjänst": "Klimattjänster", "nedskalning": "Nedskalning", "effektforskning": "Effektforskning", "scenarier": "Scenarier", "finans": "Finans", "övrigt": "Övrigt"};
+function ucontrols() {
+  const typer = [...new Set(U.map(u => u.typ))];
+  el("ucontrols").innerHTML = [["alla", "Alla"], ...typer.map(t => [t, TYPN[t] || t])].map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === ufilt}">${esc(n)}</button>`).join("") + `<span class="count" id="ucount"></span>`;
+}
+el("ucontrols").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { ufilt = b.dataset.f; ucontrols(); urender() } };
+function urender() {
+  const L = U.filter(u => ufilt === "alla" || u.typ === ufilt);
+  el("ucount").textContent = `${L.length} av ${U.length}`;
+  el("utable").innerHTML = `<thead><tr><th>Vem</th><th>Typ</th><th>Modell eller produkt</th><th>Status</th><th>Vad</th><th>Källa</th></tr></thead><tbody>` +
+    L.map(u => `<tr><td class="n">${esc(u.namn)}<span>${esc(u.land)}</span></td><td data-l="Typ">${esc(TYPN[u.typ] || u.typ)}</td><td data-l="Modell">${esc(u.modell || "–")}</td>
+      <td><span class="chip s" style="--kc:${st(u.status)[1]}">${esc(st(u.status)[0])}</span>${u.verifierad === false ? ` <span class="chip warn">Ej verifierad</span>` : ""}</td>
+      <td>${esc(u.vad)}${u.datum ? ` <span class="src">(${esc(dTxt(u.datum))})</span>` : ""}</td><td class="src">${srcLink(u.kalla)}</td></tr>`).join("") + "</tbody>";
+}
+ucontrols(); urender();
+
+/* skillnader */
+el("diffs").innerHTML = (C.skillnader || []).map((d, i) => `<div class="panel"><h3>${esc(d.rubrik)}</h3><p>${esc(d.text)}</p>${d.kalla ? `<span class="src">Källa: ${srcLink(d.kalla)}</span>` : ""}</div>`).join("");
+
+/* tidslinje */
+const AMC = {cmip: ["CMIP7", "var(--l5)"], tipmip: ["TIPMIP", "var(--l1)"], tippunkter: ["Tippunkter", "var(--l2)"], ipcc: ["IPCC", "var(--l4)"], modeller: ["Modeller", "var(--l3)"]};
+const ms = [...(C.milstolpar || []).map(m => ({...m, amne: "cmip"})), ...(T.milstolpar || [])].filter(m => m.datum).sort((a, b) => a.datum.localeCompare(b.datum));
+const used = [...new Set(ms.map(m => m.amne))];
+el("mkey").innerHTML = used.map(a => `<span><i style="--kc:${(AMC[a] || AMC.modeller)[1]}"></i>${(AMC[a] || [a])[0]}</span>`).join("");
+let nowDone = false;
+el("ms").innerHTML = ms.map(m => { let pre = "";
+  if (!nowDone && m.datum > today) { nowDone = true; pre = `<li class="now"><span class="d"></span><span class="dot"></span><span class="t">I dag, ${dTxt(today)}</span></li>` }
+  const c = (AMC[m.amne] || AMC.modeller)[1];
+  return pre + `<li class="${m.plan || m.datum > today ? "plan" : ""}" style="--kc:${c}"><span class="d">${dTxt(m.datum)}</span><span class="dot"></span><span class="t">${esc(m.text)}${m.kalla ? ` <a href="${esc(m.kalla)}" rel="noopener">${esc(host(m.kalla))}</a>` : ""}</span></li>` }).join("") +
+  (nowDone ? "" : `<li class="now"><span class="d"></span><span class="dot"></span><span class="t">I dag, ${dTxt(today)}</span></li>`);
+
+/* studier */
+const S = [...(C.studier || []).map(s => ({...s, amne: s.amne || "cmip"})), ...(T.studier || [])];
+const AMN = {cmip: "CMIP7", tipmip: "TIPMIP", tippunkter: "Tippunkter", "klimatkänslighet": "Klimatkänslighet", ipcc: "IPCC"};
+const AMNC = {cmip: "var(--l5)", tipmip: "var(--l1)", tippunkter: "var(--l2)", "klimatkänslighet": "var(--l4)", ipcc: "var(--l4)"};
+let sfilt = "alla";
+function scontrols() {
+  const a = [...new Set(S.map(s => s.amne))];
+  el("scontrols").innerHTML = [["alla", "Alla"], ...(S.some(s => s.ny) ? [["ny", "Nya"]] : []), ...a.map(x => [x, AMN[x] || x])].map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === sfilt}">${esc(n)}</button>`).join("") + `<span class="count" id="scount"></span>`;
+}
+el("scontrols").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { sfilt = b.dataset.f; scontrols(); srender() } };
+const sk = s => s.datum || `${s.ar}-00-00`;
+function srender() {
+  const L = S.filter(s => sfilt === "alla" || (sfilt === "ny" ? s.ny : s.amne === sfilt)).sort((a, b) => sk(b).localeCompare(sk(a)));
+  el("scount").textContent = `${L.length} av ${S.length}`;
+  el("slist").innerHTML = L.map(s => { const link = s.doi ? `https://doi.org/${String(s.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}` : s.url;
+    return `<article class="study" id="${esc(s.id)}" style="--kc:${AMNC[s.amne] || "var(--muted)"}">
+      <div class="top"><span class="who">${esc(s.forfattare)}</span><span class="src2">${esc(s.tidskrift)}${s.datum ? ", " + dTxt(s.datum) : s.ar ? ", " + s.ar : ""}</span>
+        <span class="chip">${esc(AMN[s.amne] || s.amne)}</span>${s.ny ? `<span class="chip ny">Ny</span>` : ""}${s.typ === "preprint" ? `<span class="chip warn">Preprint, ej referentgranskad</span>` : ""}${s.verifierad === false ? `<span class="chip warn">Ej verifierad</span>` : ""}</div>
+      ${s.titel ? `<div class="ttl">${link ? `<a href="${esc(link)}" rel="noopener">${esc(s.titel)}</a>` : esc(s.titel)}</div>` : ""}
+      <p class="fynd">${esc(s.fynd)}</p>
+      <details class="more"><summary>Metod och osäkerhet</summary><dl>
+        <dt>Metod och omfattning</dt><dd>${esc(s.metod_omfang)}</dd><dt>Osäkerhet</dt><dd>${esc(s.osakerhet)}</dd>
+        ${link ? `<dt>Källa</dt><dd><a href="${esc(link)}" rel="noopener">${esc(s.doi ? "doi.org/" + String(s.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//, "") : link)}</a></dd>` : ""}</dl></details>
+    </article>` }).join("");
+}
+scontrols(); srender();
+
+/* om */
+const ev = [...(C.ej_verifierat || []), ...(T.ej_verifierat || [])];
+el("om-text").innerHTML = `
+  <p><b>Senast genomgången:</b> ${dTxt(DATA.genomgang_datum)}.</p>
+  <ul>
+    <li>Varje uppgift är kontrollerad mot en primärkälla: WCRP:s och CMIP:s egna sidor, modellcentrens sidor, IPCC, eller studien själv. Källan står vid varje rad.</li>
+    <li>Status för vem som använder CMIP7 bygger på vad organisationerna själva har publicerat. Att en grupp saknas betyder inte att den inte arbetar med CMIP7, bara att vi inte har hittat belägg.</li>
+    <li>Bevakningen hör till ${DATA.avsnitt ? `<a href="../avsnitt/index.html#avsnitt-${DATA.avsnitt.nr}">avsnitt ${DATA.avsnitt.nr} med ${esc(DATA.avsnitt.gast)}</a>` : "avsnitt 1"}, som handlar om klimatmodeller, scenarier och tippunkter.</li>
+  </ul>
+  ${ev.length ? `<p class="note"><b>Inte bekräftat ännu:</b> ${ev.map(esc).join(" ")}</p>` : ""}`;
+</script>
+</body>
+</html>

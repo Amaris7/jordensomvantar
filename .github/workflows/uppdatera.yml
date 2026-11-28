@@ -1,0 +1,77 @@
+# Jorden som väntar – kontroll och publicering.
+#
+# Vid varje push till main: bygg → validera → testa → publicera till GitHub Pages.
+# Varje måndag 06.00: hämtar dessutom Bergsstatens register på nytt (Gruvkartan) och sparar ändringarna.
+# Första dagen i månaden: kollar att alla externa länkar (källor) fortfarande fungerar.
+# Publiceringen stoppas om valideringen eller något test misslyckas.
+# Nya studier läggs INTE till automatiskt – det görs för hand (be Claude köra kontroller/nya_studier.py).
+name: Kontrollera och publicera
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 * * 1"   # måndagar: uppdatera Gruvkartan från registret
+    - cron: "0 6 1 * *"   # den 1:a varje månad: länkkontroll
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sajten
+  cancel-in-progress: false
+
+jobs:
+  bygg-och-testa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installera testverktyg
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Hämta registret och bygg Gruvkartan (måndagar)
+        if: github.event.schedule == '0 5 * * 1' || github.event_name == 'workflow_dispatch'
+        run: python gruvplaner/bygg.py
+
+      - name: Bygg sajten
+        run: python bygg.py
+
+      - name: Validera datan (med DOI-kontroll mot Crossref/DataCite)
+        run: python kontroller/validera.py --online
+
+      - name: Funktionstester, tidigare fel och tillgänglighet
+        run: python -m pytest tester/ -q
+
+      - name: Länkkontroll (månadsvis)
+        if: github.event.schedule == '0 6 1 * *'
+        run: python kontroller/externa_lankar.py
+
+      - name: Spara uppdaterad registerdata
+        if: github.event_name == 'schedule'
+        run: |
+          git config user.name "sajt-bot"
+          git config user.email "sajt-bot@users.noreply.github.com"
+          git add -A gruvkartan gruvplaner/data index.html avsnitt amoc klimatmodeller
+          git diff --cached --quiet || (git commit -m "Gruvkartan: registret uppdaterat $(date +%F)" && git push)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  publicera:
+    needs: bygg-och-testa
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

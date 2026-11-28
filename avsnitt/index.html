@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/bilder/ikon-64.png">
+<link rel="apple-touch-icon" href="../assets/bilder/ikon-180.png">
+<meta property="og:site_name" content="Jorden som väntar">
+<meta property="og:image" content="../assets/bilder/delningsbild.jpg">
+<script>try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<link rel="preload" href="../assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sajt.css">
+
+<title>Avsnitt – Jorden som väntar</title>
+<meta name="description" content="Alla avsnitt av Jorden som väntar, som video och ljudpodd.">
+<style>
+/* Avsnittssidan: mörkt sidhuvudband och en lista med avsnitten, nyast först. */
+main { padding-block: clamp(36px, 4vw, 64px) 40px }
+.phead { background: var(--hdr); color: var(--hdr-fg) }
+.phead .wrap { padding-block: clamp(40px, 4.5vw, 80px); display: grid; gap: 14px; position: relative }
+.phead .eyebrow { color: var(--hdr-mark) }
+.phead h1 { font: 400 clamp(2.1rem, 1.3rem + 2.6vw, 4rem)/1.06 var(--f-display); margin: 0 }
+.phead p { margin: 0; color: var(--hdr-muted); font-size: clamp(1rem, .92rem + .25vw, 1.25rem); max-width: 60ch }
+.eps { display: grid; gap: 22px }
+article.ep { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); box-shadow: var(--shadow); padding: 18px; align-items: center }
+article.ep img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); background: var(--hdr) }
+article.ep .body { display: grid; gap: 10px; padding-right: 10px }
+article.ep .nr { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+article.ep h3 { font: 500 1.5rem/1.15 var(--f-display); margin: 0; text-wrap: balance }
+article.ep .who { color: var(--fg); font-weight: 600; font-size: .95rem }
+article.ep .who span { color: var(--muted); font-weight: 400 }
+article.ep p { margin: 0; color: var(--muted); max-width: 68ch }
+.links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px }
+.links .btn { padding: 8px 14px; font-size: .88rem }
+a.follow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; padding: 8px 14px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent) }
+a.follow:hover { text-decoration: underline }
+article.ep { scroll-margin-top: 90px }
+article.ep:target { box-shadow: 0 0 0 2px var(--accent) }
+@media (max-width: 900px) {
+  article.ep { grid-template-columns: 1fr; gap: 16px }
+  article.ep .body { padding: 0 6px 8px }
+}
+@media (max-width: 640px) { article.ep { padding: 12px } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="logo" href="../index.html" aria-label="Jorden som väntar, startsidan">
+      <svg viewBox="0 0 38 26" aria-hidden="true" style="fill:var(--hdr)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1 4.5 H6 C9 4.5 9.5 0.8 12 0.8 C14.5 0.8 15 4.5 18 4.5 H37" stroke="#5AA8FF"/>
+        <path d="M1 9.5 H9 C12 9.5 12.5 5 15 5 C17.5 5 18 9.5 21 9.5 H37" stroke="#A9D4FF"/>
+        <path d="M1 14.5 H12 C15 14.5 15.5 9.6 18 9.6 C20.5 9.6 21 14.5 24 14.5 H37" stroke="#F2EEE6"/>
+        <path d="M1 19.5 H15 C18 19.5 18.5 14.4 21 14.4 C23.5 14.4 24 19.5 27 19.5 H37" stroke="#FFC266"/>
+        <path d="M1 24.5 H18 C21 24.5 21.5 18.8 24 18.8 C26.5 18.8 27 24.5 30 24.5 H37" stroke="#FF7A3D"/>
+      </svg>
+      <span>JORDEN SOM VÄNTAR</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Sajten">
+      <a href="../index.html" data-nav="start">Start</a>
+      <a href="../avsnitt/index.html" data-nav="avsnitt" aria-current="page">Avsnitt</a>
+      <a href="../gruvkartan/index.html" data-nav="gruvkartan">Gruvkartan</a>
+      <a href="../amoc/index.html" data-nav="amoc">AMOC</a>
+      <a href="../klimatmodeller/index.html" data-nav="klimatmodeller">Klimatmodellerna</a>
+    </nav>
+    <button class="theme" id="theme-btn" type="button" data-mode="auto" aria-label="Auto – byt färgtema">
+      <svg class="ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>
+      <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <span class="lbl" id="theme-lbl">Auto</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></g></svg>
+      <span class="mtxt">Meny</span>
+    </button>
+  </div>
+
+</header>
+<div class="phead"><div class="wrap">
+  <span class="eyebrow">Podden</span>
+  <h1>Avsnitt</h1>
+  <p>Samtal med forskare och journalister om det som händer med vår planet. Varje avsnitt finns som video med grafer och källor på YouTube, och som ljudpodd.</p>
+</div></div>
+<main class="wrap">
+  <div class="eps" id="eps"></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4>Jorden som väntar</h4>
+      <p>En podd där Samira Ariadad samtalar med forskare och journalister om det som händer med vår planet. Här på sajten följer vi ämnena vidare efter avsnitten.</p>
+    </div>
+    <div>
+      <h4>Sajten</h4>
+      <ul>
+        <li><a href="../avsnitt/index.html">Alla avsnitt</a></li>
+        <li><a href="../gruvkartan/index.html">Gruvkartan</a></li>
+        <li><a href="../amoc/index.html">AMOC-bevakningen</a></li>
+        <li><a href="../klimatmodeller/index.html">Klimatmodellerna</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt och stöd</h4>
+      <ul>
+        <li><a href="mailto:jordensomvantar@proton.me">jordensomvantar@proton.me</a></li>
+        <li><a href="https://www.patreon.com/cw/Jordensomvantar" rel="noopener">Stötta podden på Patreon</a></li>
+      </ul>
+    </div>
+    <p class="fine">© 2026 Jorden som väntar. Loggans linjer bygger på HadCRUT5, månadsvärden för global temperatur 1850–2024, från kallast (överst) till varmast (nederst). Typsnitt: Newsreader (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="../assets/sajt.js"></script>
+
+<script>
+const DATA = [{"nr":3,"titel":"670 ton malm för ett ton koppar – vem tjänar på gruvboomen?","gast":"Arne Müller","roll":"författare och frilansjournalist i Umeå","manad":"november 2026","bild":"assets/bilder/avsnitt3.jpg","text":"Sverige står inför en ny gruvboom. Är det den gröna omställningen som driver den, eller vinsterna? Vi pratar om sjunkande kopparhalter, Aitik och Pajala, lokalt motstånd som gjort skillnad, och om alternativen: återvinning, färre bilar och service nära människor.","amnen":["gruvkartan"],"lankar":{"youtube":"","spotify":"","apple":"","podbean":""}},{"nr":2,"titel":"Kan AMOC kollapsa? Atlantens stora havsströmmar","gast":"Ola Kalén","roll":"oceanograf vid SMHI","manad":"oktober 2026","bild":"assets/bilder/avsnitt2.jpg","text":"Vad är skillnaden mellan Golfströmmen och AMOC, hur mäts strömmarna och vad säger forskningen om försvagning och kollaps? Om kalla vintrar i Norden, ett tropiskt regnbälte som flyttar söderut och vad vi kan göra.","amnen":["amoc"],"lankar":{"youtube":"","spotify":"","apple":"","podbean":""}},{"nr":1,"titel":"Samtal med klimatforskaren Erik Kjellström","gast":"Erik Kjellström","roll":"professor i klimatologi vid SMHI","manad":"oktober 2026","bild":"assets/bilder/avsnitt1.jpg","text":"Om klimatmodeller och scenarier, varför Sverige blir varmare ungefär dubbelt så snabbt som jorden i genomsnitt, om nederbörd och tippunkter – och varför det finns hopp.","amnen":["klimatmodeller"],"lankar":{"youtube":"","spotify":"","apple":"","podbean":""}}];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const LNK = {youtube: "Se på YouTube", spotify: "Spotify", apple: "Apple Podcasts", podbean: "Lyssna"};
+const AMNE = {gruvkartan: ["../gruvkartan/index.html", "Följ gruvplanerna på Gruvkartan"], amoc: ["../amoc/index.html", "Följ AMOC-forskningen"], klimatmodeller: ["../klimatmodeller/index.html", "Följ klimatmodellerna"]};
+document.getElementById("eps").innerHTML = DATA.map(e => `
+  <article class="ep" id="avsnitt-${e.nr}">
+    <img src="../${esc(e.bild)}" alt="" loading="lazy" width="720" height="405">
+    <div class="body">
+      <span class="nr">Avsnitt ${e.nr} · ${esc(e.manad)}</span>
+      <h3>${esc(e.titel)}</h3>
+      <div class="who">${esc(e.gast)} <span>– ${esc(e.roll)}</span></div>
+      <p>${esc(e.text)}</p>
+      <div class="links">
+        ${Object.entries(e.lankar).filter(([, u]) => u).map(([k, u], i) => `<a class="btn ${i ? "line" : ""}" href="${esc(u)}" rel="noopener">${LNK[k]}</a>`).join("")}
+        ${e.amnen.map(a => `<a class="follow" href="${AMNE[a][0]}">${AMNE[a][1]} →</a>`).join("")}
+      </div>
+    </div>
+  </article>`).join("");
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

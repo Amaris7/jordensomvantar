@@ -1,0 +1,329 @@
+<!--HEAD-->
+<title>AMOC – Jorden som väntar</title>
+<meta name="description" content="Bevakning av forskningen om AMOC, Atlantens stora havsströmmar: vad studierna visar om försvagning och risken för kollaps, med osäkerheterna redovisade.">
+<style>
+/* AMOC-bevakningen: mörkt hero-band med en skiss av omvälvningen, lägesbild i kort, studierna som tidslinje med filter. */
+main { padding-bottom: 40px }
+.hero { background: var(--hdr); color: var(--hdr-fg) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding-block: 56px 60px }
+.hero .txt { display: grid; gap: 18px }
+.hero .eyebrow { color: var(--hdr-mark) }
+.hero .eyebrow a { color: inherit }
+.hero h1 { font: 400 clamp(2rem, 1.35rem + 2.4vw, 3.2rem)/1.07 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.hero p { margin: 0; color: var(--hdr-muted); font-size: 1.06rem; max-width: 56ch }
+.hero .meta { font-size: .88rem; color: #7E8694 }
+.chart #chart { width: 100%; min-height: 280px }
+.chart svg { display: block; overflow: visible }
+.chart svg text { font-family: var(--f-body) }
+.chart figcaption { font-size: .8rem; line-height: 1.45; color: #8A919E; margin-top: 10px; max-width: 70ch }
+.chart figcaption a { color: #A3AAB5 }
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px }
+nav.jump a { font: 500 .88rem var(--f-body); color: var(--hdr-fg); text-decoration: none; padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) }
+nav.jump a:hover { background: rgba(255,255,255,.08) }
+
+section.blk { padding-top: 60px; display: grid; gap: 24px; scroll-margin-top: 80px }
+.bhead { display: grid; gap: 8px; max-width: 760px }
+.bhead p { margin: 0; color: var(--muted) }
+h2 { font: 500 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1.12 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+h3 { font: 500 1.3rem/1.2 var(--f-display); margin: 0; text-wrap: balance }
+
+/* två saker att hålla isär */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); box-shadow: var(--shadow); overflow: hidden }
+.split > div { padding: 26px 28px; display: grid; gap: 10px; align-content: start }
+.split > div + div { border-left: 1px solid var(--line) }
+.split .lbl { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px }
+.split .lbl::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--kc) }
+.split .big { font: 500 1.7rem/1.15 var(--f-display) }
+.split p { margin: 0; color: var(--muted); max-width: 52ch }
+.split blockquote { margin: 4px 0 0; font: italic 400 1.1rem/1.45 var(--f-display); color: var(--fg); border-left: 3px solid var(--kc); padding-left: 14px }
+.split blockquote cite { display: block; font: normal 500 .82rem var(--f-body); color: var(--muted); margin-top: 6px }
+
+/* lägesbild */
+.lage { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px }
+.lage article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px 24px; display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--kc) }
+.lage p { margin: 0; color: var(--muted) }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px }
+.refs a { font: 500 .78rem var(--f-body); text-decoration: none; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong) }
+.refs a:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent) }
+
+/* studierna */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.controls button { font: 500 .88rem var(--f-body); color: var(--fg); background: var(--surface); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 999px; padding: 7px 14px; cursor: pointer }
+.controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); box-shadow: none }
+.controls .count { margin-left: auto; font-size: .88rem; color: var(--muted) }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .85rem; color: var(--muted) }
+.key span { display: inline-flex; align-items: center; gap: 8px }
+.key i { width: 22px; height: 4px; border-radius: 2px; background: var(--kc) }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative }
+.tl::before { content: ""; position: absolute; left: 86px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--l1), var(--l2), var(--l4), var(--l5)); opacity: .55; border-radius: 2px }
+.tl > li { display: grid; grid-template-columns: 70px 34px minmax(0, 1fr); align-items: start; padding-bottom: 18px }
+.tl .yr { font: 500 1.35rem/1.2 var(--f-display); font-variant-numeric: tabular-nums; text-align: right; padding-top: 18px; color: var(--muted) }
+.tl .node { width: 14px; height: 14px; border-radius: 50%; background: var(--kc); margin: 24px 0 0 3px; box-shadow: 0 0 0 4px var(--bg) }
+.study { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 22px; display: grid; gap: 8px; min-width: 0; scroll-margin-top: 90px }
+.study:target { box-shadow: 0 0 0 2px var(--accent) }
+.study .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
+.study .who { font-weight: 600 }
+.study .src { color: var(--muted); font-size: .88rem }
+.study .ttl { font: italic 400 1.02rem/1.4 var(--f-display); color: var(--muted) }
+.study .ttl a { color: inherit }
+.study .fynd { margin: 0; font-size: 1rem; max-width: 74ch }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .76rem/1.3 var(--f-body); padding: 3px 10px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap }
+.chip.r::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kc) }
+.chip.ny { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 600 }
+.chip.warn { background: var(--signal-soft); color: var(--signal); box-shadow: none }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .9rem; width: fit-content }
+details.more dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: .92rem }
+details.more dt { font: 600 .7rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px }
+details.more dd { margin: 0 }
+
+/* förklaring */
+.skiss { margin: 0 0 24px; max-width: 680px; background: #0B0F17; border: 1px solid #222B3C; border-radius: 12px; padding: 12px 12px 10px }
+.skiss svg { display: block; width: 100%; height: auto }
+.skiss svg text { font-family: var(--sans, system-ui, sans-serif); font-size: 12.5px }
+.skiss svg text.sm { font-size: 11px }
+.skiss figcaption { color: #A3AAB5; font-size: .8rem; margin: 6px 8px 0 }
+@media (max-width: 640px) {
+  .skiss { padding: 8px 6px 8px }
+  /* svg-texten skalas ner med bilden, så den görs större i bildens enheter för att vara läsbar (minst ca 11 px) */
+  .skiss svg text { font-size: 19px }
+  .skiss svg text.sm { font-size: 17px }
+}
+.explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px 26px; display: grid; gap: 12px; align-content: start }
+.panel p, .panel li { color: var(--muted) }
+.panel p { margin: 0 }
+.panel b { color: var(--fg) }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0 }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 36px 40px; gap: 24px }
+  .split { grid-template-columns: 1fr } .split > div + div { border-left: 0; border-top: 1px solid var(--line) }
+  .explain { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .tl::before { left: 7px }
+  .tl > li { grid-template-columns: 22px minmax(0, 1fr) }
+  .tl .yr { display: none }
+  .tl .node { margin: 22px 0 0 1px }
+  .study { padding: 16px 16px }
+  details.more dl { grid-template-columns: 1fr; gap: 2px }
+  details.more dd { margin-bottom: 8px }
+  .controls .count { margin-left: 0; width: 100% }
+}
+</style>
+</head>
+<body>
+<!--SIDHUVUD-->
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="eyebrow">Bevakning · från <a href="../avsnitt/index.html#avsnitt-2">avsnitt 2 med Ola Kalén</a></span>
+      <h1>Atlantens havsströmmar: försvagas de, och kan de kollapsa?</h1>
+      <p>AMOC är det stora system av havsströmmar som för varmt vatten norrut i Atlanten. Här följer vi forskningen: vad varje viktig studie faktiskt visar, hur den är gjord och vad den inte kan säga.</p>
+      <div class="meta" id="meta"></div>
+      <nav class="jump" aria-label="På sidan"><a href="#lage">Läget just nu</a><a href="#studier">Studierna</a><a href="#vad">Vad är AMOC?</a><a href="#om">Om bevakningen</a></nav>
+    </div>
+    <figure class="chart" style="margin:0">
+      <div id="chart"></div>
+      <figcaption id="chart-cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="blk" id="lage">
+    <div class="bhead"><span class="eyebrow">Lägesbild</span><h2>Var står forskningen just nu?</h2>
+      <p>En sammanfattning av studierna nedan. Klicka på en källa för att läsa vad studien visar.</p></div>
+    <div class="split">
+      <div style="--kc:#FF7A3D">
+        <span class="lbl">Försvagning</span>
+        <span class="big">Forskarna är i stort sett överens</span>
+        <p>Klimatmodellerna visar att AMOC försvagas när jorden blir varmare. IPCC bedömer det som mycket sannolikt under detta sekel.</p>
+        <blockquote>”Det råder inte så mycket tvivel om det.”<cite>Ola Kalén, oceanograf vid SMHI, i avsnitt 2</cite></blockquote>
+      </div>
+      <div style="--kc:#5AA8FF">
+        <span class="lbl">Kollaps</span>
+        <span class="big">Mycket osäkert, studierna pekar åt olika håll</span>
+        <p>Om och när AMOC kan passera en tippunkt är omstritt. Modellerna har svårt med bland annat havsis och smältvatten från Grönland, och mätserierna är korta.</p>
+      </div>
+    </div>
+    <div class="lage" id="lagebild"></div>
+  </section>
+
+  <section class="blk" id="studier">
+    <div class="bhead"><span class="eyebrow">Tidslinje</span><h2>Studierna</h2>
+      <p>De viktigaste studierna, de senaste först. Färgen visar åt vilket håll studien drar bedömningen av risken för en kollaps. Det är vår förenkling: läs alltid vad studien faktiskt visar och dess förbehåll.</p></div>
+    <div class="controls" id="controls"></div>
+    <div class="key" id="key"></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="blk" id="vad">
+    <div class="bhead"><span class="eyebrow">Bakgrund</span><h2>Vad är AMOC?</h2></div>
+    <figure class="skiss">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Förenklad skiss av AMOC: varmt ytvatten strömmar norrut, kyls av och sjunker vid Grönland, och kallt djupvatten strömmar söderut.">
+        <defs>
+          <linearGradient id="sk-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121826"/><stop offset="1" stop-color="#0B0F17"/></linearGradient>
+          <marker id="sk-aw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#FF7A3D"/></marker>
+          <marker id="sk-ac" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5AA8FF"/></marker>
+        </defs>
+        <rect x="20" y="60" width="520" height="240" rx="10" fill="url(#sk-sea)" stroke="#222B3C"/>
+        <line x1="20" y1="60" x2="540" y2="60" stroke="#323D52" stroke-width="1.5"/>
+        <path d="M455 60 L540 60 L540 300 L500 300 C480 230 470 150 455 60z" fill="#0F1420" opacity=".7"/>
+        <g fill="none" stroke-linecap="round" stroke-width="2.2">
+          <path d="M60 86 C 170 84, 300 84, 420 92 C 455 96, 478 110, 486 132" stroke="#FFC266"/>
+          <path d="M60 98 C 170 96, 300 96, 410 104 C 440 108, 460 120, 468 140" stroke="#FF9C4A" opacity=".85"/>
+          <path d="M60 110 C 170 108, 300 108, 400 116 C 428 120, 446 132, 452 148" stroke="#FF7A3D" opacity=".7" marker-end="url(#sk-aw)"/>
+          <path d="M482 150 C 486 190, 480 232, 450 254" stroke="#A9D4FF" stroke-dasharray="3 6"/>
+          <path d="M440 262 C 340 272, 200 272, 70 266" stroke="#5AA8FF" marker-end="url(#sk-ac)"/>
+          <path d="M440 276 C 340 286, 200 286, 70 280" stroke="#5AA8FF" opacity=".55"/>
+        </g>
+        <text class="sm" x="60" y="46" fill="#A3AAB5" letter-spacing="1.4">SÖDER</text>
+        <text class="sm" x="540" y="46" fill="#A3AAB5" letter-spacing="1.4" text-anchor="end">NORR · GRÖNLAND</text>
+        <text x="64" y="138" fill="#FFC266">Varmt, salt ytvatten strömmar norrut</text>
+        <text x="64" y="244" fill="#A9D4FF">Kallt djupvatten strömmar tillbaka söderut</text>
+        <text x="392" y="196" fill="#F2EEE6" text-anchor="end"><tspan x="392">kyls av, blir tyngre</tspan><tspan x="392" dy="1.25em">och sjunker</tspan></text>
+        <g transform="translate(526 64)"><path d="M0 0 v-10 M-4 -6 l4 -4 l4 4" stroke="#A9D4FF" stroke-width="1.6" fill="none" transform="rotate(180)"/></g>
+        <text class="sm" x="516" y="76" fill="#A9D4FF" text-anchor="end">smältvatten</text>
+      </svg>
+      <figcaption>Förenklad skiss, inte skalenlig.</figcaption>
+    </figure>
+    <div class="explain">
+      <div class="panel">
+        <h3>Ett transportband i Atlanten</h3>
+        <p><b>AMOC</b> står för Atlantic Meridional Overturning Circulation, på svenska den atlantiska meridionala omvälvningscirkulationen. Varmt och salt ytvatten strömmar norrut. I norra Atlanten och Nordiska haven kyls det av, blir tyngre och sjunker, och strömmar sedan tillbaka söderut på djupet.</p>
+        <p>Strömmarna för med sig värme norrut. Det är en av anledningarna till att Nordeuropa har ett mildare klimat än andra platser på samma breddgrad.</p>
+        <p><b>Golfströmmen är inte samma sak.</b> Den är en del av systemet men drivs till stor del av vindar, och den skulle finnas kvar även om AMOC kollapsade.</p>
+      </div>
+      <div class="panel">
+        <h3>Varför kan den försvagas?</h3>
+        <ul>
+          <li><b>Varmare ytvatten</b> blir lättare och sjunker sämre.</li>
+          <li><b>Sötvatten</b> från smältande is på Grönland och mer nederbörd gör ytvattnet mindre salt och därmed lättare.</li>
+          <li>Om ytvattnet inte längre sjunker kan cirkulationen bromsa in. Forskarna diskuterar om det finns en <b>tippunkt</b> där den förstärker sig själv och går över till ett svagt läge.</li>
+        </ul>
+        <h3 style="margin-top:6px">Hur mäts den?</h3>
+        <p>Sedan 2004 mäts AMOC kontinuerligt med instrument förankrade tvärs över Atlanten vid 26,5° N (RAPID). Senare har fler mätlinjer tillkommit, bland annat OSNAP längre norrut och SAMBA i södra Atlanten. Mätserierna är ännu för korta för att ensamma visa en långsiktig trend, så forskarna använder också indirekta mått, till exempel havsytans temperatur och spår i sediment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="om">
+    <div class="bhead"><span class="eyebrow">Metod</span><h2>Om bevakningen</h2></div>
+    <div class="panel" id="om-text"></div>
+  </section>
+</main>
+
+<!--SIDFOT-->
+<script>
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const M = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const dTxt = d => { if (!d) return ""; const [y, mo, da] = String(d).split("-"); return da ? `${+da} ${M[+mo - 1]} ${y}` : mo ? `${M[+mo - 1]} ${y}` : y };
+const el = id => document.getElementById(id);
+const S = DATA.studier, byId = Object.fromEntries(S.map(s => [s.id, s]));
+
+const RIKT = {
+  "oroande": {n: "Pekar mot högre risk", c: "var(--l5)"},
+  "lugnande": {n: "Pekar mot lägre risk", c: "var(--l1)"},
+  "blandat/metod": {n: "Blandat eller metodfråga", c: "var(--muted)"},
+};
+const rikt = r => RIKT[r] || RIKT["blandat/metod"];
+const TYP = {"observation": "Observationer", "modell": "Modeller", "paleo": "Paleoklimat", "statistisk analys": "Statistisk analys", "översikt": "Översikter", "rapport": "Rapporter", "preprint": "Preprint"};
+const TYP1 = {"observation": "Observationer", "modell": "Modellstudie", "paleo": "Paleoklimat", "statistisk analys": "Statistisk analys", "översikt": "Översikt", "rapport": "Rapport", "preprint": "Preprint"};
+const refName = s => `${s.forfattare} ${s.ar}`;
+
+el("meta").textContent = `${S.length} studier och rapporter · senast genomgången ${dTxt(DATA.genomgang_datum)}`;
+
+/* hero: RAPID-mätningarna av AMOC vid 26,5° N */
+const R = DATA.rapid;
+const f1 = v => v.toLocaleString("sv-SE", {minimumFractionDigits: 1, maximumFractionDigits: 1}).replace("-", "−");
+function rita() {
+  const el = document.getElementById("chart"), W = Math.max(280, el.clientWidth);
+  const smal = W < 520, H = Math.round(Math.min(460, Math.max(280, W * (smal ? 0.85 : 0.62))));
+  const fs = smal ? 12 : 13;
+  // förklaringen mäts med samma typsnitt och bryts till två rader om den inte får plats
+  const ctx = (rita.c ||= document.createElement("canvas").getContext("2d")); ctx.font = `${fs - 1}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const lg = [["#8A919E", "Månadsmedel", 1, ""], ["#5AA8FF", "12 månaders medel", 2.4, ""], ["#FF7A3D", "Linjär trend", 2, ' stroke-dasharray="5 4"']];
+  let lx = smal ? 6 : 46, ly = 34, lgSvg = "";
+  for (const [c, t, w, d] of lg) { const bw = 24 + ctx.measureText(t).width + 16;
+    if (lx + bw > W) { lx = smal ? 6 : 46; ly += 18 }
+    lgSvg += `<line x1="${lx}" x2="${lx + 18}" y1="${ly}" y2="${ly}" stroke="${c}" stroke-width="${w}"${d}/><text x="${lx + 24}" y="${ly + 4}" fill="${c === "#8A919E" ? "#A3AAB5" : c}" font-size="${fs - 1}">${t}</text>`; lx += bw }
+  const m = {t: ly + 18, r: 12, b: 30, l: smal ? 40 : 46};
+  const x0 = 2004, x1 = 2024.5, y0 = 5, y1 = 26, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = y => m.l + (y - x0) / (x1 - x0) * pw, Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * ph;
+  const linje = pts => pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  let g = "";
+  for (const v of [5, 10, 15, 20, 25]) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222B3C"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#A3AAB5" font-size="${fs}">${v}${v === 25 ? " Sv" : ""}</text>`;
+  for (const yr of (smal ? [2005, 2015, 2024] : [2005, 2010, 2015, 2020])) g += `<text x="${X(yr)}" y="${H - 8}" text-anchor="middle" fill="#A3AAB5" font-size="${fs}">${yr}</text>`;
+  g += `<text x="${m.l - (smal ? 34 : 40)}" y="14" fill="#A3AAB5" font-size="${fs - 1}">${smal ? "AMOC vid 26,5° N, Sv" : "AMOC vid 26,5° N, i sverdrup (Sv = miljoner m³ vatten per sekund)"}</text>`;
+  g += lgSvg;
+  g += `<path d="${linje(R.manad.map(r => [r[0] + (r[1] - 0.5) / 12, r[2]]))}" fill="none" stroke="#8A919E" stroke-width="1" opacity=".75"/>`;
+  g += `<path d="${linje(R.glidande12)}" fill="none" stroke="#5AA8FF" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g += `<path d="${linje(R.trend_linje)}" fill="none" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="7 5"/>`;
+  const tx = `Trend ${f1(R.trend_sv_per_decennium)} Sv per decennium`;
+  g += `<text x="${m.l + pw}" y="${Y(23.6)}" text-anchor="end" fill="#FF7A3D" font-size="${fs}" font-weight="600" id="trendtext">${tx}</text>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="AMOC mätt vid 26,5° N ${R.forsta.slice(0, 4)}–${R.sista.slice(0, 4)}: medel ${f1(R.medel)} Sv, linjär trend ${f1(R.trend_sv_per_decennium)} Sv per decennium.">${g}</svg>`;
+}
+document.getElementById("chart-cap").innerHTML = `Mätningar från RAPID-linjen tvärs över Atlanten, från Florida till Kanarieöarna, ${dTxt(R.forsta)} – ${dTxt(R.sista)}. Medel ${f1(R.medel)} Sv. Trenden är räknad på månadsmedlen. <a href="#${R.mccarthy.id}">McCarthy et al. 2025</a> anger för ${R.mccarthy.period} en försvagning på ${f1(-R.mccarthy.trend)} Sv per decennium (${f1(R.mccarthy.spann[0])}–${f1(R.mccarthy.spann[1])}) och att serien ännu är för kort för att skilja trenden från naturlig variation. Källa: <a href="${R.kalla_url}" rel="noopener">${R.kalla}</a>.`;
+rita();
+new ResizeObserver(() => rita()).observe(document.getElementById("chart"));
+
+/* lägesbild */
+const LC = ["var(--l5)", "var(--l4)", "var(--l1)", "var(--l2)", "var(--l3)"];
+el("lagebild").innerHTML = (DATA.lagesbild || []).map((l, i) => `<article style="--kc:${LC[i % LC.length]}">
+  <h3>${esc(l.rubrik)}</h3><p>${esc(l.text)}</p>
+  <div class="refs">${(l.kallor || []).filter(k => byId[k]).map(k => `<a href="#${k}">${esc(refName(byId[k]))}</a>`).join("")}</div></article>`).join("");
+
+/* studierna */
+let filt = "alla";
+const typer = [...new Set(S.map(s => s.typ))].filter(Boolean);
+function controls() {
+  const opts = [["alla", "Alla"], ...(S.some(s => s.ny) ? [["ny", "Nya sedan avsnittet"]] : []), ...typer.map(t => [t, TYP[t] || t])];
+  el("controls").innerHTML = opts.map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === filt}">${esc(n)}</button>`).join("") + `<span class="count" id="count"></span>`;
+}
+el("controls").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filt = b.dataset.f; controls(); render() };
+el("key").innerHTML = Object.values(RIKT).map(r => `<span><i style="--kc:${r.c}"></i>${r.n}</span>`).join("");
+const sortKey = s => s.datum || `${s.ar}-00-00`;
+function render() {
+  const L = S.filter(s => filt === "alla" || (filt === "ny" ? s.ny : s.typ === filt)).sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+  el("count").textContent = `${L.length} av ${S.length}`;
+  let last = null;
+  el("tl").innerHTML = L.map(s => { const r = rikt(s.riktning), yr = s.ar !== last ? s.ar : ""; last = s.ar;
+    const link = s.doi ? `https://doi.org/${s.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}` : s.url;
+    return `<li style="--kc:${r.c}"><span class="yr">${yr}</span><span class="node"></span>
+    <article class="study" id="${esc(s.id)}">
+      <div class="top"><span class="who">${esc(s.forfattare)}</span><span class="src">${esc(s.tidskrift)}${s.datum ? ", " + dTxt(s.datum) : ", " + s.ar}</span>
+        <span class="chip r" style="--kc:${r.c}">${r.n}</span><span class="chip">${esc(TYP1[s.typ] || s.typ)}</span>
+        ${s.ny ? `<span class="chip ny">Ny sedan avsnittet</span>` : ""}${s.verifierad === false ? `<span class="chip warn">Ej verifierad</span>` : ""}</div>
+      ${s.titel ? `<div class="ttl">${link ? `<a href="${esc(link)}" rel="noopener">${esc(s.titel)}</a>` : esc(s.titel)}</div>` : ""}
+      <p class="fynd">${esc(s.fynd)}</p>
+      <details class="more"><summary>Metod och osäkerhet</summary><dl>
+        <dt>Metod och omfattning</dt><dd>${esc(s.metod_omfang)}</dd>
+        <dt>Osäkerhet</dt><dd>${esc(s.osakerhet)}</dd>
+        ${link ? `<dt>Källa</dt><dd><a href="${esc(link)}" rel="noopener">${esc(s.doi ? "doi.org/" + s.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "") : link)}</a></dd>` : ""}
+      </dl></details>
+    </article></li>` }).join("");
+}
+controls(); render();
+if (location.hash && byId[location.hash.slice(1)]) setTimeout(() => { const t = el(location.hash.slice(1)); t?.scrollIntoView(); t?.querySelector("details")?.setAttribute("open", "") }, 30);
+addEventListener("hashchange", () => { const t = byId[location.hash.slice(1)] && el(location.hash.slice(1)); if (!t) { filt = "alla"; return } if (!t.isConnected || !document.contains(t)) { filt = "alla"; controls(); render() } el(location.hash.slice(1))?.querySelector("details")?.setAttribute("open", "") });
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1); if (byId[id] && !el(id)) { filt = "alla"; controls(); render() } });
+
+/* om */
+const ep = DATA.avsnitt;
+el("om-text").innerHTML = `
+  <p><b>Senast genomgången:</b> ${dTxt(DATA.genomgang_datum)}.</p>
+  <ul>
+    <li>Vi tar med referentgranskade studier och större rapporter som har betytt mycket för bedömningen av AMOC. Varje studie är kontrollerad mot originalet (sammanfattning eller förlagets sida), och sammanfattningen här skiljer på försvagning och kollaps, och på modeller och mätningar.</li>
+    <li>Preprints, alltså studier som ännu inte är granskade, tas bara med om de är mycket uppmärksammade, och märks då tydligt.</li>
+    <li>Färgen för riktning är en förenkling. En studie kan peka mot högre risk på ett sätt och vara osäker på ett annat. Läs metod och osäkerhet på varje studie.</li>
+    <li>Bevakningen startade med källorna till ${ep ? `<a href="../avsnitt/index.html#avsnitt-${ep.nr}">avsnitt ${ep.nr} med ${esc(ep.gast)}</a>` : "avsnittet om AMOC"}. Studier som kommit efter avsnittet är märkta <span class="chip ny">Ny sedan avsnittet</span>.</li>
+  </ul>
+  ${(DATA.ej_verifierat || []).length ? `<p class="note"><b>Inte bekräftat ännu:</b> ${DATA.ej_verifierat.map(esc).join(" ")}</p>` : ""}`;
+</script>
+</body>
+</html>

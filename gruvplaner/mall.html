@@ -1,0 +1,580 @@
+<!--HEAD-->
+<title>Gruvkartan – Jorden som väntar</title>
+<meta name="description" content="Gruvplaner i Sverige: alla platser med bearbetningskoncession eller ansökan, sökbart på län, mineral, fas och bolag.">
+<style>
+/* Gruvkartan. Färger och typsnitt kommer från ../assets/sajt.css (podcastens palett).
+   Faserna: varma färger = på väg mot gruva (ljusgult tidigt → rött byggs), blått = stoppat/överklagat, bläck = i drift, grått = vilande. */
+
+main { padding-block: 36px 88px }
+section.view { display: grid; gap: 32px }
+h2 { font: 500 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)/1.12 var(--f-display); letter-spacing: -.01em; margin: 0; text-wrap: balance }
+h3 { font: 500 1.2rem/1.25 var(--f-display); margin: 0; text-wrap: balance }
+p { margin: 0; max-width: 68ch }
+.vhead { display: grid; gap: 10px; max-width: 780px }
+.vhead p { color: var(--muted); font-size: 1.04rem }
+
+/* underflikar */
+nav.tabs { display: flex; flex-wrap: wrap; gap: 2px }
+/* flikväljare på smala skärmar: visar aktuell flik och fäller ut de andra (ingen sidledsscroll) */
+.tab-btn { display: none; align-items: center; justify-content: space-between; gap: 10px; width: 100%; font: 500 .98rem var(--f-body); color: var(--hdr-fg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 9px 12px; margin: 6px 0 8px; cursor: pointer }
+.tab-btn:focus-visible { outline: 2px solid var(--hdr-mark); outline-offset: 2px }
+.tab-btn .pre { color: var(--hdr-muted); font-weight: 400; margin-right: 6px }
+.tab-btn svg { width: 16px; height: 16px; flex: none; transition: transform .2s }
+.tab-btn[aria-expanded="true"] svg { transform: rotate(180deg) }
+@media (max-width: 760px) {
+  .subnav.har-meny .tab-btn { display: flex }
+  .subnav.har-meny .wrap { flex-direction: column; align-items: stretch; gap: 0 }
+  .subnav.har-meny nav.tabs { display: none; flex-direction: column; gap: 0; padding-bottom: 8px }
+  .subnav.har-meny.oppen nav.tabs { display: flex }
+  .subnav.har-meny nav.tabs a { padding: 12px; border-bottom: 0; border-radius: 8px; font-size: 1rem }
+  .subnav.har-meny nav.tabs a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--hdr-mark); border-radius: 0 8px 8px 0; background: rgba(255,255,255,.05) }
+}
+nav.tabs a { font: 600 .92rem var(--f-body); color: var(--hdr-muted); text-decoration: none; padding: 12px 14px 11px; border-bottom: 3px solid transparent; white-space: nowrap; border-radius: 8px 8px 0 0 }
+nav.tabs a:hover { color: var(--hdr-fg); background: rgba(255,255,255,.07) }
+nav.tabs a[aria-current="page"] { color: var(--hdr-fg); border-bottom-color: var(--hdr-mark) }
+nav.tabs a { padding: 10px 14px 9px; font-weight: 500 }
+nav.tabs a:focus-visible { outline: 2px solid var(--hdr-mark); outline-offset: -2px }
+
+/* gemensamt */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; box-shadow: var(--shadow); display: grid; gap: 16px; align-content: start; min-width: 0 }
+.panel .phead { display: grid; gap: 4px }
+.panel .phead p { color: var(--muted); font-size: .94rem }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .8rem/1.3 var(--f-body); padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap }
+.chip.fas { box-shadow: none; color: var(--fg); background: color-mix(in srgb, var(--fc) 18%, var(--surface)) }
+.chip.fas::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); flex: none }
+.chip.arne { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600 }
+.chip.ny { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 600 }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.swatch { width: 11px; height: 11px; border-radius: 50%; display: inline-block; background: var(--fc); flex: none }
+
+/* översikt */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: center; background: var(--hdr); color: var(--hdr-fg); border-radius: calc(var(--r) + 4px); padding: 44px }
+.hero .txt { display: grid; gap: 16px }
+.hero .eyebrow { color: var(--hdr-mark) }
+.hero h2 { font-weight: 400; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); line-height: 1.08 }
+.hero p { color: var(--hdr-muted); font-size: 1.06rem }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px }
+.strata { width: 100%; height: auto; max-width: 100% }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.facts div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 4px; align-content: start }
+.facts b { font: 500 2rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--accent) }
+.facts span { color: var(--muted); font-size: .88rem; line-height: 1.35; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word }
+.facts div { min-width: 0 }
+.ovgrid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start }
+.ovright { display: grid; gap: 24px; min-width: 0 }
+.bars { display: grid; gap: 2px }
+button.brow { all: unset; display: grid; grid-template-columns: minmax(150px, 44%) 1fr 36px; gap: 12px; align-items: center; font-size: .93rem; padding: 6px 8px; margin-inline: -8px; border-radius: 8px; cursor: pointer }
+button.brow:hover { background: var(--surface-2) }
+button.brow:focus-visible { outline: 2px solid var(--accent) }
+.brow .lbl { display: flex; align-items: center; gap: 8px; min-width: 0 }
+.brow .track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line) }
+.brow .fill { display: block; height: 100%; background: var(--fc); border-radius: 99px }
+.brow .v { font: 500 .85rem var(--f-mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--muted) }
+.events { display: grid; gap: 0; margin: 0; padding: 0; list-style: none }
+.events li { display: grid; grid-template-columns: 86px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: .93rem }
+.events li:last-child { border-bottom: 0 }
+.events .d { font: 500 .82rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px }
+.events button { all: unset; cursor: pointer; font-weight: 600; color: var(--fg) }
+.events button:hover { color: var(--accent); text-decoration: underline }
+.events button:focus-visible { outline: 2px solid var(--accent) }
+
+/* karta */
+.map { width: 100%; height: auto; display: block; max-width: 100% }
+.map .lan { fill: var(--land); stroke: var(--land-line); stroke-width: .7 }
+.map .lan.on { fill: color-mix(in srgb, var(--accent) 16%, var(--land)) }
+.map circle.dot { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; transition: opacity .2s }
+.map circle.dot.ej { fill: var(--surface) !important; stroke: var(--f-ejbedomd); stroke-width: 1.6 }
+.map circle.dot.ungefar { stroke-dasharray: 2 1.5; stroke: var(--fg); stroke-width: 1 }
+.map circle.dot.off { opacity: .1; pointer-events: none }
+.map circle.dot.sel { stroke: var(--fg); stroke-width: 2.4 }
+.map circle.ring { fill: none; stroke: var(--accent); stroke-width: 1.3; pointer-events: none }
+.map circle.ring.off { opacity: 0 }
+.map text { font: 500 9px var(--f-body); fill: var(--muted) }
+.maptip { position: fixed; z-index: 30; background: var(--fg); color: var(--bg); font: 500 .82rem var(--f-body); padding: 5px 9px; border-radius: 6px; pointer-events: none; white-space: nowrap }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: .8rem; color: var(--muted) }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.legend .ring-key { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--accent); display: inline-block }
+.legend .hollow { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--f-ejbedomd) }
+
+/* projektfliken */
+.filterpanel { gap: 18px }
+.fgrid { display: grid; grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end }
+.fgrid2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1fr; gap: 14px; align-items: end }
+label.f { display: grid; gap: 6px; font: 600 .72rem var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; min-width: 0 }
+.field { font: 400 .98rem var(--f-body); color: var(--fg); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 10px 12px; width: 100%; min-width: 0; text-transform: none; letter-spacing: 0 }
+.field:hover, .field:focus { border-color: var(--accent); outline: none }
+.field:focus { box-shadow: 0 0 0 3px var(--accent-soft) }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .93rem }
+.checks label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer }
+.checks input { accent-color: var(--accent); width: 17px; height: 17px }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; padding-top: 14px; border-top: 1px solid var(--line) }
+.count { font-weight: 600; font-variant-numeric: tabular-nums }
+button.reset { font: 600 .9rem var(--f-body); background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px }
+.ftoggle { display: none; font: 600 .95rem var(--f-body); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: var(--r-sm); padding: 10px 14px; cursor: pointer }
+.plist-wrap { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 24px; align-items: start }
+.mapcol { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 132px); display: grid; gap: 14px }
+.mapcol .panel { padding: 18px }
+.plist { display: grid; gap: 14px; min-width: 0 }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px 22px; display: grid; gap: 10px; min-width: 0; scroll-margin-top: 146px }
+.card.sel { box-shadow: 0 0 0 2px var(--accent) }
+.card .top { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap }
+.card h3 { font-size: 1.15rem }
+.card .meta { color: var(--muted); font-size: .92rem }
+.card .desc { font-size: .95rem; line-height: 1.6 }
+.card .konf { font-size: .9rem; color: var(--signal); background: var(--signal-soft); border-radius: 8px; padding: 8px 12px; max-width: none }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 20px; margin: 0; padding-top: 10px; border-top: 1px solid var(--line) }
+.kv dt { font: 600 .68rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.kv dd { margin: 2px 0 0; font-size: .92rem }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; width: fit-content }
+details.more[open] summary { margin-bottom: 10px }
+.tblwrap { overflow-x: auto }
+table.kt { border-collapse: collapse; width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums }
+table.kt th { text-align: left; font: 600 .68rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line-strong); white-space: nowrap }
+table.kt td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+table.kt td.n { white-space: nowrap }
+.tl { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: .9rem }
+.tl li { display: grid; grid-template-columns: 76px 1fr; gap: 10px }
+.tl .d { font: 500 .8rem var(--f-mono); color: var(--muted); padding-top: 2px }
+.tl li.plan { color: var(--muted); font-style: italic }
+.src { font-size: .82rem; color: var(--muted) }
+.empty { padding: 40px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r) }
+.morebtn { justify-self: center; font: 600 .95rem var(--f-body); background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--r-sm); padding: 11px 22px; cursor: pointer }
+
+/* Arnes lista */
+.atbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow) }
+table.at { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 760px }
+table.at th { text-align: left; font: 600 .7rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--accent); background: var(--surface-2) }
+table.at td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top }
+table.at tr.grp td { background: var(--surface-2); font: 600 .9rem var(--f-body); padding-block: 9px }
+table.at button { all: unset; cursor: pointer; font-weight: 600 }
+table.at button:hover { color: var(--accent); text-decoration: underline }
+table.at button:focus-visible { outline: 2px solid var(--accent) }
+.diff { font-size: .84rem; color: var(--signal) }
+
+/* processen */
+.steps { display: grid; gap: 0; counter-reset: st }
+.step { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line) }
+.step:last-child { border-bottom: 0 }
+.step .no { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 500 1.1rem var(--f-display); background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 3px var(--fc) }
+.step .body { display: grid; gap: 6px; min-width: 0 }
+.step .who { font-size: .86rem; color: var(--muted) }
+.step .n { font: 500 1.5rem var(--f-display); color: var(--fg); font-variant-numeric: tabular-nums; text-align: right }
+.step .n span { display: block; font: 500 .75rem var(--f-body); color: var(--muted) }
+.prose { display: grid; gap: 16px; max-width: 820px }
+.prose ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px }
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; padding: 30px 24px }
+  .hero .art { display: none }
+  .ovgrid, .plist-wrap { grid-template-columns: 1fr }
+  .mapcol { position: static }
+  .mapcol .map { max-height: 460px; width: auto; margin-inline: auto }
+  .fgrid { grid-template-columns: 1fr 1fr } .fgrid .q { grid-column: 1 / -1 }
+  .fgrid2 { grid-template-columns: 1fr 1fr }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 640px) {
+  main { padding-block: 24px 60px }
+  .map text { font-size: 12.5px }  /* kartan krymper på mobil, så stadsnamnen görs större i kartans enheter */
+  .panel { padding: 18px } .card { padding: 18px }
+  .ftoggle { display: inline-flex }
+  .morefilters:not(.open) { display: none }
+  .fgrid, .fgrid2 { grid-template-columns: 1fr }
+  button.brow { grid-template-columns: 1fr 36px; grid-template-areas: "l v" "t t"; gap: 6px 10px }
+  .brow .lbl { grid-area: l } .brow .track { grid-area: t } .brow .v { grid-area: v }
+  .step { grid-template-columns: 40px 1fr; } .step .n { grid-column: 2; text-align: left } .step .n span { display: inline; margin-left: 6px }
+  .events li { grid-template-columns: 72px 1fr }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+</head>
+<body>
+<!--SIDHUVUD-->
+  <div class="subnav"><div class="wrap">
+    <span class="sub-title">Gruvkartan</span>
+    <button class="tab-btn" id="tab-btn" type="button" aria-expanded="false" aria-controls="gk-tabs"><span><span class="pre">Gruvkartan:</span><span id="tab-cur">Översikt</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <nav class="tabs" id="gk-tabs" aria-label="Gruvkartans flikar">
+      <a href="#oversikt">Översikt</a>
+      <a href="#projekt">Alla projekt</a>
+      <a href="#arne">Arne Müllers 28</a>
+      <a href="#processen">Från fynd till gruva</a>
+      <a href="#om">Om datan</a>
+    </nav>
+  </div></div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-oversikt">
+  <div class="hero">
+    <div class="txt">
+      <span class="eyebrow">Gruvboomen i siffror och på karta · från avsnitt 3</span>
+      <h2>Var i Sverige planeras nya gruvor, och hur långt har planerna kommit?</h2>
+      <p>Här samlas alla platser där ett bolag har rätt att bryta, eller har sökt den rätten, enligt Bergsstatens register. Till det kommer de 28 gruvplaner som journalisten Arne Müller kartlagt i boken <i>Gruva – nya tider, stora konflikter</i> (2026), med hans beskrivning av läget.</p>
+      <div class="btns"><a class="btn" href="#projekt">Sök bland projekten</a><a class="btn ghost" href="#processen">Så blir en gruva till</a></div>
+    </div>
+    <svg class="art strata" viewBox="0 0 400 260" aria-hidden="true">
+      <path d="M0 70 C60 58 110 84 170 72 S290 50 400 66 L400 260 L0 260 Z" fill="#121826"/>
+      <path d="M0 112 C70 100 130 126 200 112 S320 94 400 108 L400 260 L0 260 Z" fill="#16203A"/>
+      <path d="M0 156 C80 146 150 170 220 158 S330 140 400 152 L400 260 L0 260 Z" fill="#1B2846"/>
+      <path d="M0 204 C90 194 160 214 240 204 S340 190 400 198 L400 260 L0 260 Z" fill="#213154"/>
+      <path d="M150 70 L150 236" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M262 60 L262 196" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="4 4"/>
+      <ellipse cx="150" cy="182" rx="26" ry="9" fill="#FF7A3D" fill-opacity=".85"/>
+      <ellipse cx="262" cy="134" rx="40" ry="11" fill="#FF7A3D" fill-opacity=".55"/>
+      <path d="M140 70 L150 52 L160 70" fill="#A9D4FF"/><path d="M252 60 L262 42 L272 60" fill="#A9D4FF"/>
+      <path d="M40 66 l14 -30 l14 30 M52 40 v-8" stroke="#A9D4FF" stroke-width="1.6" fill="none"/>
+      <path d="M318 58 c8 -12 22 -12 30 0" stroke="#A9D4FF" stroke-width="1.6" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="facts" id="facts"></div>
+
+  <div class="ovgrid">
+    <div class="panel">
+      <div class="phead"><h3>Karta</h3><p>Varje punkt är en plats. Klicka för att läsa mer.</p></div>
+      <svg class="map" id="map-ov" role="img" aria-label="Karta över Sverige med gruvplatser"></svg>
+      <div class="legend" id="legend-ov"></div>
+    </div>
+    <div class="ovright">
+      <div class="panel">
+        <div class="phead"><h3>Hur långt har planerna kommit?</h3><p>Antal platser per fas. Klicka på en fas för att se platserna.</p></div>
+        <div class="bars" id="phasebars"></div>
+      </div>
+      <div class="panel">
+        <div class="phead"><h3>Senaste händelser</h3><p>Beslut och ansökningar enligt registret och Arne Müllers bok.</p></div>
+        <ul class="events" id="events"></ul>
+      </div>
+      <div class="panel">
+        <div class="phead"><h3>Att hålla koll på</h3><p>Planerade starter, väntade beslut och koncessioner som löper ut.</p></div>
+        <ul class="events" id="upcoming"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-projekt" hidden>
+  <div class="vhead"><span class="eyebrow">Sök och filtrera</span><h2>Alla platser med koncession eller ansökan</h2>
+    <p>Filtrera på län, mineral, storlek, fas och bolag. Kartan och listan följer filtren.</p></div>
+  <div class="panel filterpanel">
+    <div class="fgrid">
+      <label class="f q">Sök<input class="field" id="f-q" type="search" placeholder="Plats, bolag, kommun eller mineral"></label>
+      <label class="f">Län<select class="field" id="f-lan"></select></label>
+      <label class="f">Mineral<select class="field" id="f-min"></select></label>
+      <label class="f">Fas<select class="field" id="f-fas"></select></label>
+    </div>
+    <button class="ftoggle" id="ftoggle" type="button" aria-expanded="false">Fler filter</button>
+    <div class="morefilters" id="morefilters">
+      <div class="fgrid2">
+        <label class="f">Bolag<select class="field" id="f-bolag"></select></label>
+        <label class="f">Malmmängd<select class="field" id="f-mt"></select></label>
+        <label class="f">Koncessionsyta<select class="field" id="f-ha"></select></label>
+        <label class="f">Sortera<select class="field" id="f-sort">
+          <option value="fas">Närmast gruvstart först</option><option value="namn">Namn A–Ö</option><option value="mt">Störst malmmängd</option><option value="ha">Störst yta</option><option value="nord">Norr till söder</option></select></label>
+      </div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="f-arne"> Bara Arne Müllers 28</label>
+      <label><input type="checkbox" id="f-drift" checked> Visa gruvor i drift</label>
+      <label><input type="checkbox" id="f-ej" checked> Visa platser där läget inte är bedömt</label>
+    </div>
+    <div class="bar"><span class="count" id="count"></span><button class="reset" id="reset" type="button">Rensa filter</button></div>
+  </div>
+  <div class="plist-wrap">
+    <div class="mapcol"><div class="panel"><svg class="map" id="map-p" role="img" aria-label="Karta över filtrerade platser"></svg><div class="legend" id="legend-p"></div></div></div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<section class="view" id="v-arne" hidden>
+  <div class="vhead"><span class="eyebrow">Gruva – nya tider, stora konflikter, bilaga 2</span><h2>Arne Müllers 28 planer på nya gruvor</h2>
+    <p>Arne Müller tog med projekt som har kommit så långt att de skulle kunna öppna inom tio år. Huvudkriteriet var en bearbetningskoncession eller en inlämnad ansökan om en. Han tog också med några projekt utan koncession som drivs framåt snabbt, och strök koncessioner där inget hänt på länge. Kalkbrotten på Gotland är inte med. Han skriver själv att listan bygger på bedömningar och att andra kan landa i både fler och färre projekt.</p></div>
+  <div class="facts" id="afacts"></div>
+  <div class="atbl"><table class="at" id="atable"></table></div>
+  <p class="note">Faserna bygger på bokens slutkorrektur (läget sommaren–hösten 2026), stämda mot SGU:s register. Där registret säger något annat än boken står det i rött.</p>
+</section>
+
+<section class="view" id="v-processen" hidden>
+  <div class="vhead"><span class="eyebrow">Tillståndsprocessen</span><h2>Från fynd till gruva</h2>
+    <p>En gruva i Sverige behöver flera tillstånd från olika myndigheter. Stegen nedan är de faser som används på sidan, i den ordning de brukar komma. Siffran till höger är hur många platser som ligger i varje fas just nu.</p></div>
+  <div class="panel"><div class="steps" id="steps"></div></div>
+  <div class="panel prose">
+    <h3>Vad betyder orden?</h3>
+    <ul>
+      <li><b>Undersökningstillstånd</b> ger rätt att leta efter mineral, till exempel att borra. Det ger ingen rätt att bryta.</li>
+      <li><b>Bearbetningskoncession</b> ger ett bolag ensamrätt att bryta en fyndighet i 25 år. Bergsstaten beslutar, men regeringen avgör om ärendet överklagas eller berör ett allmänt intresse, till exempel rennäring.</li>
+      <li><b>Miljötillstånd</b> enligt miljöbalken prövas av mark- och miljödomstolen. Det är ofta här det tar längst tid och där projekt stoppas.</li>
+      <li><b>Natura 2000-prövning</b> behövs när en gruva kan påverka ett skyddat naturområde. Sedan 2024 sker den i samband med miljöprövningen.</li>
+      <li><b>Markanvisning</b> bestämmer vilken mark bolaget får använda för till exempel vägar och sandmagasin.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view" id="v-om" hidden>
+  <div class="vhead"><span class="eyebrow">Källor och metod</span><h2>Om datan</h2></div>
+  <div class="panel prose" id="om"></div>
+</section>
+</main>
+<div class="maptip" id="tip" hidden></div>
+<!--SIDFOT-->
+
+<script>
+const DATA = /*DATA*/null;
+
+const FAS = {
+  drift:   {n: "I drift", o: 1},
+  bygg:    {n: "Byggs", o: 2},
+  klar:    {n: "Tillstånd klara, ingen start beslutad", o: 3},
+  konc:    {n: "Koncession, miljötillstånd saknas", o: 4},
+  overkl:  {n: "Koncession beviljad men överklagad", o: 5},
+  avslag:  {n: "Miljötillstånd avslaget, ny ansökan", o: 6},
+  ansokt:  {n: "Ansökan om koncession inlämnad", o: 7},
+  tidig:   {n: "Tidigt skede, ingen ansökan", o: 8},
+  vilande: {n: "Vilande eller möjlig återstart", o: 9},
+  ejbedomd:{n: "Koncession, läget inte bedömt", o: 10},
+};
+const SORT = ["bygg", "klar", "konc", "overkl", "avslag", "ansokt", "tidig", "vilande", "drift", "ejbedomd"];
+const PLANERAD = ["bygg", "klar", "konc", "overkl", "avslag", "ansokt", "tidig"];
+const MT = [["mstor", "Mycket stor (över 500 Mt)", m => m > 500], ["stor", "Stor (50–500 Mt)", m => m >= 50 && m <= 500], ["medel", "Medel (10–50 Mt)", m => m >= 10 && m < 50], ["liten", "Liten (under 10 Mt)", m => m < 10]];
+const HA = [["s", "Under 50 ha", h => h < 50], ["m", "50–200 ha", h => h >= 50 && h < 200], ["l", "200–500 ha", h => h >= 200 && h < 500], ["xl", "Över 500 ha", h => h >= 500]];
+const P = DATA.platser;
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fc = f => `--fc:var(--f-${f})`;
+const nf = new Intl.NumberFormat("sv-SE");
+const fmtMt = m => m >= 1000 ? (m / 1000).toLocaleString("sv-SE", {maximumFractionDigits: 1}) + " miljarder ton" : m < 1 ? nf.format(Math.round(m * 1e6)) + " ton" : nf.format(m) + " Mt";
+const lanKort = l => (l || "").replace(/s? län$/, "").replace(/ län$/, "");
+const fasChip = f => `<span class="chip fas" style="${fc(f)}">${FAS[f].n}</span>`;
+const dateTxt = d => { if (!d) return ""; const m = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]; const [y, mo, da] = d.split("-"); return da ? `${+da} ${m[+mo - 1]} ${y}` : mo ? `${m[+mo - 1]} ${y}` : y; };
+
+/* ---------- karta ---------- */
+const tip = document.getElementById("tip");
+const r = p => p.mt ? Math.max(4, Math.min(11, 3 + Math.log10(p.mt + 1) * 2.6)) : p.fas === "ejbedomd" ? 3.4 : 4.6;
+function drawMap(svg, onPick) {
+  svg.setAttribute("viewBox", "4 4 382 846");
+  const ns = "http://www.w3.org/2000/svg";
+  let h = DATA.lan.map(l => `<path class="lan" data-lan="${esc(l.namn)}" d="${l.d}"/>`).join("");
+  const order = [...P].sort((a, b) => FAS[b.fas].o - FAS[a.fas].o);
+  h += order.map(p => `<circle class="dot${p.fas === "ejbedomd" ? " ej" : ""}${p.ungefar ? " ungefar" : ""}" data-id="${p.id}" cx="${p.x}" cy="${p.y}" r="${r(p)}" style="fill:var(--f-${p.fas})"/>` +
+    (p.arne ? `<circle class="ring" data-ring="${p.id}" cx="${p.x}" cy="${p.y}" r="${r(p) + 2.6}"/>` : "")).join("");
+  const XY = (lat, lon) => [((lon - 10.6) * Math.cos(62.5 * Math.PI / 180) * 60), (69.3 - lat) * 60];
+  h += [["Kiruna", 67.856, 20.225], ["Luleå", 65.584, 22.155], ["Umeå", 63.826, 20.263], ["Östersund", 63.179, 14.636], ["Stockholm", 59.329, 18.069], ["Göteborg", 57.709, 11.974], ["Malmö", 55.605, 13.0]]
+    .map(([t, la, lo]) => { const [x, y] = XY(la, lo); return `<circle cx="${x}" cy="${y}" r="1.6" style="fill:var(--muted)"/><text x="${x + 4}" y="${y + 3}">${t}</text>` }).join("");
+  svg.innerHTML = h;
+  svg.addEventListener("click", e => { const id = e.target.dataset?.id; if (id) onPick(id) });
+  svg.addEventListener("mousemove", e => { const id = e.target.dataset?.id; if (!id) { tip.hidden = true; return }
+    const p = byId[id]; tip.textContent = `${p.namn} · ${FAS[p.fas].n}`; tip.hidden = false;
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px" });
+  svg.addEventListener("mouseleave", () => tip.hidden = true);
+}
+function legend(el) {
+  const used = new Set(P.map(p => p.fas));
+  el.innerHTML = Object.entries(FAS).filter(([k]) => used.has(k)).map(([k, v]) =>
+    `<span><i class="swatch${k === "ejbedomd" ? " hollow" : ""}" style="${fc(k)}"></i>${v.n}</span>`).join("") +
+    `<span><i class="ring-key"></i>Med i Arne Müllers 28</span><span class="muted">Större punkt = mer malm</span>`;
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ["oversikt", "projekt", "arne", "processen", "om"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "oversikt";
+  VIEWS.forEach(x => document.getElementById("v-" + x).hidden = x !== v);
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.getAttribute("href") === "#" + v) { a.setAttribute("aria-current", "page"); el("tab-cur").textContent = a.textContent } else a.removeAttribute("aria-current") });
+  flikmeny(false);
+}
+/* flikväljaren på smala skärmar */
+const subnav = document.querySelector(".subnav"), tabBtn = document.getElementById("tab-btn");
+subnav.classList.add("har-meny");
+function flikmeny(o) { subnav.classList.toggle("oppen", o); tabBtn.setAttribute("aria-expanded", o ? "true" : "false") }
+tabBtn.onclick = () => flikmeny(tabBtn.getAttribute("aria-expanded") !== "true");
+document.getElementById("gk-tabs").addEventListener("click", e => { if (e.target.closest("a")) flikmeny(false) });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && subnav.classList.contains("oppen")) { flikmeny(false); tabBtn.focus() } });
+document.addEventListener("click", e => { if (!subnav.contains(e.target)) flikmeny(false) });
+addEventListener("hashchange", () => { route(); scrollTo(0, 0) });
+
+/* ---------- översikt ---------- */
+function overview() {
+  const n = f => P.filter(p => f.includes(p.fas)).length;
+  const pending = P.filter(p => p.koncessioner.some(k => k.status === "Ansökt")).length;
+  const soon = P.flatMap(p => p.koncessioner.filter(k => k.giltig_till && k.giltig_till <= addYears(2))).length;
+  document.getElementById("facts").innerHTML = [
+    [P.length, "platser med koncession, ansökan eller i Arne Müllers lista"],
+    [n(["drift"]), "gruvor i drift"],
+    [n(PLANERAD), "planerade gruvor i någon fas, från tidigt skede till bygge"],
+    [DATA.antal_koncessioner, `bearbetningskoncessioner och ansökningar i registret (${dateTxt(DATA.sgu_export)})`]
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  const counts = Object.keys(FAS).map(k => [k, n([k])]).filter(x => x[1]);
+  const max = Math.max(...counts.map(x => x[1]));
+  document.getElementById("phasebars").innerHTML = counts.map(([k, c]) =>
+    `<button class="brow" data-fas="${k}" style="${fc(k)}"><span class="lbl"><i class="swatch" style="${fc(k)}"></i>${FAS[k].n}</span><span class="track"><span class="fill" style="width:${c / max * 100}%"></span></span><span class="v">${c}</span></button>`).join("");
+  document.getElementById("phasebars").onclick = e => { const b = e.target.closest("[data-fas]"); if (b) { resetFilters(); el("f-fas").value = b.dataset.fas; el("f-ej").checked = true; el("f-drift").checked = true; render(); location.hash = "projekt" } };
+  const ev = [];
+  P.forEach(p => (p.handelser || []).forEach(h => ev.push({...h, p})));
+  P.forEach(p => p.koncessioner.forEach(k => { if (k.status === "Ansökt") ev.push({datum: k.ansokt, text: `Ansökan om bearbetningskoncession (${k.namn}).`, p});
+    else if (k.beslut >= "2023") ev.push({datum: k.beslut, text: `Bearbetningskoncession beviljas (${k.namn})${k.status.includes("Överklagad") ? ", överklagad" : ""}.`, p}) }));
+  const seen = new Set();
+  const past = ev.filter(e => !e.plan && e.datum <= today()).sort((a, b) => b.datum.localeCompare(a.datum))
+    .filter(e => { const key = e.p.id + e.datum.slice(0, 7); if (seen.has(key)) return false; seen.add(key); return true }).slice(0, 9);
+  const evli = e => `<li><span class="d">${esc(e.datum.slice(0, 7))}</span><span><button data-go="${e.p.id}">${esc(e.p.namn)}</button> ${esc(e.text)}</span></li>`;
+  document.getElementById("events").innerHTML = past.map(evli).join("");
+  const up = ev.filter(e => e.plan || e.datum > today());
+  P.forEach(p => p.fas !== "drift" && p.koncessioner.forEach(k => { if (k.giltig_till && k.giltig_till <= addYears(2) && k.status !== "Ansökt") up.push({datum: k.giltig_till, text: `Koncession${p.koncessioner.filter(x => x.giltig_till?.slice(0, 4) === k.giltig_till.slice(0, 4)).length > 1 ? "er" : ""} löper ut ${k.giltig_till.slice(0, 4)} om ${p.koncessioner.filter(x => x.giltig_till?.slice(0, 4) === k.giltig_till.slice(0, 4)).length > 1 ? "de" : "den"} inte förlängs.`, p}) }));
+  const seenU = new Set();
+  document.getElementById("upcoming").innerHTML = up.sort((a, b) => a.datum.localeCompare(b.datum)).filter(e => { const k = e.p.id + e.datum.slice(0, 4); if (seenU.has(k)) return false; seenU.add(k); return true }).sort((a, b) => a.datum.localeCompare(b.datum)).slice(0, 8).map(evli).join("");
+  document.querySelectorAll("#events, #upcoming").forEach(u => u.onclick = e => { const b = e.target.closest("[data-go]"); if (b) openProject(b.dataset.go) });
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const addYears = y => { const d = new Date(); d.setFullYear(d.getFullYear() + y); return d.toISOString().slice(0, 10) };
+
+/* ---------- projektfliken ---------- */
+const el = id => document.getElementById(id);
+function opts(id, all, list) { el(id).innerHTML = `<option value="">${all}</option>` + list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("") }
+function setupFilters() {
+  const lan = [...new Set(P.map(p => p.lan).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
+  opts("f-lan", "Alla län", lan.map(l => [l, l]));
+  const min = [...new Set(P.flatMap(p => p.grupper))].filter(g => g !== "Övrigt").sort((a, b) => a.localeCompare(b, "sv"));
+  opts("f-min", "Alla mineral", [...min, "Övrigt"].map(m => [m, m]));
+  opts("f-fas", "Alla faser", [["planerad", "Alla planerade (ej i drift)"], ...Object.entries(FAS).filter(([k]) => P.some(p => p.fas === k)).map(([k, v]) => [k, v.n])]);
+  const bolag = [...new Set(P.map(p => p.bolag).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
+  opts("f-bolag", "Alla bolag", bolag.map(b => [b, `${b} (${P.filter(p => p.bolag === b).length})`]));
+  opts("f-mt", "Alla", [...MT.map(([v, t]) => [v, t]), ["okand", "Uppgift saknas"]]);
+  opts("f-ha", "Alla", HA.map(([v, t]) => [v, t]));
+  ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha", "f-sort", "f-arne", "f-drift", "f-ej"].forEach(id => el(id).addEventListener("input", () => { shown = 25; render() }));
+  el("reset").onclick = () => { resetFilters(); render() };
+  el("ftoggle").onclick = () => { const o = el("morefilters").classList.toggle("open"); el("ftoggle").setAttribute("aria-expanded", o) };
+}
+function resetFilters() { ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha"].forEach(i => el(i).value = ""); el("f-sort").value = "fas"; el("f-arne").checked = false; el("f-drift").checked = true; el("f-ej").checked = true; shown = 25 }
+function filtered() {
+  const q = el("f-q").value.trim().toLowerCase(), lan = el("f-lan").value, min = el("f-min").value, fas = el("f-fas").value, bolag = el("f-bolag").value, mt = el("f-mt").value, ha = el("f-ha").value;
+  let L = P.filter(p => {
+    if (q && ![p.namn, p.bolag, p.kommun, p.lan, ...(p.agare || []), ...p.mineral, ...p.grupper, ...p.koncessioner.map(k => k.namn)].join(" ").toLowerCase().includes(q)) return false;
+    if (lan && p.lan !== lan) return false;
+    if (min && !p.grupper.includes(min)) return false;
+    if (fas === "planerad" ? !PLANERAD.includes(p.fas) : fas && p.fas !== fas) return false;
+    if (bolag && p.bolag !== bolag) return false;
+    if (mt === "okand" ? p.mt : mt && !(p.mt && MT.find(x => x[0] === mt)[2](p.mt))) return false;
+    if (ha && !HA.find(x => x[0] === ha)[2](p.ha)) return false;
+    if (el("f-arne").checked && !p.arne) return false;
+    if (!el("f-drift").checked && p.fas === "drift" && fas !== "drift") return false;
+    if (!el("f-ej").checked && p.fas === "ejbedomd" && fas !== "ejbedomd") return false;
+    return true;
+  });
+  const s = el("f-sort").value;
+  const cmp = {fas: (a, b) => SORT.indexOf(a.fas) - SORT.indexOf(b.fas) || (b.arne ? 1 : 0) - (a.arne ? 1 : 0) || a.namn.localeCompare(b.namn, "sv"), namn: (a, b) => a.namn.localeCompare(b.namn, "sv"),
+    mt: (a, b) => (b.mt || -1) - (a.mt || -1), ha: (a, b) => b.ha - a.ha, nord: (a, b) => b.lat - a.lat}[s];
+  return L.sort(cmp);
+}
+let shown = 25, sel = null;
+function card(p) {
+  const kon = p.koncessioner;
+  const kt = kon.length ? `<div class="tblwrap"><table class="kt"><thead><tr><th>Koncession</th><th>Status</th><th>Beslut</th><th>Gäller till</th><th>Yta</th></tr></thead><tbody>${kon.map(k =>
+    `<tr><td>${esc(k.namn)}${k.ny ? ' <span class="chip ny">Ny</span>' : ""}</td><td>${esc(k.status)}</td><td class="n">${k.beslut || (k.ansokt ? "ansökt " + k.ansokt : "")}</td><td class="n">${k.giltig_till}</td><td class="n">${nf.format(k.ha)} ha</td></tr>`).join("")}</tbody></table></div>` :
+    `<p class="small muted">Ingen bearbetningskoncession eller ansökan i Bergsstatens register.${p.ungefar ? " Punkten på kartan visar ett ungefärligt läge." : ""}</p>`;
+  const hand = (p.handelser || []).length ? `<ul class="tl">${p.handelser.map(h => `<li class="${h.plan ? "plan" : ""}"><span class="d">${esc(h.datum.slice(0, 7))}</span><span>${esc(h.text)}</span></li>`).join("")}</ul>` : "";
+  const src = [...(p.kallor || []).map(k => typeof k === "string" ? esc(k) : `<a href="${esc(k.url)}" rel="noopener">${esc(k.titel)}</a>${k.datum ? " (" + dateTxt(k.datum) + ")" : ""}`), p.arne ? `Arne Müller, <i>Gruva – nya tider, stora konflikter</i> (2026), s. ${p.arne}` : "", kon.length ? `Bergsstatens register via SGU (${dateTxt(DATA.sgu_export)})` : ""].filter(Boolean).join(" · ");
+  return `<article class="card${sel === p.id ? " sel" : ""}" id="c-${p.id}">
+    <div class="top"><div style="display:grid;gap:3px;min-width:0"><h3>${esc(p.namn)}</h3><span class="meta">${esc(p.kommun)}${p.lan ? ", " + esc(p.lan) : ""}</span></div>
+      <div class="chips">${fasChip(p.fas)}${p.arne ? '<span class="chip arne">Arne Müllers 28</span>' : ""}${p.ny ? '<span class="chip ny">Ny koncession</span>' : ""}</div></div>
+    ${p.text ? `<p class="desc">${esc(p.text)}</p>` : `<p class="desc muted">Ingen bedömning av läget ännu. Uppgifterna nedan kommer från registret.</p>`}
+    ${p.konflikt ? `<p class="konf"><b>Konflikt:</b> ${esc(p.konflikt)}</p>` : ""}
+    <dl class="kv">
+      <div><dt>Bolag</dt><dd>${esc(p.bolag)}${p.agare?.length && p.agare[0] !== p.bolag ? `<br><span class="small muted">${esc(p.agare.join(", "))}</span>` : ""}</dd></div>
+      <div><dt>Huvudsakligen</dt><dd>${esc((p.huvud || p.grupper.filter(g => g !== "Övrigt").slice(0, 3)).join(", ") || "–")}</dd></div>
+      <div><dt>Malmmängd</dt><dd>${p.mt_text ? esc(p.mt_text) : '<span class="muted">Uppgift saknas</span>'}</dd></div>
+      <div><dt>Koncessionsyta</dt><dd>${p.ha ? nf.format(Math.round(p.ha)) + " ha" : "–"}</dd></div>
+    </dl>
+    <details class="more"><summary>Koncessioner, händelser och källor</summary>${kt}${hand}${p.mineral.length ? `<p class="small" style="margin-top:10px"><b>Mineral i koncessionen:</b> ${esc(p.mineral.join(", "))}</p>` : ""}<p class="src" style="margin-top:10px">Källa: ${src}</p></details>
+  </article>`;
+}
+function render() {
+  const L = filtered(), ids = new Set(L.map(p => p.id));
+  el("count").textContent = `${L.length} av ${P.length} platser`;
+  el("plist").innerHTML = L.length ? L.slice(0, shown).map(card).join("") + (L.length > shown ? `<button class="morebtn" id="more" type="button">Visa ${Math.min(25, L.length - shown)} till</button>` : "") :
+    `<div class="empty">Inga platser matchar filtren. <button class="reset" type="button" onclick="resetFilters();render()">Rensa filter</button></div>`;
+  if (el("more")) el("more").onclick = () => { shown += 25; render() };
+  const svg = el("map-p");
+  svg.querySelectorAll("circle.dot").forEach(c => { c.classList.toggle("off", !ids.has(c.dataset.id)); c.classList.toggle("sel", c.dataset.id === sel) });
+  svg.querySelectorAll("circle.ring").forEach(c => c.classList.toggle("off", !ids.has(c.dataset.ring)));
+  const lan = el("f-lan").value;
+  svg.querySelectorAll("path.lan").forEach(pth => pth.classList.toggle("on", !!lan && lan.startsWith(pth.dataset.lan)));
+}
+function openProject(id) {
+  const p = byId[id]; sel = id;
+  const L = filtered();
+  if (!L.some(x => x.id === id)) { resetFilters() }
+  const idx = filtered().findIndex(x => x.id === id); if (idx >= shown) shown = idx + 1;
+  render();
+  if (location.hash !== "#projekt") location.hash = "projekt";
+  setTimeout(() => { const c = el("c-" + id); if (c) { c.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); c.querySelector("details")?.setAttribute("open", "") } }, 30);
+}
+
+/* ---------- Arnes lista ---------- */
+function arne() {
+  const A = P.filter(p => p.arne);
+  const n = f => A.filter(p => f.includes(p.fas)).length;
+  el("afacts").innerHTML = [[new Set(A.map(p => p.arne_grupp || p.id)).size, "projekt i listan (Nunasvaara/Niska är ett projekt i boken men två platser här)"], [n(["bygg"]), "byggs nu"], [n(["klar"]), "har tillstånden klara men ingen beslutad start"], [n(["konc", "overkl"]), "har koncession men saknar miljötillstånd"]]
+    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  const groups = Object.keys(FAS).filter(k => A.some(p => p.fas === k));
+  const diff = {"liden": "Bokens fotnot citerar rubriken ”Statligt ja till indisk gruvdröm” (2025), men registret visar bara en ansökan om koncession (augusti 2025).", "nunasvaara-niska": "Boken säger beviljad. Registret anger att koncessionerna är överklagade.", "haggan": "Registret anger Vanadis Battery Metals AB (Aura Energys dotterbolag) som sökande och listar inte uran.", "per-geijer": "Boken anger inte tillståndsläget. Registret visar en ansökan om koncession (Luossavaara K nr 2, 2023)."};
+  el("atable").innerHTML = `<thead><tr><th>Projekt</th><th>Bolag</th><th>Metall</th><th>Län</th><th>Läge enligt boken</th><th>Sida</th></tr></thead><tbody>` +
+    groups.map(g => `<tr class="grp"><td colspan="6"><span class="chip fas" style="${fc(g)}">${FAS[g].n}</span> <span class="muted small">${A.filter(p => p.fas === g).length} st</span></td></tr>` +
+      A.filter(p => p.fas === g).sort((a, b) => a.namn.localeCompare(b.namn, "sv")).map(p =>
+        `<tr><td><button data-go="${p.id}">${esc(p.namn)}</button></td><td>${esc(p.bolag)}</td><td>${esc((p.huvud || []).join(", "))}</td><td>${esc(lanKort(p.lan))}</td><td>${esc((p.handelser || []).filter(h => !h.plan).slice(-1)[0]?.text || "")}${diff[p.id] ? `<div class="diff">${diff[p.id]}</div>` : ""}</td><td class="n">${p.arne}</td></tr>`).join("")).join("") + "</tbody>";
+  el("atable").onclick = e => { const b = e.target.closest("[data-go]"); if (b) openProject(b.dataset.go) };
+}
+
+/* ---------- processen ---------- */
+function steps() {
+  const S = [
+    ["tidig", "Prospektering och undersökning", "Bolaget letar och borrar med undersökningstillstånd från Bergsstaten.", "Bergsstaten"],
+    ["ansokt", "Ansökan om bearbetningskoncession", "Bolaget visar att fyndigheten går att bryta lönsamt och beskriver miljöpåverkan.", "Bergsstaten, ibland regeringen"],
+    ["konc", "Koncession beviljad", "Bolaget har ensamrätt att bryta, men får inte börja förrän miljötillstånd finns.", "Bergsstaten eller regeringen"],
+    ["overkl", "Överklagande", "Samebyar, markägare eller organisationer kan överklaga koncessionen.", "Regeringen eller domstol"],
+    ["avslag", "Miljöprövning (och ibland avslag)", "Mark- och miljödomstolen prövar påverkan på vatten, natur, renskötsel och boende.", "Mark- och miljödomstolen"],
+    ["klar", "Alla tillstånd klara", "Bolaget behöver fortfarande ett investeringsbeslut och finansiering.", "Bolaget"],
+    ["bygg", "Byggnation", "Gruva, anrikningsverk, vägar och sandmagasin byggs.", "Bolaget"],
+    ["drift", "Drift", "Malmen bryts. När gruvan stänger ska marken efterbehandlas.", "Bolaget, tillsyn av länsstyrelsen"],
+  ];
+  el("steps").innerHTML = S.map(([k, t, d, w], i) => `<div class="step" style="${fc(k)}"><span class="no">${i + 1}</span><div class="body"><h3>${t}</h3><p class="small">${d}</p><span class="who">Beslutar: ${w}</span></div>
+    <div class="n">${P.filter(p => p.fas === k).length}<span>platser</span></div></div>`).join("") +
+    `<p class="note">Därtill ${P.filter(p => p.fas === "vilande").length} vilande gruvor eller projekt och ${P.filter(p => p.fas === "ejbedomd").length} platser med koncession där läget inte är bedömt.</p>`;
+}
+
+/* ---------- om ---------- */
+function om() {
+  el("om").innerHTML = `
+  <p><b>Senast uppdaterad:</b> ${dateTxt(DATA.uppdaterad)}. Registret är exporterat av SGU ${dateTxt(DATA.sgu_export)}.</p>
+  <h3>Källor</h3>
+  <ul>
+    <li><b>Bergsstatens register över bearbetningskoncessioner</b>, öppna data från SGU (api.sgu.se, Mineralrättigheter). Härifrån kommer alla koncessioner och ansökningar, bolag, mineral, kommun, yta och datum. Koncessioner med samma platsnamn (till exempel Aitik K nr 1–5) är sammanslagna till en plats. Punkten på kartan är mitten av koncessionsområdena.</li>
+    <li><b>Arne Müller: <i>Gruva – nya tider, stora konflikter</i> (2026), bilaga 2.</b> Härifrån kommer de 28 projekten, beskrivningarna, malmmängderna och händelserna, med sidnummer på varje projekt. Läget gäller sommaren–hösten 2026.</li>
+    <li><b>Länsgränser</b> från öppna data (okfse/sweden-geojson), förenklade.</li>
+  </ul>
+  <h3>Så har faserna bestämts</h3>
+  <ul>
+    <li>För Arne Müllers 28 projekt bygger fasen på hans beskrivning, stämd mot registret. Där registret säger något annat står det på fliken Arne Müllers 28.</li>
+    <li>Gruvor i drift och vilande gruvor är kontrollerade mot bolagens rapporter, myndigheter och nyheter (november 2026). Källan står på varje plats.</li>
+    <li>För övriga platser visar sidan bara det registret säger: beviljad, överklagad eller ansökt. De står som <i>läget inte bedömt</i>. Många av dem är gamla gruvor eller fyndigheter som Boliden och andra bolag håller koncession på, utan kända planer.</li>
+  </ul>
+  <h3>Bra att veta</h3>
+  <ul>
+    <li>Projekt utan koncession eller ansökan finns bara med om de står i Arne Müllers lista. Deras läge på kartan är ungefärligt (streckad punkt).</li>
+    <li>Malmmängd anges som mineraltillgång eller planerad brytning enligt boken. Bolagens siffror är inte oberoende granskade.</li>
+    <li>Koncessionsyta säger hur stort område koncessionen gäller, inte hur stor gruvan blir. Sandmagasin och vägar kommer till i markanvisningen.</li>
+    <li>Kalkbrott, täkter och industrimineral som inte kräver bearbetningskoncession finns inte med.</li>
+  </ul>
+  <h3>Uppdatering</h3>
+  <p>Sidan byggs om med ett skript som hämtar registret på nytt. Nya koncessioner och ansökningar sedan förra uppdateringen märks med <span class="chip ny">Ny</span>. Bedömningar av läget och händelser läggs till för hand med källa.</p>
+  <p class="note">Gruvkartan görs av Samira Ariadad inom klimatpodden <a href="../index.html">Jorden som väntar</a>, i samband med <a href="../avsnitt/index.html#avsnitt-3">avsnitt 3 med Arne Müller</a>.</p>`;
+}
+
+drawMap(el("map-ov"), openProject); legend(el("legend-ov"));
+drawMap(el("map-p"), id => { sel = id; const i = filtered().findIndex(x => x.id === id); if (i >= shown) shown = i + 1; render(); const c = el("c-" + id); if (c) { c.scrollIntoView({block: "start", behavior: "smooth"}); c.querySelector("details")?.setAttribute("open", "") } });
+legend(el("legend-p"));
+overview(); setupFilters(); render(); arne(); steps(); om(); route();
+{ const dl = location.hash.match(/^#p=(.+)$/); if (dl && byId[dl[1]]) openProject(dl[1]); }
+</script>
+</body>
+</html>

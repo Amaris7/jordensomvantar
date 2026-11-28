@@ -1,0 +1,151 @@
+/* Jorden som väntar – gemensam stil för alla sidor.
+   Färger från podcastens palett: "Natt" (mörkt tema, huvudversion) och "Papper" (ljust tema).
+   Linjefärgerna går från kallt (blått) till varmt (orange/rött), som i loggan.
+   Typsnitt: Newsreader (rubriker, som loggan) + systemets sanserif (brödtext). */
+
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap }
+
+:root {
+  /* Papper */
+  --bg: #F1ECE2; --surface: #FBF8F2; --surface-2: #F5F0E6; --fg: #1A1F2B; --muted: #5D6370; --line: #E2DACB; --line-strong: #CCC2AF;
+  --accent: #A63A12; --accent-soft: #F8E6DC; --on-accent: #FFFFFF; --signal: #C21E3A; --signal-soft: #F7DDE0;
+  --cold: #1F5FA8; --cold-soft: #DCE6F1;
+  --hdr: #0B0F17; --hdr-2: #121826; --hdr-fg: #F4F1EA; --hdr-muted: #A3AAB5; --hdr-mark: #FF7A3D;
+  --land: #E7E0D1; --land-line: #CBC1AD; --sea: #F1ECE2;
+  /* faser i Gruvkartan: varmt = på väg mot gruva, kallt = stoppat, bläck = i drift */
+  --f-tidig: #DDB766; --f-ansokt: #C9741A; --f-konc: #D9481C; --f-klar: #C21E3A; --f-bygg: #7E1730;
+  --f-overkl: #1F5FA8; --f-avslag: #6F9BCF; --f-drift: #1A1F2B; --f-vilande: #8C9099; --f-ejbedomd: #BDB5A5;
+  --l1: #1F5FA8; --l2: #3E7CC0; --l3: #3A3A3A; --l4: #C9741A; --l5: #D9481C; --l6: #C21E3A;
+  --shadow: 0 1px 2px rgba(26, 31, 43, .05), 0 6px 20px rgba(26, 31, 43, .05);
+  --r: 14px; --r-sm: 10px;
+  --f-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-body: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --maxw: 1180px;
+  color-scheme: light;
+}
+@media (min-width: 1600px) { :root { --maxw: 1380px } }
+@media (min-width: 2100px) { :root { --maxw: 1600px } html { font-size: 112.5% } }
+@media (min-width: 2800px) { :root { --maxw: 1900px } html { font-size: 125% } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  /* Natt */
+  --bg: #0B0F17; --surface: #121826; --surface-2: #171F30; --fg: #F4F1EA; --muted: #A3AAB5; --line: #222B3C; --line-strong: #323D52;
+  --accent: #FF7A3D; --accent-soft: #3A1F13; --on-accent: #0B0F17; --signal: #FF3D57; --signal-soft: #3A1520;
+  --cold: #5AA8FF; --cold-soft: #13263F;
+  --hdr: #070A10; --hdr-2: #0F1420;
+  --land: #171F30; --land-line: #2C374C; --sea: #0B0F17;
+  --f-tidig: #FFE2A6; --f-ansokt: #FFC266; --f-konc: #FF9C4A; --f-klar: #FF7A3D; --f-bygg: #FF3D57;
+  --f-overkl: #5AA8FF; --f-avslag: #A9D4FF; --f-drift: #F4F1EA; --f-vilande: #7E8694; --f-ejbedomd: #4A5366;
+  --l1: #5AA8FF; --l2: #A9D4FF; --l3: #F2EEE6; --l4: #FFC266; --l5: #FF7A3D; --l6: #FF3D57;
+  --shadow: none; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0B0F17; --surface: #121826; --surface-2: #171F30; --fg: #F4F1EA; --muted: #A3AAB5; --line: #222B3C; --line-strong: #323D52;
+  --accent: #FF7A3D; --accent-soft: #3A1F13; --on-accent: #0B0F17; --signal: #FF3D57; --signal-soft: #3A1520;
+  --cold: #5AA8FF; --cold-soft: #13263F;
+  --hdr: #070A10; --hdr-2: #0F1420;
+  --land: #171F30; --land-line: #2C374C; --sea: #0B0F17;
+  --f-tidig: #FFE2A6; --f-ansokt: #FFC266; --f-konc: #FF9C4A; --f-klar: #FF7A3D; --f-bygg: #FF3D57;
+  --f-overkl: #5AA8FF; --f-avslag: #A9D4FF; --f-drift: #F4F1EA; --f-vilande: #7E8694; --f-ejbedomd: #4A5366;
+  --l1: #5AA8FF; --l2: #A9D4FF; --l3: #F2EEE6; --l4: #FFC266; --l5: #FF7A3D; --l6: #FF3D57;
+  --shadow: none; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 var(--f-body); -webkit-font-smoothing: antialiased }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--hdr) }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)) }
+a { color: var(--accent); text-underline-offset: 3px }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+img { max-width: 100%; display: block }
+
+/* ---------- sidhuvud (alltid "Natt", som loggan) ---------- */
+header.site { background: var(--hdr); color: var(--hdr-fg); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; border-bottom: 1px solid rgba(255,255,255,.06) }
+.site-bar { display: flex; align-items: center; gap: 12px clamp(14px, 2vw, 28px); min-height: 64px; padding-block: 8px }
+a.logo { flex: none }
+.theme { flex: none }
+a.logo { display: inline-flex; align-items: center; gap: 12px; color: var(--hdr-fg); text-decoration: none; white-space: nowrap }
+a.logo svg { width: 38px; height: 26px; flex: none }
+a.logo span { font: 500 1.02rem/1 var(--f-display); letter-spacing: .2em }
+nav.site-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-right: auto; min-width: 0; flex: 0 1 auto }
+nav.site-nav::-webkit-scrollbar { display: none }
+nav.site-nav a { font: 500 .93rem var(--f-body); color: var(--hdr-muted); text-decoration: none; padding: 8px 12px; border-radius: 8px; white-space: nowrap }
+nav.site-nav a:hover { color: var(--hdr-fg); background: rgba(255,255,255,.07) }
+nav.site-nav a[aria-current="page"] { color: var(--hdr-fg); box-shadow: inset 0 -2px 0 var(--hdr-mark); border-radius: 8px 8px 0 0 }
+nav.site-nav a:focus-visible { outline: 2px solid var(--hdr-mark); outline-offset: -2px }
+.theme { display: inline-flex; align-items: center; gap: 8px; font: 500 .85rem var(--f-body); color: var(--hdr-fg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 14px 6px 10px; cursor: pointer }
+.theme:hover { background: rgba(255,255,255,.14) }
+/* menyknapp: visas bara på smala skärmar, och bara när skriptet har startat (utan skript syns länkarna som vanligt) */
+.menu-btn { display: none; align-items: center; gap: 8px; flex: none; font: 500 .85rem var(--f-body); color: var(--hdr-fg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 14px 6px 10px; cursor: pointer }
+.menu-btn:hover { background: rgba(255,255,255,.14) }
+.menu-btn:focus-visible { outline: 2px solid var(--hdr-mark); outline-offset: 2px }
+.menu-btn svg { width: 18px; height: 18px }
+.menu-btn path { transition: transform .2s, opacity .2s; transform-origin: 12px 12px }
+.menu-btn[aria-expanded="true"] .m1 { transform: translateY(5px) rotate(45deg) }
+.menu-btn[aria-expanded="true"] .m2 { opacity: 0 }
+.menu-btn[aria-expanded="true"] .m3 { transform: translateY(-5px) rotate(-45deg) }
+@media (max-width: 900px) {
+  header.site.har-meny .menu-btn { display: inline-flex }
+  header.site.har-meny .theme { margin-left: auto }
+  header.site.har-meny .site-bar { flex-wrap: wrap }
+  header.site.har-meny .theme { margin-left: auto }
+}
+@media (max-width: 520px) {
+  /* bara ikonen, så att logga, temaknapp och meny ryms på en rad; texten finns kvar för skärmläsare */
+  .menu-btn { padding: 7px 9px }
+  .menu-btn .mtxt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+  .site-bar { gap: 6px 10px }
+}
+@media (max-width: 900px) {
+  header.site.har-meny nav.site-nav { display: none; order: 3; width: 100%; flex-direction: column; gap: 0; margin: 0; padding: 4px 0 10px; overflow: visible; border-top: 1px solid rgba(255,255,255,.08) }
+  header.site.har-meny.oppen nav.site-nav { display: flex }
+  header.site.har-meny nav.site-nav a { padding: 13px 12px; font-size: 1.02rem; border-radius: 8px }
+  header.site.har-meny nav.site-nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--hdr-mark); border-radius: 0 8px 8px 0; background: rgba(255,255,255,.05) }
+}
+.theme svg { width: 18px; height: 18px; display: none }
+.theme[data-mode="auto"] .ic-auto, .theme[data-mode="light"] .ic-light, .theme[data-mode="dark"] .ic-dark { display: block }
+/* underflikar (Gruvkartan) */
+.subnav { background: var(--hdr-2); border-top: 1px solid rgba(255,255,255,.06) }
+.subnav .wrap { display: flex; align-items: center; gap: 4px 18px }
+.subnav .sub-title { font: 500 1rem var(--f-display); color: var(--hdr-fg); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px }
+.subnav .sub-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hdr-mark) }
+
+/* ---------- sidfot ---------- */
+footer.site { background: var(--hdr); color: var(--hdr-muted); margin-top: 40px; font-size: .9rem }
+footer.site .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 28px; padding-block: 44px 40px }
+footer.site h4 { font: 500 .78rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--hdr-fg); margin: 0 0 10px }
+footer.site a { color: var(--hdr-fg) }
+footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+footer.site p { margin: 0 0 8px; max-width: 46ch }
+footer.site .fine { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; font-size: .8rem }
+
+/* ---------- gemensamma byggstenar ---------- */
+.eyebrow { font: 600 .72rem/1.4 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 .95rem var(--f-body); background: var(--hdr-mark); color: #0B0F17; border: 0; border-radius: var(--r-sm); padding: 11px 20px; cursor: pointer; text-decoration: none }
+.btn.ghost { background: transparent; color: var(--hdr-fg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.btn.line { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong) }
+.btn:hover { filter: brightness(1.08) }
+.btn.line:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); filter: none }
+.muted { color: var(--muted) } .small { font-size: .9rem }
+
+@media (max-width: 760px) {
+  footer.site .wrap { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  .site-bar { gap: 6px 12px; min-height: 0; padding-block: 10px 4px; flex-wrap: wrap }
+  a.logo span { font-size: .9rem; letter-spacing: .16em }
+  .theme .lbl { display: none } .theme { padding: 6px 9px; margin-left: auto }
+  .subnav .sub-title { display: none }
+}
+/* minsta skärmarna: mindre logga så att logga, temaknapp och meny ryms på en rad (ska ligga efter 640-regeln) */
+@media (max-width: 400px) {
+  a.logo { gap: 9px } a.logo svg { width: 32px; height: 22px }
+  a.logo span { font-size: .8rem; letter-spacing: .09em }
+  .theme { padding: 6px 8px }
+}
+@media (max-width: 350px) {
+  a.logo svg { width: 28px; height: 19px } a.logo span { font-size: .74rem; letter-spacing: .05em }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }

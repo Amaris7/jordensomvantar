@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/bilder/ikon-64.png">
+<link rel="apple-touch-icon" href="../assets/bilder/ikon-180.png">
+<meta property="og:site_name" content="Jorden som väntar">
+<meta property="og:image" content="../assets/bilder/delningsbild.jpg">
+<script>try { var t = localStorage.getItem("tema"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<link rel="preload" href="../assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sajt.css">
+
+<title>AMOC – Jorden som väntar</title>
+<meta name="description" content="Bevakning av forskningen om AMOC, Atlantens stora havsströmmar: vad studierna visar om försvagning och risken för kollaps, med osäkerheterna redovisade.">
+<style>
+/* AMOC-bevakningen: mörkt hero-band med en skiss av omvälvningen, lägesbild i kort, studierna som tidslinje med filter. */
+main { padding-bottom: 40px }
+.hero { background: var(--hdr); color: var(--hdr-fg) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding-block: 56px 60px }
+.hero .txt { display: grid; gap: 18px }
+.hero .eyebrow { color: var(--hdr-mark) }
+.hero .eyebrow a { color: inherit }
+.hero h1 { font: 400 clamp(2rem, 1.35rem + 2.4vw, 3.2rem)/1.07 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.hero p { margin: 0; color: var(--hdr-muted); font-size: 1.06rem; max-width: 56ch }
+.hero .meta { font-size: .88rem; color: #7E8694 }
+.chart #chart { width: 100%; min-height: 280px }
+.chart svg { display: block; overflow: visible }
+.chart svg text { font-family: var(--f-body) }
+.chart figcaption { font-size: .8rem; line-height: 1.45; color: #8A919E; margin-top: 10px; max-width: 70ch }
+.chart figcaption a { color: #A3AAB5 }
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px }
+nav.jump a { font: 500 .88rem var(--f-body); color: var(--hdr-fg); text-decoration: none; padding: 7px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22) }
+nav.jump a:hover { background: rgba(255,255,255,.08) }
+
+section.blk { padding-top: 60px; display: grid; gap: 24px; scroll-margin-top: 80px }
+.bhead { display: grid; gap: 8px; max-width: 760px }
+.bhead p { margin: 0; color: var(--muted) }
+h2 { font: 500 clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)/1.12 var(--f-display); margin: 0; letter-spacing: -.01em; text-wrap: balance }
+h3 { font: 500 1.3rem/1.2 var(--f-display); margin: 0; text-wrap: balance }
+
+/* två saker att hålla isär */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); box-shadow: var(--shadow); overflow: hidden }
+.split > div { padding: 26px 28px; display: grid; gap: 10px; align-content: start }
+.split > div + div { border-left: 1px solid var(--line) }
+.split .lbl { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px }
+.split .lbl::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: var(--kc) }
+.split .big { font: 500 1.7rem/1.15 var(--f-display) }
+.split p { margin: 0; color: var(--muted); max-width: 52ch }
+.split blockquote { margin: 4px 0 0; font: italic 400 1.1rem/1.45 var(--f-display); color: var(--fg); border-left: 3px solid var(--kc); padding-left: 14px }
+.split blockquote cite { display: block; font: normal 500 .82rem var(--f-body); color: var(--muted); margin-top: 6px }
+
+/* lägesbild */
+.lage { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px }
+.lage article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px 24px; display: grid; gap: 10px; align-content: start; border-top: 3px solid var(--kc) }
+.lage p { margin: 0; color: var(--muted) }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px }
+.refs a { font: 500 .78rem var(--f-body); text-decoration: none; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-strong) }
+.refs a:hover { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent) }
+
+/* studierna */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.controls button { font: 500 .88rem var(--f-body); color: var(--fg); background: var(--surface); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 999px; padding: 7px 14px; cursor: pointer }
+.controls button[aria-pressed="true"] { background: var(--fg); color: var(--bg); box-shadow: none }
+.controls .count { margin-left: auto; font-size: .88rem; color: var(--muted) }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .85rem; color: var(--muted) }
+.key span { display: inline-flex; align-items: center; gap: 8px }
+.key i { width: 22px; height: 4px; border-radius: 2px; background: var(--kc) }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative }
+.tl::before { content: ""; position: absolute; left: 86px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--l1), var(--l2), var(--l4), var(--l5)); opacity: .55; border-radius: 2px }
+.tl > li { display: grid; grid-template-columns: 70px 34px minmax(0, 1fr); align-items: start; padding-bottom: 18px }
+.tl .yr { font: 500 1.35rem/1.2 var(--f-display); font-variant-numeric: tabular-nums; text-align: right; padding-top: 18px; color: var(--muted) }
+.tl .node { width: 14px; height: 14px; border-radius: 50%; background: var(--kc); margin: 24px 0 0 3px; box-shadow: 0 0 0 4px var(--bg) }
+.study { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 22px; display: grid; gap: 8px; min-width: 0; scroll-margin-top: 90px }
+.study:target { box-shadow: 0 0 0 2px var(--accent) }
+.study .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center }
+.study .who { font-weight: 600 }
+.study .src { color: var(--muted); font-size: .88rem }
+.study .ttl { font: italic 400 1.02rem/1.4 var(--f-display); color: var(--muted) }
+.study .ttl a { color: inherit }
+.study .fynd { margin: 0; font-size: 1rem; max-width: 74ch }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .76rem/1.3 var(--f-body); padding: 3px 10px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap }
+.chip.r::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--kc) }
+.chip.ny { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 600 }
+.chip.warn { background: var(--signal-soft); color: var(--signal); box-shadow: none }
+details.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .9rem; width: fit-content }
+details.more dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: .92rem }
+details.more dt { font: 600 .7rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px }
+details.more dd { margin: 0 }
+
+/* förklaring */
+.skiss { margin: 0 0 24px; max-width: 680px; background: #0B0F17; border: 1px solid #222B3C; border-radius: 12px; padding: 12px 12px 10px }
+.skiss svg { display: block; width: 100%; height: auto }
+.skiss svg text { font-family: var(--sans, system-ui, sans-serif); font-size: 12.5px }
+.skiss svg text.sm { font-size: 11px }
+.skiss figcaption { color: #A3AAB5; font-size: .8rem; margin: 6px 8px 0 }
+@media (max-width: 640px) {
+  .skiss { padding: 8px 6px 8px }
+  /* svg-texten skalas ner med bilden, så den görs större i bildens enheter för att vara läsbar (minst ca 11 px) */
+  .skiss svg text { font-size: 19px }
+  .skiss svg text.sm { font-size: 17px }
+}
+.explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px 26px; display: grid; gap: 12px; align-content: start }
+.panel p, .panel li { color: var(--muted) }
+.panel p { margin: 0 }
+.panel b { color: var(--fg) }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0 }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 36px 40px; gap: 24px }
+  .split { grid-template-columns: 1fr } .split > div + div { border-left: 0; border-top: 1px solid var(--line) }
+  .explain { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .tl::before { left: 7px }
+  .tl > li { grid-template-columns: 22px minmax(0, 1fr) }
+  .tl .yr { display: none }
+  .tl .node { margin: 22px 0 0 1px }
+  .study { padding: 16px 16px }
+  details.more dl { grid-template-columns: 1fr; gap: 2px }
+  details.more dd { margin-bottom: 8px }
+  .controls .count { margin-left: 0; width: 100% }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="logo" href="../index.html" aria-label="Jorden som väntar, startsidan">
+      <svg viewBox="0 0 38 26" aria-hidden="true" style="fill:var(--hdr)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1 4.5 H6 C9 4.5 9.5 0.8 12 0.8 C14.5 0.8 15 4.5 18 4.5 H37" stroke="#5AA8FF"/>
+        <path d="M1 9.5 H9 C12 9.5 12.5 5 15 5 C17.5 5 18 9.5 21 9.5 H37" stroke="#A9D4FF"/>
+        <path d="M1 14.5 H12 C15 14.5 15.5 9.6 18 9.6 C20.5 9.6 21 14.5 24 14.5 H37" stroke="#F2EEE6"/>
+        <path d="M1 19.5 H15 C18 19.5 18.5 14.4 21 14.4 C23.5 14.4 24 19.5 27 19.5 H37" stroke="#FFC266"/>
+        <path d="M1 24.5 H18 C21 24.5 21.5 18.8 24 18.8 C26.5 18.8 27 24.5 30 24.5 H37" stroke="#FF7A3D"/>
+      </svg>
+      <span>JORDEN SOM VÄNTAR</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Sajten">
+      <a href="../index.html" data-nav="start">Start</a>
+      <a href="../avsnitt/index.html" data-nav="avsnitt">Avsnitt</a>
+      <a href="../gruvkartan/index.html" data-nav="gruvkartan">Gruvkartan</a>
+      <a href="../amoc/index.html" data-nav="amoc" aria-current="page">AMOC</a>
+      <a href="../klimatmodeller/index.html" data-nav="klimatmodeller">Klimatmodellerna</a>
+    </nav>
+    <button class="theme" id="theme-btn" type="button" data-mode="auto" aria-label="Auto – byt färgtema">
+      <svg class="ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>
+      <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <span class="lbl" id="theme-lbl">Auto</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></g></svg>
+      <span class="mtxt">Meny</span>
+    </button>
+  </div>
+
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="eyebrow">Bevakning · från <a href="../avsnitt/index.html#avsnitt-2">avsnitt 2 med Ola Kalén</a></span>
+      <h1>Atlantens havsströmmar: försvagas de, och kan de kollapsa?</h1>
+      <p>AMOC är det stora system av havsströmmar som för varmt vatten norrut i Atlanten. Här följer vi forskningen: vad varje viktig studie faktiskt visar, hur den är gjord och vad den inte kan säga.</p>
+      <div class="meta" id="meta"></div>
+      <nav class="jump" aria-label="På sidan"><a href="#lage">Läget just nu</a><a href="#studier">Studierna</a><a href="#vad">Vad är AMOC?</a><a href="#om">Om bevakningen</a></nav>
+    </div>
+    <figure class="chart" style="margin:0">
+      <div id="chart"></div>
+      <figcaption id="chart-cap"></figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="blk" id="lage">
+    <div class="bhead"><span class="eyebrow">Lägesbild</span><h2>Var står forskningen just nu?</h2>
+      <p>En sammanfattning av studierna nedan. Klicka på en källa för att läsa vad studien visar.</p></div>
+    <div class="split">
+      <div style="--kc:#FF7A3D">
+        <span class="lbl">Försvagning</span>
+        <span class="big">Forskarna är i stort sett överens</span>
+        <p>Klimatmodellerna visar att AMOC försvagas när jorden blir varmare. IPCC bedömer det som mycket sannolikt under detta sekel.</p>
+        <blockquote>”Det råder inte så mycket tvivel om det.”<cite>Ola Kalén, oceanograf vid SMHI, i avsnitt 2</cite></blockquote>
+      </div>
+      <div style="--kc:#5AA8FF">
+        <span class="lbl">Kollaps</span>
+        <span class="big">Mycket osäkert, studierna pekar åt olika håll</span>
+        <p>Om och när AMOC kan passera en tippunkt är omstritt. Modellerna har svårt med bland annat havsis och smältvatten från Grönland, och mätserierna är korta.</p>
+      </div>
+    </div>
+    <div class="lage" id="lagebild"></div>
+  </section>
+
+  <section class="blk" id="studier">
+    <div class="bhead"><span class="eyebrow">Tidslinje</span><h2>Studierna</h2>
+      <p>De viktigaste studierna, de senaste först. Färgen visar åt vilket håll studien drar bedömningen av risken för en kollaps. Det är vår förenkling: läs alltid vad studien faktiskt visar och dess förbehåll.</p></div>
+    <div class="controls" id="controls"></div>
+    <div class="key" id="key"></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="blk" id="vad">
+    <div class="bhead"><span class="eyebrow">Bakgrund</span><h2>Vad är AMOC?</h2></div>
+    <figure class="skiss">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Förenklad skiss av AMOC: varmt ytvatten strömmar norrut, kyls av och sjunker vid Grönland, och kallt djupvatten strömmar söderut.">
+        <defs>
+          <linearGradient id="sk-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121826"/><stop offset="1" stop-color="#0B0F17"/></linearGradient>
+          <marker id="sk-aw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#FF7A3D"/></marker>
+          <marker id="sk-ac" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5AA8FF"/></marker>
+        </defs>
+        <rect x="20" y="60" width="520" height="240" rx="10" fill="url(#sk-sea)" stroke="#222B3C"/>
+        <line x1="20" y1="60" x2="540" y2="60" stroke="#323D52" stroke-width="1.5"/>
+        <path d="M455 60 L540 60 L540 300 L500 300 C480 230 470 150 455 60z" fill="#0F1420" opacity=".7"/>
+        <g fill="none" stroke-linecap="round" stroke-width="2.2">
+          <path d="M60 86 C 170 84, 300 84, 420 92 C 455 96, 478 110, 486 132" stroke="#FFC266"/>
+          <path d="M60 98 C 170 96, 300 96, 410 104 C 440 108, 460 120, 468 140" stroke="#FF9C4A" opacity=".85"/>
+          <path d="M60 110 C 170 108, 300 108, 400 116 C 428 120, 446 132, 452 148" stroke="#FF7A3D" opacity=".7" marker-end="url(#sk-aw)"/>
+          <path d="M482 150 C 486 190, 480 232, 450 254" stroke="#A9D4FF" stroke-dasharray="3 6"/>
+          <path d="M440 262 C 340 272, 200 272, 70 266" stroke="#5AA8FF" marker-end="url(#sk-ac)"/>
+          <path d="M440 276 C 340 286, 200 286, 70 280" stroke="#5AA8FF" opacity=".55"/>
+        </g>
+        <text class="sm" x="60" y="46" fill="#A3AAB5" letter-spacing="1.4">SÖDER</text>
+        <text class="sm" x="540" y="46" fill="#A3AAB5" letter-spacing="1.4" text-anchor="end">NORR · GRÖNLAND</text>
+        <text x="64" y="138" fill="#FFC266">Varmt, salt ytvatten strömmar norrut</text>
+        <text x="64" y="244" fill="#A9D4FF">Kallt djupvatten strömmar tillbaka söderut</text>
+        <text x="392" y="196" fill="#F2EEE6" text-anchor="end"><tspan x="392">kyls av, blir tyngre</tspan><tspan x="392" dy="1.25em">och sjunker</tspan></text>
+        <g transform="translate(526 64)"><path d="M0 0 v-10 M-4 -6 l4 -4 l4 4" stroke="#A9D4FF" stroke-width="1.6" fill="none" transform="rotate(180)"/></g>
+        <text class="sm" x="516" y="76" fill="#A9D4FF" text-anchor="end">smältvatten</text>
+      </svg>
+      <figcaption>Förenklad skiss, inte skalenlig.</figcaption>
+    </figure>
+    <div class="explain">
+      <div class="panel">
+        <h3>Ett transportband i Atlanten</h3>
+        <p><b>AMOC</b> står för Atlantic Meridional Overturning Circulation, på svenska den atlantiska meridionala omvälvningscirkulationen. Varmt och salt ytvatten strömmar norrut. I norra Atlanten och Nordiska haven kyls det av, blir tyngre och sjunker, och strömmar sedan tillbaka söderut på djupet.</p>
+        <p>Strömmarna för med sig värme norrut. Det är en av anledningarna till att Nordeuropa har ett mildare klimat än andra platser på samma breddgrad.</p>
+        <p><b>Golfströmmen är inte samma sak.</b> Den är en del av systemet men drivs till stor del av vindar, och den skulle finnas kvar även om AMOC kollapsade.</p>
+      </div>
+      <div class="panel">
+        <h3>Varför kan den försvagas?</h3>
+        <ul>
+          <li><b>Varmare ytvatten</b> blir lättare och sjunker sämre.</li>
+          <li><b>Sötvatten</b> från smältande is på Grönland och mer nederbörd gör ytvattnet mindre salt och därmed lättare.</li>
+          <li>Om ytvattnet inte längre sjunker kan cirkulationen bromsa in. Forskarna diskuterar om det finns en <b>tippunkt</b> där den förstärker sig själv och går över till ett svagt läge.</li>
+        </ul>
+        <h3 style="margin-top:6px">Hur mäts den?</h3>
+        <p>Sedan 2004 mäts AMOC kontinuerligt med instrument förankrade tvärs över Atlanten vid 26,5° N (RAPID). Senare har fler mätlinjer tillkommit, bland annat OSNAP längre norrut och SAMBA i södra Atlanten. Mätserierna är ännu för korta för att ensamma visa en långsiktig trend, så forskarna använder också indirekta mått, till exempel havsytans temperatur och spår i sediment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="om">
+    <div class="bhead"><span class="eyebrow">Metod</span><h2>Om bevakningen</h2></div>
+    <div class="panel" id="om-text"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4>Jorden som väntar</h4>
+      <p>En podd där Samira Ariadad samtalar med forskare och journalister om det som händer med vår planet. Här på sajten följer vi ämnena vidare efter avsnitten.</p>
+    </div>
+    <div>
+      <h4>Sajten</h4>
+      <ul>
+        <li><a href="../avsnitt/index.html">Alla avsnitt</a></li>
+        <li><a href="../gruvkartan/index.html">Gruvkartan</a></li>
+        <li><a href="../amoc/index.html">AMOC-bevakningen</a></li>
+        <li><a href="../klimatmodeller/index.html">Klimatmodellerna</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt och stöd</h4>
+      <ul>
+        <li><a href="mailto:jordensomvantar@proton.me">jordensomvantar@proton.me</a></li>
+        <li><a href="https://www.patreon.com/cw/Jordensomvantar" rel="noopener">Stötta podden på Patreon</a></li>
+      </ul>
+    </div>
+    <p class="fine">© 2026 Jorden som väntar. Loggans linjer bygger på HadCRUT5, månadsvärden för global temperatur 1850–2024, från kallast (överst) till varmast (nederst). Typsnitt: Newsreader (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="../assets/sajt.js"></script>
+
+<script>
+const DATA = {"genomgang_datum":"2026-11-28","lagesbild":[{"rubrik":"Har AMOC redan försvagats?","text":"Troligen, men det är inte säkert. Indirekta metoder som temperaturmönster, proxydata och Golfströmmens läge tyder på en försvagning sedan 1900-talet, och RAPID-mätningarna visar en nedgång på cirka 1 Sv per decennium sedan 2004. En studie baserad på värmeflöden finner däremot ingen nedgång 1963–2017, och IPCC bedömde 2021 att det finns \"low confidence\" i 1900-talets förändringar.","kallor":["caesar-2018","caesar-2021","li-liu-2025","van-westen-dijkstra-2026","mccarthy-2025","terhaar-2025","ipcc-ar6-wg1"]},{"rubrik":"Hur säker är försvagningen framöver?","text":"Att AMOC försvagas under 2000-talet bedömer IPCC som \"very likely\" i alla scenarier. Hur mycket är däremot osäkert: studier som väger modellerna mot observationer kommer fram till allt från en måttlig minskning på cirka 4 Sv till omkring 50 procent till år 2100.","kallor":["ipcc-ar6-wg1","bonan-2025","portmann-2026","ashton-key-2026"]},{"rubrik":"Hur sannolik är en kollaps före 2100?","text":"Huvudbilden är fortfarande IPCC:s \"medium confidence\" att det inte blir en abrupt kollaps före 2100, och flera modellstudier ser ingen fullständig eller oåterkallelig kollaps detta sekel. Andra studier ser tecken på att AMOC rör sig mot en tipppunkt eller visar att djupcirkulationen kan stängas av efter 2100. Därför förespråkar Nordiska ministerrådets rapport och 44 forskare i ett öppet brev försiktighet. Följderna vore stora även för Norden.","kallor":["ipcc-ar6-wg1","baker-2025","mehling-2026","guo-2026","van-westen-2024","drijfhout-2025","nordiska-ministerradet-2026","oppet-brev-2024","van-westen-baatsen-2025","van-westen-2025-hess"]},{"rubrik":"Kan man förutsäga när en kollaps sker?","text":"Inte i dag. Prognosen om en kollaps kring mitten av seklet bygger på statistiska varningssignaler som kritiserats för att ha för stora osäkerheter. Ny forskning visar att signalerna i observationerna sannolikt är verkliga AMOC-förändringar, men också att en stegvis kollaps kan ge svårtolkade signaler.","kallor":["ditlevsen-2023","ben-yami-2024","ben-yami-2026","lohmann-2026"]},{"rubrik":"Vad mäts just nu?","text":"RAPID-systemet vid 26°N har mätt AMOC direkt sedan 2004, och trenden väntas inte sticka ut tydligt från den naturliga variationen förrän på 2040-talet. Observationer av djupomblandning i Labradorhavet, Irmingerhavet och Nordiska haven samt satellitmätningar av Golfströmmen följs som möjliga tidiga tecken. Nordiska ministerrådets rapport efterlyser långsiktigt finansierad övervakning och ett system för tidig varning.","kallor":["mccarthy-2025","drijfhout-2025","van-westen-dijkstra-2026","nordiska-ministerradet-2026"]}],"studier":[{"id":"ipcc-ar6-wg1","forfattare":"IPCC (Arbetsgrupp I)","ar":2021,"datum":"","tidskrift":"IPCC:s sjätte utvärderingsrapport, Arbetsgrupp I (kapitel 4 och 9 samt SPM)","titel":"Climate Change 2021: The Physical Science Basis","doi":"","url":"https://www.ipcc.ch/report/ar6/wg1/","typ":"rapport","fynd":"IPCC bedömer att AMOC \"is very likely to weaken over the 21st century for all emissions scenarios\" (SPM C.3.4) och att det finns \"medium confidence that there will not be an abrupt collapse before 2100\". Kapitel 9 skriver att AMOC \"will very likely decline over the 21st century for all SSP scenarios\", med \"high confidence\" i att den minskar men bara \"low confidence\" i hur mycket, och \"low confidence\" i hur AMOC förändrades under 1900-talet.","metod_omfang":"Samlad bedömning av publicerad forskning fram till 2021, främst CMIP6-modellernas framskrivningar för alla SSP-scenarier samt observationer och proxydata; kapitel 4 konstaterar att försvagningen under 2000-talet är \"very likely\" och att takten är ungefär oberoende av utsläppsscenario (\"high confidence\").","osakerhet":"Bedömningen bygger på forskning fram till 2021 och har kritiserats för att underskatta kollapsrisken; \"medium confidence\" är ingen garanti, och flera senare studier pekar åt olika håll.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf ; https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter04.pdf ; https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf"},{"id":"nordiska-ministerradet-2026","forfattare":"Nummelin et al.","ar":2026,"datum":"2026-02-04","tidskrift":"TemaNord 2026:504 (Nordiska ministerrådet)","titel":"A Nordic Perspective on AMOC Tipping","doi":"10.6027/temanord2026-504","url":"https://doi.org/10.6027/temanord2026-504","typ":"rapport","fynd":"Rapporten sammanfattar forskningen om vad en AMOC-kollaps skulle innebära för Norden och bedömer att en kollaps är osannolik men möjlig, även vid relativt låg uppvärmning. Författarna rekommenderar en försiktighetsprincip, kraftiga utsläppsminskningar, långsiktigt finansierade mätsystem och ett system för tidig varning.","metod_omfang":"Kunskapssammanställning med 44 medverkande forskare, utgången ur en workshop i Helsingfors och Rovaniemi i oktober 2025, samordnad av Finlands meteorologiska institut.","osakerhet":"Rapporten är en sammanställning och policybedömning, inte en ny studie, och den anger ingen sannolikhet i siffror för en kollaps; jag har läst sammanfattningar av rapporten men inte hela rapporttexten.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.6027/temanord2026-504 ; https://arcticcentre.org/en/nordic-report-on-the-impacts-of-a-amoc-tipping-urges-stronger-mitigation-monitoring-and-preparedness/"},{"id":"baker-2025","forfattare":"Baker et al.","ar":2025,"datum":"2025-02-26","tidskrift":"Nature","titel":"Continued Atlantic overturning circulation even under climate extremes","doi":"10.1038/s41586-024-08544-0","url":"https://doi.org/10.1038/s41586-024-08544-0","typ":"modell","fynd":"I 34 klimatmodeller försvagas AMOC kraftigt vid extrema växthusgasnivåer och sötvattentillskott, men kollapsar inte helt, eftersom vindar i Södra oceanen håller igång en svagare cirkulation. Författarna drar slutsatsen att en kollaps är osannolik detta sekel.","metod_omfang":"34 klimatmodeller (CMIP-modeller) körda med extrem växthusgasdrivning och extra sötvatten i Nordatlanten.","osakerhet":"Resultatet gäller modeller som kan ha systematiska fel, till exempel i Södra oceanens cirkulation; studien visar inte att AMOC inte kan försvagas kraftigt, bara att den inte stängs av helt i modellerna.","riktning":"lugnande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1038/s41586-024-08544-0"},{"id":"ben-yami-2024","forfattare":"Ben-Yami et al.","ar":2024,"datum":"2024-08-02","tidskrift":"Science Advances","titel":"Uncertainties too large to predict tipping times of major Earth system components from historical data","doi":"10.1126/sciadv.adl4841","url":"https://doi.org/10.1126/sciadv.adl4841","typ":"statistisk analys","fynd":"Studien visar att osäkerheterna är för stora för att man ska kunna förutsäga när en tipppunkt nås genom att förlänga trender i historiska data framåt, även om en tipppunkt faktiskt närmar sig. AMOC används som huvudexempel.","metod_omfang":"Metodgranskning av modellantaganden, hur representativa enskilda tidsserier är och hur luckor och förbehandling i observationsdata påverkar resultaten.","osakerhet":"Studien säger inte att AMOC är stabil, bara att tidpunkter för tippning, som \"kring mitten av seklet\", inte kan beräknas tillförlitligt på detta sätt.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1126/sciadv.adl4841"},{"id":"bonan-2025","forfattare":"Bonan et al.","ar":2025,"datum":"2025-05-29","tidskrift":"Nature Geoscience","titel":"Observational constraints imply limited future Atlantic meridional overturning circulation weakening","doi":"10.1038/s41561-025-01709-0","url":"https://doi.org/10.1038/s41561-025-01709-0","typ":"modell","fynd":"Studien kopplar AMOC-styrkan till hur skiktat havet är i dag och kommer fram till att AMOC bara försvagas måttligt, cirka 4 Sv, till slutet av seklet oavsett utsläppsscenario. Modeller som visar stark försvagning har enligt författarna fel i dagens skiktning.","metod_omfang":"Ett fysikaliskt samband (termisk vind) som tillämpas på klimatmodeller och begränsas med observationer av dagens täthetsfördelning i Atlanten, för 2000-talet och flera utsläppsscenarier.","osakerhet":"Resultatet beror på att observationsbegränsningen och det förenklade sambandet håller; det motsäger andra begränsningsstudier (till exempel Portmann et al. 2026) och säger inget om tiden efter 2100.","riktning":"lugnande","ny":false,"verifierad":true,"kalla_last":"https://api.openalex.org/works/https://doi.org/10.1038/s41561-025-01709-0"},{"id":"caesar-2018","forfattare":"Caesar et al.","ar":2018,"datum":"2018-04-11","tidskrift":"Nature","titel":"Observed fingerprint of a weakening Atlantic Ocean overturning circulation","doi":"10.1038/s41586-018-0006-5","url":"https://doi.org/10.1038/s41586-018-0006-5","typ":"observation","fynd":"Ett typiskt mönster i havsytans temperatur, med avkylning söder om Grönland och uppvärmning vid Golfströmmen, tyder på att AMOC försvagats med cirka 3 ± 1 Sv (omkring 15 procent) sedan mitten av 1900-talet.","metod_omfang":"Observerade havsytetemperaturer sedan slutet av 1800-talet, tolkade med ett \"fingeravtryck\" som kalibrerats med CMIP5-modeller och en högupplöst klimatmodell.","osakerhet":"AMOC mäts inte direkt här utan uppskattas indirekt via temperaturmönster; Terhaar et al. 2025 ifrågasätter att havsytetemperaturen räcker för att rekonstruera AMOC. Studien handlar om försvagning, inte kollaps.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/s41586-018-0006-5"},{"id":"caesar-2021","forfattare":"Caesar et al.","ar":2021,"datum":"2021-02-25","tidskrift":"Nature Geoscience","titel":"Current Atlantic Meridional Overturning Circulation weakest in last millennium","doi":"10.1038/s41561-021-00699-z","url":"https://doi.org/10.1038/s41561-021-00699-z","typ":"paleo","fynd":"En sammanställning av proxydata tyder på att AMOC var relativt stabil länge, började försvagas på 1800-talet, försvagades snabbare från mitten av 1900-talet och är nu svagare än någon gång det senaste årtusendet.","metod_omfang":"Syntes av publicerade proxyserier (bland annat sediment och temperaturrekonstruktioner) som täcker tiden från omkring år 400.","osakerhet":"Proxydata mäter AMOC indirekt och har stora osäkerheter; IPCC bedömde 2021 att det finns \"low confidence\" i 1900-talets AMOC-förändringar. Studien säger inget om en framtida kollaps.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/s41561-021-00699-z"},{"id":"ditlevsen-2023","forfattare":"Ditlevsen & Ditlevsen","ar":2023,"datum":"2023-07-25","tidskrift":"Nature Communications","titel":"Warning of a forthcoming collapse of the Atlantic meridional overturning circulation","doi":"10.1038/s41467-023-39810-w","url":"https://doi.org/10.1038/s41467-023-39810-w","typ":"statistisk analys","fynd":"Utifrån statistiska varningssignaler (ökande varians och autokorrelation) i ett temperaturbaserat AMOC-index uppskattar författarna att AMOC kollapsar kring mitten av seklet om utsläppen fortsätter som nu.","metod_omfang":"Statistisk modell anpassad till ett havsytetemperaturindex från subpolära Nordatlanten (fingeravtryck för AMOC) från 1870 och framåt, under antagande om nuvarande utsläppsscenario.","osakerhet":"Resultatet bygger på att indexet speglar AMOC och att systemet följer en enkel tippningsmodell; Ben-Yami et al. 2024 menar att osäkerheterna är för stora för att beräkna tidpunkter på detta sätt.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1038/s41467-023-39810-w"},{"id":"drijfhout-2025","forfattare":"Drijfhout et al.","ar":2025,"datum":"2025-08-28","tidskrift":"Environmental Research Letters","titel":"Shutdown of northern Atlantic overturning after 2100 following deep mixing collapse in CMIP6 projections","doi":"10.1088/1748-9326/adfa3b","url":"https://doi.org/10.1088/1748-9326/adfa3b","typ":"modell","fynd":"I CMIP6-körningar som förlängts bortom 2100 avstannar den djupa nordatlantiska cirkulationen nästan helt i alla modeller med höga utsläpp, och ibland även med mellan- och låga utsläpp. Detta föregås av att den djupa vinteromblandningen i Labradorhavet, Irmingerhavet och Nordiska haven kollapsar kring mitten av detta sekel.","metod_omfang":"CMIP6-modeller med förlängda körningar till 2300/2500 för SSP5-8.5, SSP2-4.5 och SSP1-2.6, jämförda med observationer av omblandningsdjup.","osakerhet":"Själva avstängningen sker efter 2100 i modellerna; de nedåtgående trenderna i observerat omblandningsdjup de senaste 5–10 åren kan också vara naturlig variation, vilket författarna själva påpekar.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1088/1748-9326/adfa3b"},{"id":"li-liu-2025","forfattare":"Li & Liu","ar":2025,"datum":"2025-05-28","tidskrift":"Communications Earth & Environment","titel":"Weakened Atlantic Meridional Overturning Circulation causes the historical North Atlantic Warming Hole","doi":"10.1038/s43247-025-02403-0","url":"https://doi.org/10.1038/s43247-025-02403-0","typ":"modell","fynd":"Bara de klimatmodeller som har en försvagad AMOC under 1900-talet kan återskapa den observerade \"kalla fläcken\" söder om Grönland. Det tyder på att AMOC försvagades med ungefär 1–3 Sv per sekel mellan 1900 och 2005.","metod_omfang":"Klimatmodeller jämförda med observationer av temperatur och salthalt i Nordatlanten, 1900–2005, samt ett fingeravtrycksindex baserat på havsytetemperatur.","osakerhet":"Försvagningen är härledd indirekt från modeller och temperaturmönster, inte uppmätt; studien handlar om historisk försvagning, inte om kollaps.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1038/s43247-025-02403-0"},{"id":"mccarthy-2025","forfattare":"McCarthy et al.","ar":2025,"datum":"2025-03-28","tidskrift":"Geophysical Research Letters","titel":"Signal and Noise in the Atlantic Meridional Overturning Circulation at 26°N","doi":"10.1029/2025gl115055","url":"https://doi.org/10.1029/2025gl115055","typ":"observation","fynd":"RAPID-mätningarna vid 26°N visar en försvagning på 1,0 [0,4–1,6] Sv per decennium 2004–2023, vilket stämmer med klimatmodellerna men inte med en kollaps vid mitten av seklet. Trenden väntas inte sticka ut tydligt från den naturliga variationen förrän på 2040- och 2060-talen.","metod_omfang":"Direkta mätningar med förankrade instrument i RAPID-systemet vid 26°N, 2004–2023, analyserade med ett signal-brusramverk.","osakerhet":"Mätserien är bara cirka 20 år lång och fångar en breddgrad, så trenden kan delvis vara naturlig variation.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1029/2025gl115055"},{"id":"mcmanus-2004","forfattare":"McManus et al.","ar":2004,"datum":"2004-04-22","tidskrift":"Nature","titel":"Collapse and rapid resumption of Atlantic meridional circulation linked to deglacial climate changes","doi":"10.1038/nature02494","url":"https://doi.org/10.1038/nature02494","typ":"paleo","fynd":"Sedimentdata visar att AMOC nästan eller helt stannade under den kallaste delen av senaste avsmältningen (från Heinrich-händelse H1 för cirka 17 500 år sedan) och försvagades kraftigt vid Yngre Dryas, och att cirkulationen sedan snabbt kom igång igen i samband med snabba uppvärmningar.","metod_omfang":"Mätningar av 231Pa/230Th i en sedimentkärna från subtropiska Nordatlanten, över den senaste avsmältningen.","osakerhet":"Studien visar att AMOC kan kollapsa och återhämta sig i ett istidsklimat med enorma smältvattenflöden; den säger inget direkt om sannolikheten för en kollaps i dagens klimat.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/nature02494&resultType=core&format=json"},{"id":"mehling-2026","forfattare":"Mehling et al.","ar":2026,"datum":"2026-06-19","tidskrift":"Science Advances","titel":"Limited impact of Greenland meltwater on abruptness and reversibility of future Atlantic overturning changes","doi":"10.1126/sciadv.aed2633","url":"https://doi.org/10.1126/sciadv.aed2633","typ":"modell","fynd":"Grönländskt smältvatten förstärker AMOC-försvagningen, särskilt efter 2100, men i den här modellen blir förändringarna fram till 2300 varken abrupta eller oåterkalleliga, inte ens med kraftigt tillskott av smältvatten.","metod_omfang":"En klimatmodell, körd med stark framtida uppvärmning till 2300, med och utan högt men fysikaliskt rimligt smältvatten från Grönland.","osakerhet":"Resultatet gäller en enda modell, och andra modeller (till exempel CESM i van Westen et al. 2024) har visat tippningsbeteende.","riktning":"lugnande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1126/sciadv.aed2633"},{"id":"portmann-2026","forfattare":"Portmann et al.","ar":2026,"datum":"2026-04-17","tidskrift":"Science Advances","titel":"Observational constraints project a ~50% AMOC weakening by the end of this century","doi":"10.1126/sciadv.adx4298","url":"https://doi.org/10.1126/sciadv.adx4298","typ":"modell","fynd":"När CMIP6-modellerna vägs mot observationer blir den bästa uppskattningen att AMOC försvagas med 51 ± 8 procent till 2100 under SSP2-4.5, alltså kraftigare än modellmedelvärdet på 32 procent. Det handlar om kraftig försvagning, inte kollaps.","metod_omfang":"CMIP6-modeller, SSP2-4.5, begränsade med fyra metoder för observationsbegränsning; den bästa använder ridge-regression på många observerbara variabler, och en viktig faktor är ett salthaltsfel i Sydatlanten.","osakerhet":"Resultatet hänger på metodval och vilka observationer som används, och det står i motsats till Bonan et al. 2025 som får en måttlig försvagning.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1126/sciadv.adx4298"},{"id":"swingedouw-2022","forfattare":"Swingedouw et al.","ar":2022,"datum":"2022-04-04","tidskrift":"Frontiers in Climate","titel":"AMOC Recent and Future Trends: A Crucial Role for Oceanic Resolution and Greenland Melting?","doi":"10.3389/fclim.2022.838310","url":"https://doi.org/10.3389/fclim.2022.838310","typ":"översikt","fynd":"Översikten sammanfattar forskningen efter IPCC SROCC och visar med en högupplöst havsmodell att smältvatten från Grönland når Labradorhavets konvektionsområde lättare än i en CMIP6-modell, vilket försvagar AMOC med cirka 2 Sv på 13 år. Författarna menar att grova klimatmodeller kan underskatta Grönlandssmältningens effekt.","metod_omfang":"Litteraturgenomgång plus en högupplöst (1/24°) havsmodell för 2004–2016 jämförd med en CMIP6-modell, med och utan grönländskt smältvatten.","osakerhet":"Den högupplösta simuleringen är kort (13 år) och gäller bara havet; den visar försvagning, inte kollaps.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.3389/fclim.2022.838310"},{"id":"van-westen-2024","forfattare":"van Westen et al.","ar":2024,"datum":"2024-02-09","tidskrift":"Science Advances","titel":"Physics-based early warning signal shows that AMOC is on tipping course","doi":"10.1126/sciadv.adk1189","url":"https://doi.org/10.1126/sciadv.adk1189","typ":"modell","fynd":"För första gången simuleras en AMOC-tippning i den avancerade klimatmodellen CESM, med stora klimateffekter. Utifrån detta tas en fysikbaserad varningssignal fram, och återanalysdata tyder på att dagens AMOC rör sig mot tippning.","metod_omfang":"CESM med långsamt ökande sötvattentillskott i Nordatlanten under förindustriellt klimat, plus återanalysdata av sötvattentransporten vid Atlantens sydgräns.","osakerhet":"Sötvattentillskottet i modellen är konstlat och mycket större än i verkligheten, och studien anger ingen tidpunkt för en kollaps; slutsatsen om dagens AMOC vilar på osäkra återanalysdata.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1126/sciadv.adk1189"},{"id":"van-westen-2025-hess","forfattare":"van Westen et al.","ar":2025,"datum":"2025-11-21","tidskrift":"Hydrology and Earth System Sciences","titel":"Changing European hydroclimate under a collapsed AMOC in the Community Earth System Model","doi":"10.5194/hess-29-6607-2025","url":"https://doi.org/10.5194/hess-29-6607-2025","typ":"modell","fynd":"Om AMOC kollapsar blir Europa i regel torrare: mindre nederbörd, och tillsammans med global uppvärmning också mer avdunstning och fler säsongstorkor. Studien handlar om konsekvenser, inte om hur sannolik en kollaps är.","metod_omfang":"CESM-experiment med olika AMOC-tillstånd under förindustriellt klimat, RCP4.5 och RCP8.5.","osakerhet":"Resultaten gäller en modell och konstruerade kollapsexperiment; de säger inget om när eller om en kollaps inträffar.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.5194/hess-29-6607-2025"},{"id":"van-westen-baatsen-2025","forfattare":"van Westen & Baatsen","ar":2025,"datum":"2025-06-11","tidskrift":"Geophysical Research Letters","titel":"European Temperature Extremes Under Different AMOC Scenarios in the Community Earth System Model","doi":"10.1029/2025gl114611","url":"https://doi.org/10.1029/2025gl114611","typ":"modell","fynd":"En kraftigt försvagad AMOC i kombination med måttlig global uppvärmning (RCP4.5) ger tydlig avkylning i nordvästra Europa med fler och kraftigare köldextremer, främst på vintern. Hur varmt Europa blir framöver beror både på AMOC-styrkan och på utsläppen.","metod_omfang":"CESM-simuleringar med olika AMOC-tillstånd och klimatscenarier, med fokus på vintertemperaturer och havsisens utbredning.","osakerhet":"Konsekvensstudie i en enda modell; den säger inget om sannolikheten för kollaps.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1029/2025gl114611"},{"id":"van-westen-dijkstra-2026","forfattare":"van Westen & Dijkstra","ar":2026,"datum":"2026-02-26","tidskrift":"Communications Earth & Environment","titel":"Abrupt Gulf Stream path changes are a precursor to a collapse of the Atlantic Meridional Overturning Circulation","doi":"10.1038/s43247-026-03309-1","url":"https://doi.org/10.1038/s43247-026-03309-1","typ":"modell","fynd":"I en högupplöst havsmodell flyttar Golfströmmen vid Cape Hatteras plötsligt cirka 219 km norrut några decennier innan AMOC kollapsar. Satellit- och temperaturmätningar visar en signifikant nordlig förskjutning av Golfströmmen, vilket författarna ser som indirekt tecken på att AMOC försvagas i dag.","metod_omfang":"Högupplöst (0,1°) fristående havsmodell med långsamt ökande sötvattentillskott, plus satellitaltimetri 1993–2024 och temperaturmätningar under ytan 1965–2024.","osakerhet":"Den observerade förskjutningen är gradvis, inte ett plötsligt skifte, och kan ha flera orsaker; modellen saknar kopplad atmosfär och använder konstlat sötvattentillskott.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1038/s43247-026-03309-1"},{"id":"van-westen-2026-os","forfattare":"van Westen et al.","ar":2026,"datum":"2026-04-27","tidskrift":"Ocean Science","titel":"Dynamic and steric sea-level changes due to a collapsing AMOC in the Community Earth System Model","doi":"10.5194/os-22-1353-2026","url":"https://doi.org/10.5194/os-22-1353-2026","typ":"modell","fynd":"En AMOC-kollaps höjer havsnivån över Atlanten och Arktis; i Nordatlanten upp till +6 mm per år under hundra år och upp till +4 mm per år nära tätbefolkade kuster, utöver den globala höjningen. På mycket lång sikt (över 2 000 år) ger den också mer än 50 cm global termisk höjning.","metod_omfang":"CESM och två fristående havsmodellkonfigurationer (POP) i kvasi-jämviktsexperiment med sötvattentillskott där AMOC kollapsar.","osakerhet":"Konsekvensstudie med konstlat sötvattentillskott; den säger inget om hur sannolik en kollaps är.","riktning":"blandat/metod","ny":false,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.5194/os-22-1353-2026"},{"id":"terhaar-2025","forfattare":"Terhaar et al.","ar":2025,"datum":"2025-01-15","tidskrift":"Nature Communications","titel":"Atlantic overturning inferred from air-sea heat fluxes indicates no decline since the 1960s","doi":"10.1038/s41467-024-55297-5","url":"https://doi.org/10.1038/s41467-024-55297-5","typ":"statistisk analys","fynd":"Studien visar i 24 CMIP6-modeller att havsytetemperaturen inte räcker för att rekonstruera AMOC, men att värmeflödet mellan hav och luft gör det på tidsskalor av decennier. Med detta samband och återanalysdata har AMOC vid 26,5°N i decenniemedel inte försvagats 1963–2017.","metod_omfang":"24 CMIP6-modeller för att ta fram sambandet, tillämpat på återanalysbaserade värmeflöden i Nordatlanten 1963–2017.","osakerhet":"Resultatet beror på hur bra återanalysernas värmeflöden är; det motsäger fingeravtrycksstudier som Caesar et al. 2018 och säger inget om framtida kollaps.","riktning":"lugnande","ny":false,"verifierad":true,"kalla_last":"https://api.openalex.org/works/https://doi.org/10.1038/s41467-024-55297-5"},{"id":"oppet-brev-2024","forfattare":"44 undertecknare, bland dem Rahmstorf","ar":2024,"datum":"","tidskrift":"Öppet brev (ej referentgranskat)","titel":"Open Letter by Climate Scientists to the Nordic Council of Ministers","doi":"","url":"https://en.vedur.is/media/ads_in_header/AMOC-letter_Final.pdf","typ":"rapport","fynd":"44 klimatforskare skriver att risken för en stor förändring av Atlantcirkulationen har underskattats kraftigt och att IPCC:s \"medium confidence\" om att AMOC inte kollapsar inte är lugnande. De uppmanar Nordiska ministerrådet att utreda risken för Norden och verka för minskade utsläpp.","metod_omfang":"Öppet brev daterat Reykjavik i oktober 2024, med hänvisning till bland annat van Westen et al. 2024 och Ditlevsen & Ditlevsen 2023.","osakerhet":"Det är ett ställningstagande, inte en ny studie, och det anger ingen sannolikhet i siffror.","riktning":"oroande","ny":false,"verifierad":true,"kalla_last":"https://en.vedur.is/media/ads_in_header/AMOC-letter_Final.pdf"},{"id":"ben-yami-2026","forfattare":"Ben-Yami et al.","ar":2026,"datum":"2026-10-07","tidskrift":"PLOS Climate","titel":"No critical slowing down in the Atlantic Overturning Circulation in historical CMIP6 simulations","doi":"10.1371/journal.pclm.0000781","url":"https://doi.org/10.1371/journal.pclm.0000781","typ":"modell","fynd":"Ingen av 27 klimatmodeller visar statistiska varningssignaler (\"critical slowing down\") i det temperaturbaserade AMOC-indexet under 1850–2014, till skillnad från observationerna. Författarna menar därför att signalerna i observationerna sannolikt beror på en verklig förändring av AMOC och kan tyda på förlorad stabilitet.","metod_omfang":"Historiska simuleringar (1850–2014) från 27 CMIP6-modeller; tre varningsindikatorer beräknade för AMOC vid 26,5°N och 35°N och för ett havsytetemperaturindex.","osakerhet":"Att modellerna saknar signalen kan också bero på modellfel; studien anger ingen tidpunkt eller sannolikhet för kollaps.","riktning":"blandat/metod","ny":true,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1371/journal.pclm.0000781"},{"id":"guo-2026","forfattare":"Guo et al.","ar":2026,"datum":"2026-10-16","tidskrift":"Science Advances","titel":"Reversible Atlantic overturning despite continued Greenland ice sheet melt","doi":"10.1126/sciadv.aee5373","url":"https://doi.org/10.1126/sciadv.aee5373","typ":"modell","fynd":"I en jordsystemmodell med interaktiv Grönlandsis försvagas AMOC ungefär linjärt med uppvärmningen och når kollapsade nivåer vid hög uppvärmning, men återhämtar sig snabbt när klimatet kyls igen. Grönlandsisen fortsätter däremot att smälta.","metod_omfang":"En utsläppsdriven jordsystemmodell med interaktiv grönländsk inlandsis, i idealiserade scenarier med uppvärmning upp till 10 K, stabilisering vid 1,5–9 K och därefter avkylning.","osakerhet":"Resultatet gäller en enda modell och idealiserade scenarier; den avkylning som krävs för återhämtning är inte realistisk, och andra modeller visar tippning.","riktning":"lugnande","ny":true,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1126/sciadv.aee5373"},{"id":"ashton-key-2026","forfattare":"Ashton-Key et al.","ar":2026,"datum":"2026-10-21","tidskrift":"Ocean Science","titel":"AMOC weakening across latitude and time in CMIP6 future scenarios","doi":"10.5194/os-22-3245-2026","url":"https://doi.org/10.5194/os-22-3245-2026","typ":"modell","fynd":"I CMIP6-modellerna börjar AMOC-försvagningen på höga nordliga breddgrader (cirka 45–61°N) och sprider sig söderut. Spridningen går långsammare ju svagare AMOC blir, och mätt i densitetsrum syns försvagningen tidigare, vilket kan vara användbart för tidig varning.","metod_omfang":"CMIP6-modeller 1900–2100 under flera framtidsscenarier; AMOC-försvagningen analyserad per breddgrad i djup- och densitetskoordinater.","osakerhet":"Bygger enbart på modeller med kända brister och handlar om hur försvagning sprids, inte om kollaps.","riktning":"blandat/metod","ny":true,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.5194/os-22-3245-2026"},{"id":"lerner-romanou-2026","forfattare":"Lerner & Romanou","ar":2026,"datum":"2026-11-04","tidskrift":"Communications Earth & Environment","titel":"Cascading impacts of Atlantic meridional overturning circulation weakening and collapse on marine biogeochemistry","doi":"10.1038/s43247-026-04130-6","url":"https://doi.org/10.1038/s43247-026-04130-6","typ":"modell","fynd":"När AMOC kollapsar i NASA:s jordsystemmodell påverkas havets kolupptag, primärproduktion, syrehalt och kollagring, med olika tecken i olika regioner och störst effekt på norra halvklotet. Förändringarna tar 2–3 sekler att utvecklas fullt ut.","metod_omfang":"NASA-GISS jordsystemmodell under ett måttligt utsläppsscenario, med regressionsanalys (LASSO) för att uppskatta fördröjningar och tidsskalor.","osakerhet":"Konsekvensstudie i en enda modell; den säger inget om hur sannolik en kollaps är.","riktning":"blandat/metod","ny":true,"verifierad":true,"kalla_last":"https://api.openalex.org/works/https://doi.org/10.1038/s43247-026-04130-6"},{"id":"lohmann-2026","forfattare":"Lohmann","ar":2026,"datum":"2026-09-15","tidskrift":"Dialogues on Climate Change","titel":"On early warning of full versus partial Atlantic overturning circulation collapse","doi":"10.1177/29768659261487105","url":"https://doi.org/10.1177/29768659261487105","typ":"modell","fynd":"En begreppsmodell visar att om AMOC kollapsar stegvis, med att djupvattenbildningen upphör region för region, ger statistiska varningssignaler blandade besked. Det gör det svårt att avgöra om en hel eller partiell kollaps väntar och när.","metod_omfang":"Konceptuell modell med två regioner som kan tippa i följd, där varningssignaler i olika observerbara storheter analyseras.","osakerhet":"Förenklad modell; studien säger inget om AMOC:s aktuella tillstånd men visar att varningssignaler bör tolkas med försiktighet.","riktning":"blandat/metod","ny":true,"verifierad":true,"kalla_last":"https://api.crossref.org/works/10.1177/29768659261487105"}],"ej_verifierat":["IPCC AR6 WG1: exakt publiceringsdatum har inte kontrollerats mot källan i den här genomgången och har därför lämnats tomt. Formuleringarna är citerade direkt ur SPM C.3.4 samt sammanfattningarna i kapitel 4 och 9.","Nordiska ministerrådets rapport: pub.norden.org och norden.org blockerade automatisk hämtning (403), så hela rapporttexten har inte lästs. Uppgifterna bygger på Crossref-metadata (2026-02-04, 44 författare, redigerad volym, ISBN 9789289384339) och Arktiska centrets pressmeddelande (publicering 2026-02-05). Enligt en sökträff ska rapportens webbsida ha rubriken \"TemaNord 2025:504\", men det har inte kunnat bekräftas.","Öppna brevet (oktober 2024): själva brevet anger bara \"Reykjavik, October 2024\". Att det överlämnades 19 oktober 2024 vid Arctic Circle-konferensen och att Rahmstorf samordnade det bygger på nyhetsuppgifter som inte kontrollerats mot primärkälla. Signaturlistan är alfabetisk och har ingen huvudförfattare.","Jongman & Hall 2026, \"Adapting to the risk of Atlantic circulation change\", Nature Sustainability (10.1038/s41893-026-01961-1, 2026-10-27): finns i Crossref men varken abstract eller förlagssida kunde läsas, så den har inte tagits med.","Preprint från University of Reading på Research Square (rs-10854125/v1), \"Evidence the ocean is losing less heat in the northern Atlantic and the AMOC has started to slowly weaken\" (satellitbaserade värmeflöden 1985–2023, cirka 14 procents försvagning på 30 år enligt Focus.it 2026-10-28): inte referentgranskad och därför inte tagen med.","Ingen ny Global Tipping Points Report 2026 och ingen ny dataleverans från RAPID eller OSNAP under september–november 2026 hittades. Den senaste RAPID-uppdateringen jag hittade är NOC:s från september 2025 (cirka -0,9 ± 0,7 Sv per decennium över 20 år), men den har inte lästs i sin helhet.","Två relevanta studier ligger strax före sökperioden och har inte tagits med som nya: van Westen et al., Nature Climate Change, 2026-08-13 (10.1038/s41558-026-02730-w, om att uppvärmningstakten påverkar tippningsrisken), och Sun & Thompson, AGU Advances, augusti 2026 (10.1029/2026av002462, om global omvältning efter att den nordatlantiska djupvattenbildningen upphört). Ingen av dem har lästs närmare.","Abstracts för Nature-artiklarna hämtades via Crossref, OpenAlex, Semantic Scholar och Europe PMC, eftersom nature.com krävde inloggning/omdirigering. Förlagssidorna lästes alltså inte direkt."],"rapid":{"skapad":"2026-11-28","version":"v2024.1a","forsta":"2004-04","sista":"2024-03","manad":[[2004,4,17.645],[2004,5,16.362],[2004,6,11.942],[2004,7,20.385],[2004,8,21.674],[2004,9,24.987],[2004,10,19.841],[2004,11,19.832],[2004,12,18.752],[2005,1,19.051],[2005,2,11.617],[2005,3,12.274],[2005,4,16.088],[2005,5,18.476],[2005,6,21.967],[2005,7,22.032],[2005,8,21.669],[2005,9,19.235],[2005,10,19.485],[2005,11,24.66],[2005,12,19.638],[2006,1,19.06],[2006,2,17.843],[2006,3,11.447],[2006,4,17.253],[2006,5,16.682],[2006,6,19.712],[2006,7,23.361],[2006,8,19.505],[2006,9,19.514],[2006,10,20.103],[2006,11,21.929],[2006,12,22.183],[2007,1,22.117],[2007,2,14.885],[2007,3,18.788],[2007,4,10.973],[2007,5,17.399],[2007,6,17.06],[2007,7,19.633],[2007,8,18.047],[2007,9,16.229],[2007,10,20.676],[2007,11,19.419],[2007,12,19.568],[2008,1,20.757],[2008,2,17.457],[2008,3,16.428],[2008,4,14.641],[2008,5,13.827],[2008,6,16.395],[2008,7,18.267],[2008,8,15.928],[2008,9,15.133],[2008,10,21.776],[2008,11,19.213],[2008,12,21.778],[2009,1,17.401],[2009,2,15.736],[2009,3,15.448],[2009,4,15.531],[2009,5,16.777],[2009,6,13.471],[2009,7,17.232],[2009,8,17.494],[2009,9,11.74],[2009,10,14.157],[2009,11,13.668],[2009,12,9.51],[2010,1,8.188],[2010,2,8.399],[2010,3,9.624],[2010,4,13.508],[2010,5,17.215],[2010,6,19.296],[2010,7,19.21],[2010,8,19.29],[2010,9,21.94],[2010,10,21.057],[2010,11,16.657],[2010,12,8.732],[2011,1,14.446],[2011,2,15.13],[2011,3,16.838],[2011,4,19.031],[2011,5,15.668],[2011,6,14.493],[2011,7,17.645],[2011,8,18.179],[2011,9,19.268],[2011,10,20.17],[2011,11,17.825],[2011,12,20.656],[2012,1,15.251],[2012,2,15.86],[2012,3,18.09],[2012,4,14.414],[2012,5,12.774],[2012,6,9.673],[2012,7,18.084],[2012,8,16.647],[2012,9,15.452],[2012,10,16.924],[2012,11,16.678],[2012,12,18.159],[2013,1,13.627],[2013,2,15.734],[2013,3,6.643],[2013,4,14.719],[2013,5,17.588],[2013,6,19.954],[2013,7,16.709],[2013,8,19.914],[2013,9,17.527],[2013,10,17.583],[2013,11,22.707],[2013,12,19.879],[2014,1,15.694],[2014,2,15.003],[2014,3,14.905],[2014,4,14.494],[2014,5,14.444],[2014,6,17.64],[2014,7,17.903],[2014,8,15.608],[2014,9,16.669],[2014,10,18.881],[2014,11,20.295],[2014,12,16.518],[2015,1,16.506],[2015,2,14.795],[2015,3,21.624],[2015,4,16.903],[2015,5,15.06],[2015,6,18.154],[2015,7,16.014],[2015,8,18.535],[2015,9,16.219],[2015,10,18.704],[2015,11,23.6],[2015,12,18.682],[2016,1,12.98],[2016,2,17.869],[2016,3,14.975],[2016,4,13.444],[2016,5,15.191],[2016,6,14.544],[2016,7,17.659],[2016,8,20.143],[2016,9,20.149],[2016,10,19.153],[2016,11,20.611],[2016,12,18.284],[2017,1,15.553],[2017,2,16.707],[2017,3,18.341],[2017,4,11.488],[2017,5,15.978],[2017,6,16.743],[2017,7,18.598],[2017,8,17.224],[2017,9,15.493],[2017,10,19.006],[2017,11,20.266],[2017,12,20.368],[2018,1,24.065],[2018,2,21.058],[2018,3,8.353],[2018,4,15.814],[2018,5,20.706],[2018,6,17.075],[2018,7,19.109],[2018,8,19.418],[2018,9,18.175],[2018,10,21.169],[2018,11,21.18],[2018,12,15.662],[2019,1,14.877],[2019,2,17.34],[2019,3,14.967],[2019,4,13.79],[2019,5,14.146],[2019,6,14.462],[2019,7,14.993],[2019,8,17.732],[2019,9,17.05],[2019,10,14.627],[2019,11,19.035],[2019,12,17.661],[2020,1,17.27],[2020,2,17.385],[2020,3,19.641],[2020,4,14.841],[2020,5,15.32],[2020,6,16.238],[2020,7,19.524],[2020,8,16.249],[2020,9,16.822],[2020,10,17.663],[2020,11,22.516],[2020,12,17.322],[2021,1,10.407],[2021,2,13.723],[2021,3,15.475],[2021,4,13.581],[2021,5,15.714],[2021,6,20.615],[2021,7,18.105],[2021,8,16.381],[2021,9,17.212],[2021,10,17.684],[2021,11,16.195],[2021,12,15.891],[2022,1,10.269],[2022,2,15.555],[2022,3,16.725],[2022,4,12.734],[2022,5,13.494],[2022,6,16.036],[2022,7,20.295],[2022,8,17.313],[2022,9,15.529],[2022,10,15.591],[2022,11,18.027],[2022,12,11.093],[2023,1,16.065],[2023,2,17.813],[2023,3,8.304],[2023,4,13.089],[2023,5,14.802],[2023,6,13.578],[2023,7,17.45],[2023,8,20.553],[2023,9,17.143],[2023,10,13.978],[2023,11,18.89],[2023,12,20.412],[2024,1,15.892],[2024,2,11.896],[2024,3,18.677]],"glidande12":[[2004.75,17.863],[2004.8333,17.734],[2004.9167,17.91],[2005.0,18.745],[2005.0833,18.883],[2005.1667,18.882],[2005.25,18.403],[2005.3333,18.373],[2005.4167,18.775],[2005.5,18.849],[2005.5833,18.85],[2005.6667,19.369],[2005.75,19.3],[2005.8333,19.397],[2005.9167,19.248],[2006.0,19.06],[2006.0833,19.17],[2006.1667,18.99],[2006.25,19.013],[2006.3333,19.065],[2006.4167,18.837],[2006.5,19.049],[2006.5833,19.304],[2006.6667,19.058],[2006.75,19.669],[2006.8333,19.146],[2006.9167,19.206],[2007.0,18.985],[2007.0833,18.674],[2007.1667,18.553],[2007.25,18.279],[2007.3333,18.327],[2007.4167,18.117],[2007.5,17.899],[2007.5833,17.786],[2007.6667,18.0],[2007.75,17.804],[2007.8333,18.11],[2007.9167,17.812],[2008.0,17.756],[2008.0833,17.643],[2008.1667,17.466],[2008.25,17.375],[2008.3333,17.466],[2008.4167,17.449],[2008.5,17.633],[2008.5833,17.354],[2008.6667,17.21],[2008.75,17.129],[2008.8333,17.203],[2008.9167,17.449],[2009.0,17.205],[2009.0833,17.119],[2009.1667,17.249],[2009.25,16.966],[2009.3333,16.331],[2009.4167,15.869],[2009.5,14.847],[2009.5833,14.079],[2009.6667,13.468],[2009.75,12.983],[2009.8333,12.814],[2009.9167,12.851],[2010.0,13.336],[2010.0833,13.501],[2010.1667,13.65],[2010.25,14.5],[2010.3333,15.075],[2010.4167,15.324],[2010.5,15.26],[2010.5833,15.781],[2010.6667,16.342],[2010.75,16.943],[2010.8333,17.404],[2010.9167,17.275],[2011.0,16.874],[2011.0833,16.744],[2011.1667,16.651],[2011.25,16.429],[2011.3333,16.355],[2011.4167,16.452],[2011.5,17.446],[2011.5833,17.513],[2011.6667,17.574],[2011.75,17.678],[2011.8333,17.293],[2011.9167,17.052],[2012.0,16.65],[2012.0833,16.687],[2012.1667,16.559],[2012.25,16.241],[2012.3333,15.971],[2012.4167,15.875],[2012.5,15.667],[2012.5833,15.532],[2012.6667,15.521],[2012.75,14.567],[2012.8333,14.593],[2012.9167,14.994],[2013.0,15.851],[2013.0833,15.736],[2013.1667,16.008],[2013.25,16.181],[2013.3333,16.236],[2013.4167,16.739],[2013.5,16.882],[2013.5833,17.054],[2013.6667,16.993],[2013.75,17.682],[2013.8333,17.663],[2013.9167,17.401],[2014.0,17.208],[2014.0833,17.308],[2014.1667,16.949],[2014.25,16.877],[2014.3333,16.986],[2014.4167,16.785],[2014.5,16.505],[2014.5833,16.572],[2014.6667,16.555],[2014.75,17.115],[2014.8333,17.316],[2014.9167,17.367],[2015.0,17.41],[2015.0833,17.252],[2015.1667,17.496],[2015.25,17.459],[2015.3333,17.444],[2015.4167,17.719],[2015.5,17.9],[2015.5833,17.606],[2015.6667,17.862],[2015.75,17.308],[2015.8333,17.02],[2015.9167,17.031],[2016.0,16.73],[2016.0833,16.867],[2016.1667,17.001],[2016.25,17.328],[2016.3333,17.366],[2016.4167,17.117],[2016.5,17.084],[2016.5833,17.298],[2016.6667,17.201],[2016.75,17.482],[2016.8333,17.319],[2016.9167,17.384],[2017.0,17.567],[2017.0833,17.646],[2017.1667,17.402],[2017.25,17.014],[2017.3333,17.002],[2017.4167,16.973],[2017.5,17.147],[2017.5833,17.856],[2017.6667,18.219],[2017.75,17.387],[2017.8333,17.747],[2017.9167,18.141],[2018.0,18.169],[2018.0833,18.211],[2018.1667,18.394],[2018.25,18.618],[2018.3333,18.798],[2018.4167,18.874],[2018.5,18.482],[2018.5833,17.716],[2018.6667,17.407],[2018.75,17.958],[2018.8333,17.789],[2018.9167,17.242],[2019.0,17.025],[2019.0833,16.682],[2019.1667,16.541],[2019.25,16.447],[2019.3333,15.902],[2019.4167,15.723],[2019.5,15.89],[2019.5833,16.089],[2019.6667,16.093],[2019.75,16.483],[2019.8333,16.57],[2019.9167,16.668],[2020.0,16.816],[2020.0833,17.194],[2020.1667,17.07],[2020.25,17.051],[2020.3333,17.304],[2020.4167,17.594],[2020.5,17.566],[2020.5833,16.994],[2020.6667,16.689],[2020.75,16.342],[2020.8333,16.237],[2020.9167,16.27],[2021.0,16.634],[2021.0833,16.516],[2021.1667,16.527],[2021.25,16.559],[2021.3333,16.561],[2021.4167,16.034],[2021.5,15.915],[2021.5833,15.904],[2021.6667,16.056],[2021.75,16.161],[2021.8333,16.09],[2021.9167,15.905],[2022.0,15.523],[2022.0833,15.706],[2022.1667,15.784],[2022.25,15.643],[2022.3333,15.469],[2022.4167,15.622],[2022.5,15.222],[2022.5833,15.705],[2022.6667,15.893],[2022.75,15.191],[2022.8333,15.221],[2022.9167,15.33],[2023.0,15.125],[2023.0833,14.888],[2023.1667,15.158],[2023.25,15.292],[2023.3333,15.158],[2023.4167,15.23],[2023.5,16.006],[2023.5833,15.992],[2023.6667,15.499],[2023.75,16.363]],"medel":16.97,"trend_sv_per_decennium":-0.92,"trend_linje":[[2004.2916666666667,17.89],[2024.2083333333333,16.05]],"mccarthy":{"trend":-1.0,"spann":[0.4,1.6],"period":"2004–2023","id":"mccarthy-2025"},"kalla":"RAPID-MOCHA 26,5° N","kalla_url":"https://rapid.ac.uk"},"avsnitt":{"nr":2,"titel":"Kan AMOC kollapsa? Atlantens stora havsströmmar","gast":"Ola Kalén","roll":"oceanograf vid SMHI","manad":"oktober 2026","bild":"assets/bilder/avsnitt2.jpg","text":"Vad är skillnaden mellan Golfströmmen och AMOC, hur mäts strömmarna och vad säger forskningen om försvagning och kollaps? Om kalla vintrar i Norden, ett tropiskt regnbälte som flyttar söderut och vad vi kan göra.","amnen":["amoc"],"lankar":{"youtube":"","spotify":"","apple":"","podbean":""}}};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const M = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const dTxt = d => { if (!d) return ""; const [y, mo, da] = String(d).split("-"); return da ? `${+da} ${M[+mo - 1]} ${y}` : mo ? `${M[+mo - 1]} ${y}` : y };
+const el = id => document.getElementById(id);
+const S = DATA.studier, byId = Object.fromEntries(S.map(s => [s.id, s]));
+
+const RIKT = {
+  "oroande": {n: "Pekar mot högre risk", c: "var(--l5)"},
+  "lugnande": {n: "Pekar mot lägre risk", c: "var(--l1)"},
+  "blandat/metod": {n: "Blandat eller metodfråga", c: "var(--muted)"},
+};
+const rikt = r => RIKT[r] || RIKT["blandat/metod"];
+const TYP = {"observation": "Observationer", "modell": "Modeller", "paleo": "Paleoklimat", "statistisk analys": "Statistisk analys", "översikt": "Översikter", "rapport": "Rapporter", "preprint": "Preprint"};
+const TYP1 = {"observation": "Observationer", "modell": "Modellstudie", "paleo": "Paleoklimat", "statistisk analys": "Statistisk analys", "översikt": "Översikt", "rapport": "Rapport", "preprint": "Preprint"};
+const refName = s => `${s.forfattare} ${s.ar}`;
+
+el("meta").textContent = `${S.length} studier och rapporter · senast genomgången ${dTxt(DATA.genomgang_datum)}`;
+
+/* hero: RAPID-mätningarna av AMOC vid 26,5° N */
+const R = DATA.rapid;
+const f1 = v => v.toLocaleString("sv-SE", {minimumFractionDigits: 1, maximumFractionDigits: 1}).replace("-", "−");
+function rita() {
+  const el = document.getElementById("chart"), W = Math.max(280, el.clientWidth);
+  const smal = W < 520, H = Math.round(Math.min(460, Math.max(280, W * (smal ? 0.85 : 0.62))));
+  const fs = smal ? 12 : 13;
+  // förklaringen mäts med samma typsnitt och bryts till två rader om den inte får plats
+  const ctx = (rita.c ||= document.createElement("canvas").getContext("2d")); ctx.font = `${fs - 1}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+  const lg = [["#8A919E", "Månadsmedel", 1, ""], ["#5AA8FF", "12 månaders medel", 2.4, ""], ["#FF7A3D", "Linjär trend", 2, ' stroke-dasharray="5 4"']];
+  let lx = smal ? 6 : 46, ly = 34, lgSvg = "";
+  for (const [c, t, w, d] of lg) { const bw = 24 + ctx.measureText(t).width + 16;
+    if (lx + bw > W) { lx = smal ? 6 : 46; ly += 18 }
+    lgSvg += `<line x1="${lx}" x2="${lx + 18}" y1="${ly}" y2="${ly}" stroke="${c}" stroke-width="${w}"${d}/><text x="${lx + 24}" y="${ly + 4}" fill="${c === "#8A919E" ? "#A3AAB5" : c}" font-size="${fs - 1}">${t}</text>`; lx += bw }
+  const m = {t: ly + 18, r: 12, b: 30, l: smal ? 40 : 46};
+  const x0 = 2004, x1 = 2024.5, y0 = 5, y1 = 26, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = y => m.l + (y - x0) / (x1 - x0) * pw, Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * ph;
+  const linje = pts => pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  let g = "";
+  for (const v of [5, 10, 15, 20, 25]) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#222B3C"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="#A3AAB5" font-size="${fs}">${v}${v === 25 ? " Sv" : ""}</text>`;
+  for (const yr of (smal ? [2005, 2015, 2024] : [2005, 2010, 2015, 2020])) g += `<text x="${X(yr)}" y="${H - 8}" text-anchor="middle" fill="#A3AAB5" font-size="${fs}">${yr}</text>`;
+  g += `<text x="${m.l - (smal ? 34 : 40)}" y="14" fill="#A3AAB5" font-size="${fs - 1}">${smal ? "AMOC vid 26,5° N, Sv" : "AMOC vid 26,5° N, i sverdrup (Sv = miljoner m³ vatten per sekund)"}</text>`;
+  g += lgSvg;
+  g += `<path d="${linje(R.manad.map(r => [r[0] + (r[1] - 0.5) / 12, r[2]]))}" fill="none" stroke="#8A919E" stroke-width="1" opacity=".75"/>`;
+  g += `<path d="${linje(R.glidande12)}" fill="none" stroke="#5AA8FF" stroke-width="2.4" stroke-linejoin="round"/>`;
+  g += `<path d="${linje(R.trend_linje)}" fill="none" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="7 5"/>`;
+  const tx = `Trend ${f1(R.trend_sv_per_decennium)} Sv per decennium`;
+  g += `<text x="${m.l + pw}" y="${Y(23.6)}" text-anchor="end" fill="#FF7A3D" font-size="${fs}" font-weight="600" id="trendtext">${tx}</text>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="AMOC mätt vid 26,5° N ${R.forsta.slice(0, 4)}–${R.sista.slice(0, 4)}: medel ${f1(R.medel)} Sv, linjär trend ${f1(R.trend_sv_per_decennium)} Sv per decennium.">${g}</svg>`;
+}
+document.getElementById("chart-cap").innerHTML = `Mätningar från RAPID-linjen tvärs över Atlanten, från Florida till Kanarieöarna, ${dTxt(R.forsta)} – ${dTxt(R.sista)}. Medel ${f1(R.medel)} Sv. Trenden är räknad på månadsmedlen. <a href="#${R.mccarthy.id}">McCarthy et al. 2025</a> anger för ${R.mccarthy.period} en försvagning på ${f1(-R.mccarthy.trend)} Sv per decennium (${f1(R.mccarthy.spann[0])}–${f1(R.mccarthy.spann[1])}) och att serien ännu är för kort för att skilja trenden från naturlig variation. Källa: <a href="${R.kalla_url}" rel="noopener">${R.kalla}</a>.`;
+rita();
+new ResizeObserver(() => rita()).observe(document.getElementById("chart"));
+
+/* lägesbild */
+const LC = ["var(--l5)", "var(--l4)", "var(--l1)", "var(--l2)", "var(--l3)"];
+el("lagebild").innerHTML = (DATA.lagesbild || []).map((l, i) => `<article style="--kc:${LC[i % LC.length]}">
+  <h3>${esc(l.rubrik)}</h3><p>${esc(l.text)}</p>
+  <div class="refs">${(l.kallor || []).filter(k => byId[k]).map(k => `<a href="#${k}">${esc(refName(byId[k]))}</a>`).join("")}</div></article>`).join("");
+
+/* studierna */
+let filt = "alla";
+const typer = [...new Set(S.map(s => s.typ))].filter(Boolean);
+function controls() {
+  const opts = [["alla", "Alla"], ...(S.some(s => s.ny) ? [["ny", "Nya sedan avsnittet"]] : []), ...typer.map(t => [t, TYP[t] || t])];
+  el("controls").innerHTML = opts.map(([k, n]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === filt}">${esc(n)}</button>`).join("") + `<span class="count" id="count"></span>`;
+}
+el("controls").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filt = b.dataset.f; controls(); render() };
+el("key").innerHTML = Object.values(RIKT).map(r => `<span><i style="--kc:${r.c}"></i>${r.n}</span>`).join("");
+const sortKey = s => s.datum || `${s.ar}-00-00`;
+function render() {
+  const L = S.filter(s => filt === "alla" || (filt === "ny" ? s.ny : s.typ === filt)).sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+  el("count").textContent = `${L.length} av ${S.length}`;
+  let last = null;
+  el("tl").innerHTML = L.map(s => { const r = rikt(s.riktning), yr = s.ar !== last ? s.ar : ""; last = s.ar;
+    const link = s.doi ? `https://doi.org/${s.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "")}` : s.url;
+    return `<li style="--kc:${r.c}"><span class="yr">${yr}</span><span class="node"></span>
+    <article class="study" id="${esc(s.id)}">
+      <div class="top"><span class="who">${esc(s.forfattare)}</span><span class="src">${esc(s.tidskrift)}${s.datum ? ", " + dTxt(s.datum) : ", " + s.ar}</span>
+        <span class="chip r" style="--kc:${r.c}">${r.n}</span><span class="chip">${esc(TYP1[s.typ] || s.typ)}</span>
+        ${s.ny ? `<span class="chip ny">Ny sedan avsnittet</span>` : ""}${s.verifierad === false ? `<span class="chip warn">Ej verifierad</span>` : ""}</div>
+      ${s.titel ? `<div class="ttl">${link ? `<a href="${esc(link)}" rel="noopener">${esc(s.titel)}</a>` : esc(s.titel)}</div>` : ""}
+      <p class="fynd">${esc(s.fynd)}</p>
+      <details class="more"><summary>Metod och osäkerhet</summary><dl>
+        <dt>Metod och omfattning</dt><dd>${esc(s.metod_omfang)}</dd>
+        <dt>Osäkerhet</dt><dd>${esc(s.osakerhet)}</dd>
+        ${link ? `<dt>Källa</dt><dd><a href="${esc(link)}" rel="noopener">${esc(s.doi ? "doi.org/" + s.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, "") : link)}</a></dd>` : ""}
+      </dl></details>
+    </article></li>` }).join("");
+}
+controls(); render();
+if (location.hash && byId[location.hash.slice(1)]) setTimeout(() => { const t = el(location.hash.slice(1)); t?.scrollIntoView(); t?.querySelector("details")?.setAttribute("open", "") }, 30);
+addEventListener("hashchange", () => { const t = byId[location.hash.slice(1)] && el(location.hash.slice(1)); if (!t) { filt = "alla"; return } if (!t.isConnected || !document.contains(t)) { filt = "alla"; controls(); render() } el(location.hash.slice(1))?.querySelector("details")?.setAttribute("open", "") });
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1); if (byId[id] && !el(id)) { filt = "alla"; controls(); render() } });
+
+/* om */
+const ep = DATA.avsnitt;
+el("om-text").innerHTML = `
+  <p><b>Senast genomgången:</b> ${dTxt(DATA.genomgang_datum)}.</p>
+  <ul>
+    <li>Vi tar med referentgranskade studier och större rapporter som har betytt mycket för bedömningen av AMOC. Varje studie är kontrollerad mot originalet (sammanfattning eller förlagets sida), och sammanfattningen här skiljer på försvagning och kollaps, och på modeller och mätningar.</li>
+    <li>Preprints, alltså studier som ännu inte är granskade, tas bara med om de är mycket uppmärksammade, och märks då tydligt.</li>
+    <li>Färgen för riktning är en förenkling. En studie kan peka mot högre risk på ett sätt och vara osäker på ett annat. Läs metod och osäkerhet på varje studie.</li>
+    <li>Bevakningen startade med källorna till ${ep ? `<a href="../avsnitt/index.html#avsnitt-${ep.nr}">avsnitt ${ep.nr} med ${esc(ep.gast)}</a>` : "avsnittet om AMOC"}. Studier som kommit efter avsnittet är märkta <span class="chip ny">Ny sedan avsnittet</span>.</li>
+  </ul>
+  ${(DATA.ej_verifierat || []).length ? `<p class="note"><b>Inte bekräftat ännu:</b> ${DATA.ej_verifierat.map(esc).join(" ")}</p>` : ""}`;
+</script>
+</body>
+</html>

@@ -1,0 +1,1224 @@
+{
+ "_om": "Kurerad information per gruvplats. Koncessionsdata (bolag, mineral, yta, datum) hämtas automatiskt från SGU:s register av bygg.py. Här står det som registret inte säger: fas, beskrivning, malmmängd, händelser och källor. 'sgu' = platsnamn i registret utan 'K nr N'. 'arne' = sidnummer i Müller (2026), bilaga 2. 'plats' = [lat, lon] för platser utan koncession i registret.",
+ "projekt": [
+  {
+   "id": "per-geijer",
+   "namn": "Per Geijer",
+   "sgu": [
+    "Luossavaara K nr 2"
+   ],
+   "fas": "ansokt",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn",
+    "Fosfor (apatit)",
+    "Sällsynta jordartsmetaller"
+   ],
+   "mt": 1300,
+   "mt_text": "1,3 miljarder ton mineraltillgång",
+   "text": "Stor järnmalmsfyndighet strax norr om Kiruna. LKAB vill bryta järn och även utvinna fosfor och sällsynta jordartsmetaller. Ansökan om bearbetningskoncession heter Luossavaara K nr 2 i registret (2023). Länsstyrelsen tillstyrkte i september 2026 med villkor för rennäringen. Miljötillstånd är inte sökt. Klassad som strategiskt projekt av EU, vilket ger kortare handläggningstider.",
+   "konflikt": "Gabna sameby: gruvan hotar den sista passagen för renarna förbi Kiruna.",
+   "arne": 293,
+   "handelser": [
+    {
+     "datum": "2023-06-12",
+     "text": "LKAB ansöker om bearbetningskoncession (Luossavaara K nr 2)."
+    },
+    {
+     "datum": "2026-03-26",
+     "text": "LKAB redovisar större mineraltillgångar i Per Geijer (1,3 miljarder ton)."
+    },
+    {
+     "datum": "2026-09-25",
+     "text": "Länsstyrelsen Norrbotten tillstyrker koncessionen med villkor för rennäringen."
+    }
+   ],
+   "kallor": [
+    "Länsstyrelsen Norrbotten, 25 sep 2026",
+    "SVT Norrbotten, 30 sep 2026"
+   ]
+  },
+  {
+   "id": "viscaria",
+   "namn": "Viscaria",
+   "sgu": [
+    "Viscaria"
+   ],
+   "fas": "bygg",
+   "bolag": "Viscaria",
+   "huvud": [
+    "Koppar"
+   ],
+   "mt": 108,
+   "mt_text": "108 Mt mineraltillgång, 3,6 Mt per år planerat",
+   "text": "Koppargruva utanför Kiruna som var i drift 1983–1997. Alla tillstånd är klara och arbetet på plats är i full gång. Produktionen väntas starta 2027 och nå full kapacitet 2029.",
+   "arne": 293,
+   "handelser": [
+    {
+     "datum": "2021",
+     "text": "Regeringen beviljar bearbetningskoncession."
+    },
+    {
+     "datum": "2025-04",
+     "text": "Domstolen avslår överklaganden av miljötillståndet."
+    },
+    {
+     "datum": "2027",
+     "text": "Planerad produktionsstart.",
+     "plan": true
+    }
+   ]
+  },
+  {
+   "id": "sahavaara",
+   "namn": "Sahavaara/Palotieva",
+   "sgu": [
+    "Sahavaara"
+   ],
+   "fas": "klar",
+   "bolag": "Kaunis Iron",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "Järnmalmsfyndighet i Pajala, granne med Kaunis Irons gruva Tapuli. Mark- och miljööverdomstolen biföll ansökan 2025, men lägre järnmalmspriser och svagare dollar gör det osäkert om gruvan startar. Beslutet ingår i bolagets strategiöversyn.",
+   "arne": 294,
+   "handelser": [
+    {
+     "datum": "2025",
+     "text": "Mark- och miljööverdomstolen beviljar Kaunis Irons ansökan."
+    },
+    {
+     "datum": "2026-02-02",
+     "text": "HD ger inte prövningstillstånd. Miljötillståndet för Sahavaara, Palotieva och Tapuli vinner laga kraft."
+    }
+   ],
+   "kallor": [
+    "SVT Norrbotten, feb 2026"
+   ]
+  },
+  {
+   "id": "nautanen",
+   "namn": "Nautanen",
+   "sgu": [
+    "Nautanen"
+   ],
+   "fas": "konc",
+   "bolag": "Boliden",
+   "huvud": [
+    "Koppar"
+   ],
+   "mt": 50,
+   "mt_text": "drygt 50 Mt kartlagt, kopparhalt över 1 %",
+   "text": "Kopparfyndighet norr om Gällivare där det bröts lite i början av 1900-talet. Malmen ska köras till anrikningsverket i Aitik. Kopparhalten är hög jämfört med de flesta gruvor i dag.",
+   "arne": 294,
+   "handelser": [
+    {
+     "datum": "2026-05",
+     "text": "Regeringen godkänner Bolidens ansökan om bearbetningskoncession."
+    }
+   ]
+  },
+  {
+   "id": "nunasvaara-sodra",
+   "namn": "Nunasvaara södra",
+   "sgu": [
+    "Nunasvaara Södra"
+   ],
+   "fas": "klar",
+   "bolag": "Talga",
+   "huvud": [
+    "Grafit"
+   ],
+   "mt": 35,
+   "mt_text": "35 Mt kartlagt i hela området; upp till 120 000 ton per år",
+   "text": "Liten grafitgruva utanför Vittangi. Alla tillstånd är klara. Grafiten ska förädlas i Luleå till batterikvalitet. Brytningen planeras starta 2029. Klassad som strategiskt projekt av EU.",
+   "konflikt": "Berörda samebyar och Naturskyddsföreningen är emot, bland annat på grund av risker för Torneälven.",
+   "arne": 295,
+   "handelser": [
+    {
+     "datum": "2029",
+     "text": "Planerad start av brytningen.",
+     "plan": true
+    }
+   ],
+   "arne_grupp": "Nunasvaara/Niska"
+  },
+  {
+   "id": "nunasvaara-niska",
+   "namn": "Nunasvaara norra och Niska",
+   "sgu": [
+    "Nunasvaara Norra",
+    "Niska Norra",
+    "Niska Södra"
+   ],
+   "fas": "overkl",
+   "bolag": "Talga",
+   "huvud": [
+    "Grafit"
+   ],
+   "text": "Tre grafitfyndigheter några kilometer från Nunasvaara södra. Bergsstaten beviljade koncession 8 december 2025. Naturskyddsföreningen i Norrbotten överklagade till regeringen, som inte har avgjort ärendet. Miljötillstånd är inte sökt.",
+   "konflikt": "Samma konflikt som Nunasvaara södra.",
+   "arne": 295,
+   "handelser": [
+    {
+     "datum": "2025-12-08",
+     "text": "Bergsstaten beviljar bearbetningskoncessioner."
+    },
+    {
+     "datum": "2026-02-23",
+     "text": "Naturskyddsföreningen kompletterar sitt överklagande till regeringen."
+    }
+   ],
+   "kallor": [
+    "Naturskyddsföreningen Norrbotten, 23 feb 2026"
+   ],
+   "arne_grupp": "Nunasvaara/Niska"
+  },
+  {
+   "id": "sarvisto",
+   "namn": "Sarvisto",
+   "sgu": [
+    "Sarvisto"
+   ],
+   "fas": "konc",
+   "bolag": "GeoReality",
+   "huvud": [
+    "Grafit"
+   ],
+   "mt": 4,
+   "mt_text": "drygt 4 Mt",
+   "text": "Grafitfyndighet i Pajala kommun med ungefär lika hög grafithalt som Talgas. Ett litet familjebolag fick koncession 2025, men enligt grundaren krävs att större aktörer går in i projektet.",
+   "arne": 296,
+   "handelser": [
+    {
+     "datum": "2025",
+     "text": "Bergsstaten beviljar bearbetningskoncession."
+    }
+   ]
+  },
+  {
+   "id": "kallak",
+   "namn": "Kallak/Gallok",
+   "sgu": [
+    "Kallak"
+   ],
+   "fas": "konc",
+   "bolag": "Beowulf Mining",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "Planerad järnmalmsgruva väster om Jokkmokk. Regeringen beviljade koncession 2022 med villkor för renskötseln. Bolaget har haft svårt att få kapital, och i juni 2026 blev investmentbolaget Bacchus Capital majoritetsägare.",
+   "konflikt": "Ett av Sveriges mest omstridda gruvprojekt. Samebyar och miljöengagerade har drivit motstånd i över 15 år.",
+   "arne": 296,
+   "handelser": [
+    {
+     "datum": "2022-03",
+     "text": "Regeringen beviljar bearbetningskoncession."
+    },
+    {
+     "datum": "2026-06",
+     "text": "Bacchus Capital investerar och blir majoritetsägare i Beowulf Mining."
+    }
+   ]
+  },
+  {
+   "id": "laver",
+   "namn": "Laver",
+   "sgu": [
+    "Laver"
+   ],
+   "fas": "konc",
+   "bolag": "Boliden",
+   "huvud": [
+    "Koppar"
+   ],
+   "mt": 1000,
+   "mt_text": "närmare 1 miljard ton mineraltillgång",
+   "text": "Stor kopparfyndighet med låga halter, liknar Aitik. Den ligger i Piteälvens avrinningsområde, en skyddad nationalälv och Natura 2000-område. En ny, mindre ansökan godkändes 2025 och regeringen bekräftade 2026. Natura 2000-prövningen återstår.",
+   "konflikt": "Natura 2000 och nationalälven Piteälven.",
+   "arne": 297,
+   "handelser": [
+    {
+     "datum": "2025-09",
+     "text": "Bergsstaten godkänner Bolidens nya ansökan."
+    },
+    {
+     "datum": "2026-08",
+     "text": "Regeringen avslår överklagandet och beviljar koncessionen."
+    }
+   ]
+  },
+  {
+   "id": "arvidsjaur",
+   "namn": "Arvidsjaurprojektet (Glommersträsk)",
+   "sgu": [
+    "Eva",
+    "Svartliden"
+   ],
+   "fas": "vilande",
+   "bolag": "Viscaria",
+   "huvud": [
+    "Koppar",
+    "Zink och bly"
+   ],
+   "text": "Koppar- och zinkfyndigheter vid Glommersträsk, kända i hundra år. Viscaria har två koncessioner men satsar nu allt på gruvan vid Kiruna. Intresset kan komma tillbaka om några år.",
+   "arne": 298,
+   "handelser": []
+  },
+  {
+   "id": "ronnbacken",
+   "namn": "Rönnbäcken",
+   "sgu": [
+    "Rönnbäcken"
+   ],
+   "fas": "vilande",
+   "bolag": "Bluelake Mineral",
+   "huvud": [
+    "Nickel, kobolt m.m."
+   ],
+   "mt": 600,
+   "mt_text": "600 Mt planerat i tre dagbrott, nickelhalt 0,18 %",
+   "text": "Planerad stor nickelgruva i fjällen söder om Tärnaby. Det finns tre koncessioner men lite har hänt på tio år, eftersom gruvan knappast är lönsam med dagens nickelpris. EU sa nej till att klassa den som strategiskt projekt.",
+   "konflikt": "Starkt motstånd från samiskt håll och miljöengagerade.",
+   "arne": 299,
+   "handelser": []
+  },
+  {
+   "id": "stekenjokk",
+   "namn": "Stekenjokk/Levi",
+   "sgu": [
+    "Stekenjokk",
+    "Levi"
+   ],
+   "fas": "konc",
+   "bolag": "Bluelake Mineral",
+   "huvud": [
+    "Koppar",
+    "Zink och bly"
+   ],
+   "text": "Återstart av en gruva på kalfjället nära norska gränsen, i drift 1976–1988. Brytningen ska ske på vintern när renarna inte är där, och anrikningsverket ska ligga i Norge. Regeringen godkände koncessionen efter att Bergsstaten sagt nej. Bolaget fick in nytt kapital 2026.",
+   "konflikt": "Stora effekter på renskötseln; svåra miljöfrågor.",
+   "arne": 300,
+   "handelser": [
+    {
+     "datum": "2024",
+     "text": "Regeringen ändrar Bergsstatens beslut och beviljar koncession."
+    }
+   ]
+  },
+  {
+   "id": "barsele",
+   "namn": "Barsele",
+   "sgu": [
+    "Barsele"
+   ],
+   "fas": "konc",
+   "bolag": "Goldsky Resources",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "mt": 35,
+   "mt_text": "drygt 35 Mt, 1,3–2,0 g guld per ton",
+   "text": "Guldfyndighet öster om Storuman, ett av de hetaste projekten i Sverige just nu. Koncessioner finns och området är riksintresse. En lönsamhetsberäkning skulle presenteras under 2026.",
+   "arne": 300,
+   "handelser": []
+  },
+  {
+   "id": "stortjarnhobben",
+   "namn": "Stortjärnhobben",
+   "sgu": [
+    "Stortjärnhobben"
+   ],
+   "fas": "konc",
+   "bolag": "Lappland Guldprospektering",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "mt": 6,
+   "mt_text": "cirka 6 Mt, drygt 1 g guld per ton",
+   "text": "Guldfyndighet sydost om Storuman med koncession sedan 2007. Bolaget har sökt tillstånd för provbrytning. Ett anrikningsverk i närheten (Pauträsk) gör en gruva tänkbar.",
+   "arne": 301,
+   "handelser": [
+    {
+     "datum": "2007",
+     "text": "Bergsstaten beviljar bearbetningskoncession."
+    }
+   ]
+  },
+  {
+   "id": "vargbacken",
+   "namn": "Vargbäcken",
+   "sgu": [
+    "Vargbäcken"
+   ],
+   "fas": "klar",
+   "bolag": "Botnia Gold",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Guldfyndighet vid Vindelälven, granne med Botnia Golds lilla gruva i Fäbodtjärn. Miljötillstånd finns. Koncessionen gäller till hösten 2028, så ett beslut behövs snart.",
+   "arne": 301,
+   "handelser": [
+    {
+     "datum": "2028-10-13",
+     "text": "Koncessionen löper ut om den inte förlängs.",
+     "plan": true
+    }
+   ]
+  },
+  {
+   "id": "faboliden",
+   "namn": "Fäboliden",
+   "sgu": [
+    "Fäboliden"
+   ],
+   "fas": "avslag",
+   "bolag": "Dragon Mining",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "mt_text": "300 000 ton per år i nya planen",
+   "text": "Guldfyndighet mellan Lycksele och Vilhelmina. Mark- och miljööverdomstolen sa nej till miljötillstånd 2024, bland annat på grund av malmtransporterna. Bolaget arbetar med en ny, mindre ansökan.",
+   "konflikt": "Renskötsel, boende längs transportvägen och den naturskyddade Örån.",
+   "arne": 302,
+   "handelser": [
+    {
+     "datum": "2024",
+     "text": "Mark- och miljööverdomstolen avslår miljötillstånd."
+    },
+    {
+     "datum": "2026-08",
+     "text": "Samrådsmöte i Vinliden om ny ansökan."
+    }
+   ]
+  },
+  {
+   "id": "algtrask",
+   "namn": "Älgträsk",
+   "sgu": [
+    "Älgträsk"
+   ],
+   "fas": "konc",
+   "bolag": "Boliden",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "mt": 9,
+   "mt_text": "9 Mt, cirka 2 g guld per ton",
+   "text": "Känd guldfyndighet där Boliden har koncession. Den har inte bedömts lönsam, men stigande guldpriser gjorde att Boliden tog fram projektet igen i början av 2026.",
+   "arne": 302,
+   "handelser": [
+    {
+     "datum": "2026-02",
+     "text": "Bolidens vd säger att projektet dammats av."
+    }
+   ]
+  },
+  {
+   "id": "bottenviken",
+   "namn": "Bottenviken (noduler)",
+   "sgu": [],
+   "plats": [
+    64.62,
+    21.75
+   ],
+   "ungefar": true,
+   "kommun": "utanför Skellefteå",
+   "lan": "Västerbottens län",
+   "fas": "tidig",
+   "bolag": "Scandinavian Ocean Minerals",
+   "huvud": [
+    "Övrigt"
+   ],
+   "mt": 0.25,
+   "mt_text": "250 000 ton noduler",
+   "text": "Plan på att suga upp metallrika klumpar (noduler) från havsbotten utanför Skellefteå. Samrådsunderlag 2025. Kräver tillstånd från regeringen, och bolaget sökte finansiärer 2026.",
+   "arne": 302,
+   "handelser": [
+    {
+     "datum": "2025",
+     "text": "Samrådsunderlag om utvinning presenteras."
+    }
+   ]
+  },
+  {
+   "id": "liden",
+   "namn": "Liden/Järkvissle",
+   "sgu": [
+    "Järkvissle"
+   ],
+   "fas": "ansokt",
+   "bolag": "Asera Mining",
+   "huvud": [
+    "Litium m.m."
+   ],
+   "mt": 2,
+   "mt_text": "drygt 2 Mt",
+   "text": "Liten litiumfyndighet vid Järkvissle, norr om Liden, planerad som underjordsgruva. Registret visar en ansökan om koncession från augusti 2025, inte en beviljad. Ansökan var ute på remiss vintern 2025–2026.",
+   "konflikt": "Kritik från boende och myndigheter, bland annat om risker för Sundsvalls dricksvatten.",
+   "arne": 303,
+   "handelser": [
+    {
+     "datum": "2025-08-29",
+     "text": "Ansökan om bearbetningskoncession lämnas in."
+    }
+   ],
+   "kallor": [
+    "Sundsvalls kommun, sidan om ansökan i Järkvissle (juni 2026)"
+   ]
+  },
+  {
+   "id": "haggan",
+   "namn": "Häggån",
+   "sgu": [
+    "Häggån"
+   ],
+   "fas": "ansokt",
+   "bolag": "Aura Energy",
+   "huvud": [
+    "Uran",
+    "Vanadin"
+   ],
+   "mt": 65,
+   "mt_text": "65 Mt planerat i dagbrott, ur en fyndighet på cirka 2 miljarder ton",
+   "text": "Alunskifferfyndighet söder om Storsjön i Jämtland. Ansökan om koncession lämnades in i augusti 2024 av Vanadis Battery Metals AB, Aura Energys dotterbolag, då utan uran. Uranförbudet hävdes 1 januari 2026 och beslut väntas tidigast 2028. Länsstyrelsen Jämtland avstyrkte koncessionen. I januari 2026 avtalade Aura om att föra över projektet till SIU Metals.",
+   "konflikt": "Starkt lokalt motstånd.",
+   "arne": 303,
+   "handelser": [
+    {
+     "datum": "2024-08-27",
+     "text": "Ansökan om bearbetningskoncession lämnas in."
+    },
+    {
+     "datum": "2026-01-01",
+     "text": "Förbudet mot uranbrytning hävs."
+    },
+    {
+     "datum": "2028",
+     "text": "Tidigaste beslut.",
+     "plan": true
+    }
+   ],
+   "kallor": [
+    "Länsstyrelsen Jämtland, yttrande dnr 8341-2025",
+    "SVT Jämtland, 17 dec 2025",
+    "SVT Jämtland, 13 maj 2026"
+   ]
+  },
+  {
+   "id": "viken",
+   "namn": "Viken",
+   "sgu": [],
+   "plats": [
+    63.05,
+    14.45
+   ],
+   "ungefar": true,
+   "kommun": "Bergs kommun (Oviken)",
+   "lan": "Jämtlands län",
+   "fas": "tidig",
+   "bolag": "District Metals",
+   "huvud": [
+    "Uran",
+    "Vanadin"
+   ],
+   "mt": 127,
+   "mt_text": "127 Mt planerat på 13 år, ur en fyndighet på 4,3 miljarder ton",
+   "text": "Enorm alunskifferfyndighet vid Oviken. Bolaget har bara undersökningstillstånd och kallar den världens största oexploaterade urantillgång. En preliminär lönsamhetsstudie kom i juni 2026.",
+   "arne": 304,
+   "handelser": [
+    {
+     "datum": "2026-06",
+     "text": "District Metals presenterar preliminär lönsamhetsstudie."
+    }
+   ]
+  },
+  {
+   "id": "woxna",
+   "namn": "Woxna",
+   "sgu": [
+    "Kringelgruvan"
+   ],
+   "fas": "vilande",
+   "bolag": "Leading Edge Materials",
+   "huvud": [
+    "Grafit"
+   ],
+   "mt": 3,
+   "mt_text": "3 Mt, 100 000 ton per år i kapacitet",
+   "text": "Grafitgruva i Hälsingland som legat i malpåse sedan 2011. Arne bedömer en återstart som osannolik med dagens priser. Nya borrningar aviserades i september 2026.",
+   "arne": 305,
+   "handelser": [
+    {
+     "datum": "2026-09",
+     "text": "Bolaget aviserar nya borrningar."
+    }
+   ]
+  },
+  {
+   "id": "blotberget",
+   "namn": "Blötberget och Håksberg",
+   "sgu": [
+    "Blötbergsgruvan",
+    "Håksbergsgruvan",
+    "Södra Väsmanfältet"
+   ],
+   "fas": "klar",
+   "bolag": "Nordic Iron Ore",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "Gamla järnmalmsgruvor vid Ludvika. Miljötillstånd finns sedan 2014, men arbetet med en slutlig lönsamhetskalkyl har avbrutits. Arne bedömer vägen till återstart som lång.",
+   "arne": 305,
+   "handelser": [
+    {
+     "datum": "2014",
+     "text": "Miljötillstånd för Blötberget och Håksberg."
+    }
+   ]
+  },
+  {
+   "id": "tomtebo",
+   "namn": "Tomtebo",
+   "sgu": [],
+   "plats": [
+    60.33,
+    15.85
+   ],
+   "ungefar": true,
+   "kommun": "Bergslagen",
+   "lan": "Dalarnas län",
+   "fas": "tidig",
+   "bolag": "District Metals",
+   "huvud": [
+    "Zink och bly",
+    "Koppar"
+   ],
+   "text": "Gamla gruvplatser i Bergslagen. Avtalet med Boliden om provborrningar avslutades 2025. Projektet är med på Arnes lista för att det ligger nära Bolidens anrikningsverk i Garpenberg.",
+   "arne": 306,
+   "handelser": [
+    {
+     "datum": "2025",
+     "text": "Samarbetsavtalet med Boliden avslutas."
+    }
+   ]
+  },
+  {
+   "id": "dannemora",
+   "namn": "Dannemora",
+   "sgu": [
+    "Dannemora"
+   ],
+   "fas": "vilande",
+   "bolag": "Granex",
+   "huvud": [
+    "Järn"
+   ],
+   "mt": 30,
+   "mt_text": "drygt 30 Mt",
+   "text": "Järnmalmsgruva i Uppland som gick i konkurs 2014 efter två års drift. Ägaren satsar i första hand på en gruva i Nordnorge.",
+   "arne": 306,
+   "handelser": [
+    {
+     "datum": "2014",
+     "text": "Konkurs efter två års drift."
+    }
+   ]
+  },
+  {
+   "id": "vindfall",
+   "namn": "Vindfall",
+   "sgu": [
+    "Vindfall"
+   ],
+   "fas": "konc",
+   "bolag": "Lovisagruvan",
+   "huvud": [
+    "Zink och bly"
+   ],
+   "text": "Små men rika zink- och blyfyndigheter utanför Sandviken (Vindfall och Sörtärnan). Bolaget siktar på att starta inom några år.",
+   "konflikt": "Lokalt motstånd kopplat till närheten till sjön Storsjön.",
+   "arne": 307,
+   "handelser": []
+  },
+  {
+   "id": "henneviken",
+   "namn": "Henneviken",
+   "sgu": [],
+   "plats": [
+    58.9,
+    12.4
+   ],
+   "ungefar": true,
+   "kommun": "Dalsland",
+   "lan": "Västra Götalands län",
+   "fas": "tidig",
+   "bolag": "Arctic Minerals",
+   "huvud": [
+    "Koppar",
+    "Guld och silver"
+   ],
+   "mt": 55,
+   "mt_text": "55 Mt med 0,8 % koppar (bolagets beräkning)",
+   "text": "Koppar- och silverfyndighet i Dalsland. Ansökan om koncession ska enligt planen lämnas in i slutet av 2027. Regeringen sa nej till en gruva här 1998.",
+   "konflikt": "Riksintressen för turism, friluftsliv, natur och kulturmiljö; en vattentäkt för tre orter.",
+   "arne": 307,
+   "handelser": [
+    {
+     "datum": "2026-06",
+     "text": "Arbetet med ansökan om bearbetningskoncession inleds."
+    },
+    {
+     "datum": "2027",
+     "text": "Planerad ansökan om koncession.",
+     "plan": true
+    }
+   ]
+  },
+  {
+   "id": "norra-karr",
+   "namn": "Norra Kärr",
+   "sgu": [
+    "Norra Kärr"
+   ],
+   "fas": "konc",
+   "bolag": "Leading Edge Materials",
+   "huvud": [
+    "Sällsynta jordartsmetaller"
+   ],
+   "text": "Fyndighet med sällsynta jordartsmetaller vid Vättern. Ansökan fick göras om efter en dom 2016. Regeringen beviljade koncession i juni 2026, men bolaget har ännu inte visat hur metallerna ska utvinnas.",
+   "konflikt": "Starkt lokalt motstånd, bland annat om risker för Vättern.",
+   "arne": 308,
+   "handelser": [
+    {
+     "datum": "2016",
+     "text": "Högsta förvaltningsdomstolen underkänner tidigare koncession."
+    },
+    {
+     "datum": "2026-06",
+     "text": "Regeringen beviljar bearbetningskoncession."
+    }
+   ]
+  },
+  {
+   "id": "gladhammar",
+   "namn": "Gladhammar",
+   "sgu": [
+    "Gladhammar"
+   ],
+   "fas": "konc",
+   "bolag": "Crustal",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Mindre guldfyndighet nära Västervik med koncession sedan tidigare. Bolaget prospekterar för att hitta mer i närheten.",
+   "arne": 308,
+   "handelser": []
+  },
+  {
+   "id": "aitik",
+   "namn": "Aitik",
+   "sgu": [
+    "Aitik"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Koppar"
+   ],
+   "text": "Sveriges största koppargruva, söder om Gällivare. Kopparhalten i malmen har sjunkit till omkring 0,15 %. Cirka 39 Mt malm bröts 2025, inklusive Liikavaara (Boliden, mineralreserver 2025).",
+   "kallor": [
+    {
+     "titel": "Boliden, Summary Report Mineral Resources and Mineral Reserves 2025, Aitik (avsnitt 3.1)",
+     "url": "https://www.boliden.com/4900d4/globalassets/operations/exploration/mineral-resources-and-mineral-reserves-pdf/2025/mineral-resources-and-mineral-reserves-aitik-2025-12-31.pdf",
+     "datum": "2026-01-26"
+    },
+    {
+     "titel": "Boliden, Mineral Resources and Mineral Reserves 2025 (pressmeddelande)",
+     "url": "https://news.cision.com/boliden/r/mineral-resources-and-mineral-reserves-2025,c4301196",
+     "datum": "2026-02-03"
+    },
+    {
+     "titel": "Boliden, Interim Report for the third quarter of 2026 (PDF, s. 2, 7, 32–34)",
+     "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+     "datum": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "liikavaara",
+   "namn": "Liikavaara",
+   "sgu": [
+    "Liikavaara"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Koppar"
+   ],
+   "text": "Koppargruva nära Aitik som började producera 2024. Malmen blandas in i Aitiks malmflöde.",
+   "kallor": [
+    "SVT Norrbotten, 14 nov 2024"
+   ]
+  },
+  {
+   "id": "kiirunavaara",
+   "namn": "Kiirunavaara",
+   "sgu": [
+    "Kiirunavaara"
+   ],
+   "fas": "drift",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "LKAB:s stora järnmalmsgruva i Kiruna. I drift 2026: LKAB redovisar bergtekniska utmaningar men har hållit uppe produktionen (delårsrapport Q3 2026).",
+   "kallor": [
+    {
+     "titel": "LKAB, Delårsrapport tredje kvartalet 2026 (PDF, s. 2 och 7)",
+     "url": "https://mb.cision.com/Main/11419/4416202/4342727.pdf",
+     "datum": "2026-10-28"
+    },
+    {
+     "titel": "LKAB, Års- och hållbarhetsredovisning 2025 (PDF)",
+     "url": "https://lkab.com/wp-content/uploads/2026/03/LKAB_Ars-hallbarhetsredovisning-2025.pdf",
+     "datum": "2026-03-26"
+    }
+   ]
+  },
+  {
+   "id": "luossavaara",
+   "namn": "Luossavaara",
+   "sgu": [
+    "Luossavaara K nr 1"
+   ],
+   "fas": "ejbedomd",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "Gammal järnmalmsgruva norr om Kiruna centrum. LKAB:s nya ansökan i området (Luossavaara K nr 2) gäller Per Geijer och visas som ett eget projekt."
+  },
+  {
+   "id": "malmberget",
+   "namn": "Malmberget",
+   "sgu": [
+    "Malmberget"
+   ],
+   "fas": "drift",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "LKAB:s järnmalmsgruva i Gällivare. Drygt tio av ett 20-tal malmkroppar bryts (LKAB, delårsrapport Q3 2026). En ny koncession (Malmberget K nr 8) söktes 2025.",
+   "kallor": [
+    {
+     "titel": "LKAB, Delårsrapport tredje kvartalet 2026 (PDF, s. 2 och 7)",
+     "url": "https://mb.cision.com/Main/11419/4416202/4342727.pdf",
+     "datum": "2026-10-28"
+    },
+    {
+     "titel": "LKAB, Års- och hållbarhetsredovisning 2025 (PDF)",
+     "url": "https://lkab.com/wp-content/uploads/2026/03/LKAB_Ars-hallbarhetsredovisning-2025.pdf",
+     "datum": "2026-03-26"
+    }
+   ]
+  },
+  {
+   "id": "svappavaara",
+   "namn": "Svappavaara (Leveäniemi; Gruvberget bryts inte)",
+   "sgu": [
+    "Gruvberget",
+    "Leveäniemi"
+   ],
+   "fas": "drift",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "LKAB:s gruvor i Svappavaara. Under 2026 bryts malm bara i Leveäniemi (LKAB, delårsrapport Q3 2026). Gruvberget bryts inte och redovisas som projekt utan mineralreserver (LKAB:s årsredovisning 2025). Leveäniemi K nr 2 beviljades 2026 men är överklagad.",
+   "kallor": [
+    {
+     "titel": "LKAB, Delårsrapport tredje kvartalet 2026 (PDF, s. 2 och 7)",
+     "url": "https://mb.cision.com/Main/11419/4416202/4342727.pdf",
+     "datum": "2026-10-28"
+    },
+    {
+     "titel": "LKAB, Års- och hållbarhetsredovisning 2025 (PDF)",
+     "url": "https://lkab.com/wp-content/uploads/2026/03/LKAB_Ars-hallbarhetsredovisning-2025.pdf",
+     "datum": "2026-03-26"
+    }
+   ]
+  },
+  {
+   "id": "mertainen",
+   "namn": "Mertainen",
+   "sgu": [
+    "Mertainen"
+   ],
+   "fas": "vilande",
+   "bolag": "LKAB",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "LKAB:s järnmalmsgruva nära Svappavaara. Lades i malpåse 2016, kördes tillfälligt hösten 2021 till mars 2022 och stängdes igen med beredskap för omstart.",
+   "kallor": [
+    "LKAB, 2016",
+    "Bitz magasin, sep 2022"
+   ]
+  },
+  {
+   "id": "tapuli",
+   "namn": "Tapuli",
+   "sgu": [
+    "Tapuli"
+   ],
+   "fas": "drift",
+   "bolag": "Kaunis Iron",
+   "huvud": [
+    "Järn"
+   ],
+   "text": "Kaunis Irons järnmalmsgruva i Pajala, 1,9 miljoner ton koncentrat 2025. Bolaget har sagt att Tapuli producerar enligt plan till slutet av 2027. Högsta domstolen gav inte prövningstillstånd i februari 2026, så miljötillståndet för Tapuli, Palotieva och Sahavaara har vunnit laga kraft. En ny koncession (Tapuli K nr 4) söktes i januari 2026.",
+   "handelser": [
+    {
+     "datum": "2026-01-21",
+     "text": "Ansökan om ny koncession, Tapuli K nr 4."
+    },
+    {
+     "datum": "2026-02-02",
+     "text": "HD ger inte prövningstillstånd; miljötillståndet vinner laga kraft."
+    }
+   ],
+   "kallor": [
+    "Kaunis Holding, pressmeddelande 27 nov 2025 och årsredovisning 2025",
+    "SVT Norrbotten, feb 2026"
+   ]
+  },
+  {
+   "id": "garpenberg",
+   "namn": "Garpenberg",
+   "sgu": [
+    "Garpenberg"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Zink och bly",
+    "Guld och silver"
+   ],
+   "text": "Bolidens zink- och silvergruva i Hedemora. Ovanlig seismisk aktivitet stoppade all produktion 14 mars 2026. Driften återupptogs i slutet av april men är reducerad: Boliden räknar med cirka 1,5 Mt anrikad malm 2026, mot cirka 3,6 Mt 2025.",
+   "kallor": [
+    {
+     "titel": "Boliden, Consequences of abnormal seismic activity at the Garpenberg mine (pressmeddelande)",
+     "url": "https://investors.boliden.com/en/press/consequences-abnormal-seismic-activity-garpenberg-mine-2437669",
+     "datum": "2026-03-25"
+    },
+    {
+     "titel": "Boliden, Interim Report for the third quarter of 2026 (PDF, s. 2, 7, 32–34)",
+     "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+     "datum": "2026-10-29"
+    },
+    {
+     "titel": "Boliden, Mineral Resources and Mineral Reserves 2025 (pressmeddelande)",
+     "url": "https://news.cision.com/boliden/r/mineral-resources-and-mineral-reserves-2025,c4301196",
+     "datum": "2026-02-03"
+    }
+   ],
+   "handelser": [
+    {
+     "datum": "2026-03-14",
+     "text": "Ovanlig seismisk aktivitet stoppar all produktion."
+    },
+    {
+     "datum": "2026-04",
+     "text": "Produktionen återupptas i reducerad takt."
+    }
+   ]
+  },
+  {
+   "id": "zinkgruvan",
+   "namn": "Zinkgruvan",
+   "sgu": [
+    "Zinkgruvan",
+    "Klara",
+    "Dalby"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Zink och bly",
+    "Koppar"
+   ],
+   "text": "Zinkgruva i Askersund. Boliden köpte den av Lundin Mining i april 2025.",
+   "kallor": [
+    "Boliden, pressmeddelande 16 apr 2025"
+   ]
+  },
+  {
+   "id": "kristineberg",
+   "namn": "Kristineberg",
+   "sgu": [
+    "Kristineberg"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Zink och bly",
+    "Koppar"
+   ],
+   "text": "Bolidens underjordsgruva i Lycksele kommun, i drift sedan 1940. 2025 bröts 335 kt malm i Kristineberg och 116 kt i Rävliden. Boliden anger livslängd till 2037.",
+   "kallor": [
+    {
+     "titel": "Boliden, Summary Report Mineral Resources and Mineral Reserves 2025, Kristineberg (avsnitt 3.1, tabell 14–15)",
+     "url": "https://www.boliden.com/4900d3/globalassets/operations/exploration/mineral-resources-and-mineral-reserves-pdf/2025/mineral-resources-and-mineral-reserves-kristineberg-2025-12-31.pdf",
+     "datum": "2026-01-26"
+    },
+    {
+     "titel": "Boliden, The Boliden Area (bolagets webbsida, odaterad, innehåller 2025-siffror; läst 2026-11-28)",
+     "url": "https://www.boliden.com/operations/mines/boliden-area",
+     "datum": ""
+    },
+    {
+     "titel": "Boliden, Interim Report for the third quarter of 2026 (PDF, s. 2, 7, 32–34)",
+     "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+     "datum": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "renstrom",
+   "namn": "Renström",
+   "sgu": [
+    "Renström"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Zink och bly",
+    "Koppar"
+   ],
+   "text": "Bolidens underjordsgruva i Skelleftefältet, i drift sedan 1948. Cirka 0,49 Mt malm producerades 2025.",
+   "kallor": [
+    {
+     "titel": "Boliden, Summary Report Mineral Resources and Mineral Reserves 2025, Renström (avsnitt 3.1 och 3.6)",
+     "url": "https://www.boliden.com/4900d3/globalassets/operations/exploration/mineral-resources-and-mineral-reserves-pdf/2025/mineral-resources-and-mineral-reserves-renstrom-2025-12-31.pdf",
+     "datum": "2026-01-26"
+    },
+    {
+     "titel": "Boliden, The Boliden Area (bolagets webbsida, odaterad, innehåller 2025-siffror; läst 2026-11-28)",
+     "url": "https://www.boliden.com/operations/mines/boliden-area",
+     "datum": ""
+    },
+    {
+     "titel": "Boliden, Interim Report for the third quarter of 2026 (PDF, s. 2, 7, 32–34)",
+     "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+     "datum": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "kankberg",
+   "namn": "Kankberg",
+   "sgu": [
+    "Kankberg"
+   ],
+   "fas": "drift",
+   "bolag": "Boliden",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Bolidens guldgruva i Skelleftefältet. I drift enligt Boliden. Den senaste siffran för enbart Kankberg är 455 kt bruten malm 2024; rapporten för 2025 gick inte att läsa vid genomgången.",
+   "kallor": [
+    {
+     "titel": "Boliden, The Boliden Area (bolagets webbsida, odaterad, innehåller 2025-siffror; läst 2026-11-28)",
+     "url": "https://www.boliden.com/operations/mines/boliden-area",
+     "datum": ""
+    },
+    {
+     "titel": "Boliden, Mineral Resources and Mineral Reserves 2025 (pressmeddelande)",
+     "url": "https://news.cision.com/boliden/r/mineral-resources-and-mineral-reserves-2025,c4301196",
+     "datum": "2026-02-03"
+    },
+    {
+     "titel": "Boliden, Summary Report Resources and Reserves 2024, Kankberg (avsnitt 3.1)",
+     "url": "https://www.boliden.com/490349/globalassets/operations/exploration/mineral-resources-and-mineral-reserves-pdf/2024/resources-and-reserves-kankberg-2024-12-31.pdf",
+     "datum": "2025-02-03"
+    },
+    {
+     "titel": "Boliden, Interim Report for the third quarter of 2026 (PDF, s. 2, 7, 32–34)",
+     "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+     "datum": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "id": "bjorkdal",
+   "namn": "Björkdal",
+   "sgu": [
+    "Häbbersfors",
+    "Norrberget",
+    "Storheden",
+    "Nylund",
+    "Kvarnforsliden"
+   ],
+   "fas": "drift",
+   "bolag": "Alkane Resources",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Guldgruva nordväst om Skellefteå. Koncessionerna runt gruvan (Häbbersfors, Kvarnforsliden, Nylund, Storheden, Norrberget) hör till samma verksamhet. Ägs sedan 2025 av Alkane Resources efter sammanslagning med Mandalay.",
+   "kallor": [
+    "Teknisk rapport NI 43-101, sep 2026",
+    "Alkane Resources, kvartalsrapport sep 2026"
+   ]
+  },
+  {
+   "id": "lovisagruvan",
+   "namn": "Lovisagruvan",
+   "sgu": [
+    "Lovisagruvan"
+   ],
+   "fas": "drift",
+   "bolag": "Lovisagruvan",
+   "huvud": [
+    "Zink och bly"
+   ],
+   "text": "Liten zink- och blygruva i Lindesberg. Produktionen var låg och ojämn 2026, och bolaget söker en ny köpare av malmen.",
+   "kallor": [
+    "Lovisagruvan, kvartalsrapporter 2026"
+   ]
+  },
+  {
+   "id": "fabodtjarn",
+   "namn": "Fäbodtjärn",
+   "sgu": [
+    "Fäbodtjärn"
+   ],
+   "fas": "drift",
+   "bolag": "Botnia Gold",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Liten guldgruva vid Vindelgransele, i drift sedan 2024. En brand i oktober 2026 stoppade produktionen tillfälligt. Planen är att bryta till början av 2029.",
+   "handelser": [
+    {
+     "datum": "2026-10-10",
+     "text": "Brand stoppar produktionen tillfälligt."
+    },
+    {
+     "datum": "2029",
+     "text": "Planerat slut på brytningen.",
+     "plan": true
+    }
+   ],
+   "kallor": [
+    "Botnia Gold, pressmeddelanden jul och okt 2026"
+   ]
+  },
+  {
+   "id": "svartlidengruvan",
+   "namn": "Svartlidengruvan",
+   "sgu": [
+    "Svartlidengruvan"
+   ],
+   "fas": "vilande",
+   "bolag": "Dragon Mining",
+   "huvud": [
+    "Guld och silver"
+   ],
+   "text": "Gruvan stängdes 2013, men Dragon Minings anrikningsverk i Svartliden är i drift och behandlar bland annat malm från Fäbodtjärn.",
+   "kallor": [
+    "Dragon Mining, halvårsrapport 2026"
+   ]
+  },
+  {
+   "id": "grangesberg",
+   "namn": "Grängesberg",
+   "sgu": [
+    "Grängesberg"
+   ],
+   "fas": "vilande",
+   "bolag": "Grängesberg Iron",
+   "huvud": [
+    "Järn",
+    "Fosfor (apatit)"
+   ],
+   "text": "Nedlagd järnmalmsgruva i Ludvika kommun med koncession sedan 2013. Inga aktuella planer på omstart har hittats. Ägarna har bytts flera gånger; Eurmag AB tog över ledningen 2025.",
+   "kallor": [
+    "Anglesey Mining, årsredovisning 2025"
+   ]
+  },
+  {
+   "id": "svenska-vanadin",
+   "namn": "Bläckmyran och Brickagruvan",
+   "sgu": [
+    "Bläckmyran",
+    "Brickagruvan"
+   ],
+   "fas": "overkl",
+   "bolag": "Svenska Vanadin",
+   "huvud": [
+    "Vanadin",
+    "Järn"
+   ],
+   "text": "Vanadinprojekt med magnetitmalm i Bjuråker och Bricka, Hudiksvalls kommun. Brickagruvan har koncession sedan 2010, men Mark- och miljööverdomstolen avvisade bolagets ansökan om miljötillstånd i november 2024. Bläckmyran K nr 1 beviljades 2023 och står som överklagad i registret.",
+   "handelser": [
+    {
+     "datum": "2024-11-27",
+     "text": "Mark- och miljööverdomstolen avvisar ansökan om miljötillstånd för Brickagruvan."
+    }
+   ],
+   "kallor": [
+    "Mark- och miljööverdomstolen, M 10882-22, 27 nov 2024"
+   ]
+  },
+  {
+   "id": "tvistbo",
+   "namn": "Tvistbogruvan",
+   "sgu": [
+    "Tvistbogruvan"
+   ],
+   "fas": "ejbedomd",
+   "bolag": "Viscaria",
+   "huvud": [
+    "Zink och bly",
+    "Koppar"
+   ],
+   "text": "Fyndighet i Smedjebacken som Viscaria tog över från Copperstone-tiden. Ingen känd aktivitet."
+  }
+ ],
+ "bolagsgrupp": {
+  "Luossavaara-Kiirunavaara Aktiebolag": "LKAB",
+  "Boliden Mineral AB": "Boliden",
+  "Zinkgruvan Mining AB": "Boliden",
+  "Viscaria Kiruna AB": "Viscaria",
+  "Viscaria Arvidsjaur AB": "Viscaria",
+  "Viscaria Tvistbo AB": "Viscaria",
+  "Kaunis Iron AB": "Kaunis Iron",
+  "Talga AB": "Talga",
+  "GeoReality AB": "GeoReality",
+  "Jokkmokk Iron Mines AB": "Beowulf Mining",
+  "Nickel Mountain AB": "Bluelake Mineral",
+  "Vilhelmina Mineral AB": "Bluelake Mineral",
+  "Gunnarn Mining AB": "Goldsky Resources",
+  "Lappland Guldprospektering AB": "Lappland Guldprospektering",
+  "Botnia Gold Mining AB": "Botnia Gold",
+  "Dragon Mining Fäboliden AB": "Dragon Mining",
+  "Dragon Mining (Sweden) AB": "Dragon Mining",
+  "Asera Mining AB": "Asera Mining",
+  "Vanadis Battery Metals AB": "Aura Energy",
+  "Woxna Graphite AB": "Leading Edge Materials",
+  "GREENNA Mineral AB": "Leading Edge Materials",
+  "Nordic Iron Ore AB": "Nordic Iron Ore",
+  "Dannemora Iron AB": "Granex",
+  "Lovisagruvan Utveckling AB": "Lovisagruvan",
+  "Lovisagruvan AB": "Lovisagruvan",
+  "Crustal Westbay AB": "Crustal",
+  "Björkdalsgruvan AB": "Alkane Resources",
+  "Explor Björkdalsgruvan AB": "Alkane Resources",
+  "Grängesberg Iron AB": "Grängesberg Iron",
+  "Svenska Vanadin AB": "Svenska Vanadin",
+  "Tekniska Verken i Linköping AB": "Tekniska Verken",
+  "Niili Mineral AB": "Niili Mineral"
+ }
+}

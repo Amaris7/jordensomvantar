@@ -1,0 +1,5 @@
+# Bara för testerna. Bygg- och valideringsskripten använder Pythons standardbibliotek.
+pytest==9.*
+playwright==1.65.*
+axe-playwright-python
+pillow

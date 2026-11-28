@@ -1,0 +1,30 @@
+<header class="site">
+  <div class="wrap site-bar">
+    <a class="logo" href="{ROOT}index.html" aria-label="Jorden som väntar, startsidan">
+      <svg viewBox="0 0 38 26" aria-hidden="true" style="fill:var(--hdr)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1 4.5 H6 C9 4.5 9.5 0.8 12 0.8 C14.5 0.8 15 4.5 18 4.5 H37" stroke="#5AA8FF"/>
+        <path d="M1 9.5 H9 C12 9.5 12.5 5 15 5 C17.5 5 18 9.5 21 9.5 H37" stroke="#A9D4FF"/>
+        <path d="M1 14.5 H12 C15 14.5 15.5 9.6 18 9.6 C20.5 9.6 21 14.5 24 14.5 H37" stroke="#F2EEE6"/>
+        <path d="M1 19.5 H15 C18 19.5 18.5 14.4 21 14.4 C23.5 14.4 24 19.5 27 19.5 H37" stroke="#FFC266"/>
+        <path d="M1 24.5 H18 C21 24.5 21.5 18.8 24 18.8 C26.5 18.8 27 24.5 30 24.5 H37" stroke="#FF7A3D"/>
+      </svg>
+      <span>JORDEN SOM VÄNTAR</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Sajten">
+      <a href="{ROOT}index.html" data-nav="start">Start</a>
+      <a href="{ROOT}avsnitt/index.html" data-nav="avsnitt">Avsnitt</a>
+      <a href="{ROOT}gruvkartan/index.html" data-nav="gruvkartan">Gruvkartan</a>
+      <a href="{ROOT}amoc/index.html" data-nav="amoc">AMOC</a>
+      <a href="{ROOT}klimatmodeller/index.html" data-nav="klimatmodeller">Klimatmodellerna</a>
+    </nav>
+    <button class="theme" id="theme-btn" type="button" data-mode="auto" aria-label="Auto – byt färgtema">
+      <svg class="ic-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg class="ic-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>
+      <svg class="ic-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <span class="lbl" id="theme-lbl">Auto</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></g></svg>
+      <span class="mtxt">Meny</span>
+    </button>
+  </div>

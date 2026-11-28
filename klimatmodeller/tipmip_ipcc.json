@@ -1,0 +1,383 @@
+{
+ "genomgang_datum": "2026-11-28",
+ "tipmip": {
+  "vad": "TIPMIP (Tipping Points Modelling Intercomparison Project) är ett internationellt projekt där många forskargrupper kör samma experiment i sina klimatmodeller för att jämföra hur tippunkter beter sig. Projektet använder både kopplade jordsystemmodeller och fristående modeller för till exempel inlandsisar och växtlighet. Målet är bland annat en första global 'atlas' över möjliga tippunkter, trösklar och osäkerheter.",
+  "leds_av": "Ricarda Winkelmann (PIK) beskrivs som ledare av initiativet i ISSI:s workshoprapport. Enligt GMD-artikeln (2026) samordnas TIPMIP av Potsdam-institutet för klimatforskning (PIK) och Max Planck-institutet för geoantropologi (MPI-GEA). På tipmip.org listas en kärngrupp utan roller: Goran Georgievski, Delphine Tardif, Ricarda Winkelmann, Donovan Dennis, Nicole Laureanti, Sina Loriani, Jonathan Donges, José Licón-Saláiz och Karoline Ramin.",
+  "start": "Inget officiellt startdatum hittades. Projektet planerades redan på en workshop i Bern i oktober 2022 (ISSI), och PIK hade ett projekt kallat 'EC-WG1-TIPMIP' med Earth Commission under 2023.",
+  "delsystem": [
+   "Inlandsisar (Grönland och Antarktis)",
+   "AMOC (Atlantens omvältningscirkulation)",
+   "Tropisk skog, inklusive Amazonas",
+   "Boreal skog",
+   "Permafrost",
+   "Bergsglaciärer, hydrologiska system på land och Sahelregionen (nämns i översiktsartikeln)",
+   "Domänerna på tipmip.org: Icesheet, Biosphere, ESM, Ocean, Permafrost, Methods och WhatIf"
+  ],
+  "status": "Hittills har främst protokoll publicerats: protokollet för jordsystemmodeller kom i GMD i juli 2026, och ett havsprotokoll om AMOC ligger som förtryck. Enligt GMD-artikeln har 11–12 jordsystemmodeller kört experimenten, och en första jämförelse visar att uppvärmningen i snitt stannar om utsläppen når noll vid 2 °C, medan den fortsätter långsamt i hundratals år om nollutsläpp nås först vid 4 °C. Den enda referentgranskade resultatstudien vi hittade bygger på en enda modell (UKESM, Smith et al. 2026), och flermodellsanalyser är utlovade men inte publicerade.",
+  "kalla": "https://gmd.copernicus.org/articles/19/6941/2026/"
+ },
+ "ipcc_ar7": {
+  "status": "Arbetsgrupp 1 (WG1) har skrivit ett första utkast som experter granskade 10 augusti–2 oktober 2026, och ett tredje författarmöte var planerat till 2–6 november 2026 i Arusha, Tanzania. Länderna har ännu inte kommit överens om när rapporterna ska godkännas: IPCC:s 65:e möte i Addis Abeba avbröts 16 oktober 2026 utan beslut om tidsplan och budget. Alla förslag som finns lägger godkännandet av WG1 under 2028, och specialrapporten om städer ska enligt tidigare beslut godkännas i mars 2027.",
+  "kalla": "https://www.ipcc.ch/2026/10/19/statement-by-the-ipcc-chair-jim-skea-on-suspension-of-the-65th-plenary-session-of-the-ipcc/"
+ },
+ "milstolpar": [
+  {
+   "datum": "2022-10",
+   "text": "Workshop i Bern (ISSI) om data och modeller för ett jämförelseprojekt om tippunkter (TipMIP). Projektet var då på planeringsstadiet.",
+   "plan": false,
+   "kalla": "https://www.issibern.ch/ws-report-tipmip/",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2025-02",
+   "text": "IPCC:s 62:a möte i Hangzhou godkänner innehållsförteckningarna för de tre arbetsgruppernas AR7-rapporter, men inte tidsplanen.",
+   "plan": false,
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/97/240320260623-Doc.%209%20-%20Progress%20with%20timeline%20of%20AR7.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2025-06-12",
+   "text": "Studie i Science: modeller med låg klimatkänslighet klarar inte att återskapa den ökande energiobalansen som satelliter mätt 2001–2023.",
+   "plan": false,
+   "kalla": "https://www.science.org/doi/10.1126/science.adt0647",
+   "amne": "modeller"
+  },
+  {
+   "datum": "2025-06-18",
+   "text": "Översiktsartikeln om TIPMIP (Winkelmann et al.) publiceras som förtryck på EGUsphere.",
+   "plan": false,
+   "kalla": "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-1899/",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2025-10-13",
+   "text": "Global Tipping Points Report 2025 släpps. Rapporten bedömer att varmvattenkorallrev håller på att passera sin tippunkt.",
+   "plan": false,
+   "kalla": "https://global-tipping-points.org",
+   "amne": "tippunkter"
+  },
+  {
+   "datum": "2025-10-30",
+   "text": "IPCC:s 63:e möte i Lima (27–30 oktober) når ingen enighet om AR7:s långsiktiga tidsplan men godkänner arbetsplanen för 2026.",
+   "plan": false,
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/97/240320260623-Doc.%209%20-%20Progress%20with%20timeline%20of%20AR7.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2025-12-01",
+   "text": "Första gemensamma författarmötet för AR7 hålls i Paris (1–5 december).",
+   "plan": false,
+   "kalla": "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2026-02-16",
+   "text": "Studie i Nature Climate Change: Antarktis består av flera tippsystem, och en första tröskel kan ligga så lågt som 1–2 °C.",
+   "plan": false,
+   "kalla": "https://doi.org/10.1038/s41558-025-02554-0",
+   "amne": "tippunkter"
+  },
+  {
+   "datum": "2026-03-04",
+   "text": "TIPMIP:s tredje generalförsamling i Tokyo (4–6 mars) med cirka 70 forskare. Flera grupper visar första resultat enligt protokollet.",
+   "plan": false,
+   "kalla": "https://www.pik-potsdam.de/en/institute/futurelabs-science-units/ersu/news/ersu_tipmip_ga_tokyo",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2026-04-08",
+   "text": "Protokollet TIPMIP-OCEAN om AMOC (Swingedouw et al.) publiceras som förtryck.",
+   "plan": false,
+   "kalla": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1698/",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2026-04-20",
+   "text": "Arbetsgrupp 1:s andra författarmöte i Santiago, Chile (20–24 april).",
+   "plan": false,
+   "kalla": "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2026-05-06",
+   "text": "Första referentgranskade resultatstudien med TIPMIP-protokollet (UKESM, en modell) om inlandsisar, havsis och havsnivå.",
+   "plan": false,
+   "kalla": "https://esd.copernicus.org/articles/17/475/2026/",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2026-07-29",
+   "text": "TIPMIP:s protokoll för jordsystemmodeller publiceras i Geoscientific Model Development.",
+   "plan": false,
+   "kalla": "https://gmd.copernicus.org/articles/19/6941/2026/",
+   "amne": "tipmip"
+  },
+  {
+   "datum": "2026-08-10",
+   "text": "Experter granskar första utkastet av WG1-rapporten (10 augusti–2 oktober 2026).",
+   "plan": false,
+   "kalla": "https://www.ipcc.ch/site/assets/uploads/2026/07/PR_WGIAR7-FOD.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2026-10-16",
+   "text": "IPCC:s 65:e möte i Addis Abeba avbryts utan beslut om tidsplan och budget för AR7. Ordföranden Jim Skea ska kalla till ett fortsatt möte så snart som möjligt.",
+   "plan": false,
+   "kalla": "https://www.ipcc.ch/2026/10/19/statement-by-the-ipcc-chair-jim-skea-on-suspension-of-the-65th-plenary-session-of-the-ipcc/",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2026-11-02",
+   "text": "Arbetsgrupp 1:s tredje författarmöte i Arusha, Tanzania (2–6 november), enligt ipcc.ch. Vi har inte sett någon bekräftelse på att mötet hållits.",
+   "plan": true,
+   "kalla": "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2026-11",
+   "text": "Global Tipping Points Report: Cryosphere Briefing (Millman et al.) publiceras med nya bedömningar för Antarktis, Grönland, subpolära virveln och permafrost.",
+   "plan": false,
+   "kalla": "https://global-tipping-points.org/download/4585/",
+   "amne": "tippunkter"
+  },
+  {
+   "datum": "2027-03-15",
+   "text": "Specialrapporten om klimatförändringar och städer ska godkännas (planerat 15–19 mars 2027).",
+   "plan": true,
+   "kalla": "https://www.ipcc.ch/site/assets/uploads/2026/07/PR_WGIAR7-FOD.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2027-05",
+   "text": "Granskning av WG1:s andra utkast av experter och regeringar. Datumet är bara föreslaget och inte beslutat.",
+   "plan": true,
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2028",
+   "text": "WG1-rapporten ska godkännas. Alla förslag lägger det under 2028 (ursprungligt förslag: 1–5 maj 2028), men länderna har inte kommit överens.",
+   "plan": true,
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf",
+   "amne": "ipcc"
+  },
+  {
+   "datum": "2029",
+   "text": "AR7:s syntesrapport ska vara klar senast i slutet av 2029.",
+   "plan": true,
+   "kalla": "https://www.ipcc.ch/2026/10/19/statement-by-the-ipcc-chair-jim-skea-on-suspension-of-the-65th-plenary-session-of-the-ipcc/",
+   "amne": "ipcc"
+  }
+ ],
+ "studier": [
+  {
+   "id": "jones2026_tipmip_esm",
+   "forfattare": "Jones et al.",
+   "ar": 2026,
+   "datum": "2026-07-29",
+   "tidskrift": "Geoscientific Model Development 19, 6941–6966",
+   "titel": "The TIPMIP Earth system model experiment protocol: phase 1",
+   "doi": "10.5194/gmd-19-6941-2026",
+   "url": "https://gmd.copernicus.org/articles/19/6941/2026/",
+   "typ": "modell",
+   "amne": "tipmip",
+   "fynd": "Beskriver de gemensamma experimenten för jordsystemmodeller: utsläpp som ger cirka 2 °C uppvärmning per sekel, sedan nollutsläpp i minst 300 år från 2 °C och 4 °C, och därefter negativa utsläpp. En första jämförelse visar att uppvärmningen i snitt stannar om nollutsläpp nås vid 2 °C, men fortsätter långsamt i hundratals år om nollutsläpp nås först vid 4 °C.",
+   "metod_omfang": "Protokollartikel med 41 författare. Modellerna drivs av koldioxidutsläpp, och halten koldioxid räknas fram av modellen. Enligt texten kör 11 modeller experimenten på ett ställe och 12 på ett annat, och 9 modeller visas i en figur.",
+   "osakerhet": "Mycket förenklat: bara koldioxid, inga aerosoler, ingen ändrad markanvändning och inga andra växthusgaser. Därför saknas till exempel avskogning som drivkraft för Amazonas. Resultatet om nollutsläpp är preliminärt och ska redovisas i en kommande artikel.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://gmd.copernicus.org/articles/19/6941/2026/"
+  },
+  {
+   "id": "winkelmann2025_tipmip_oversikt",
+   "forfattare": "Winkelmann et al.",
+   "ar": 2025,
+   "datum": "2025-06-18",
+   "tidskrift": "EGUsphere (förtryck, ej referentgranskad slutversion)",
+   "titel": "The Tipping Points Modelling Intercomparison Project (TIPMIP): Assessing tipping point risks in the Earth system",
+   "doi": "10.5194/egusphere-2025-1899",
+   "url": "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-1899/",
+   "typ": "preprint",
+   "amne": "tipmip",
+   "fynd": "Presenterar TIPMIP och målet att standardisera modellexperiment, uppskatta osäkerheten i kritiska trösklar och ta fram en första global atlas över möjliga tippunkter.",
+   "metod_omfang": "Översikt med 52 författare. Täcker inlandsisar, permafrost, AMOC, boreal och tropisk skog, bergsglaciärer, hydrologi på land och Sahel.",
+   "osakerhet": "Förtrycket har ingen publicerad tidskriftsversion. Diskussionssidan anger att granskningen har stoppats ('peer review stopped').",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-1899/"
+  },
+  {
+   "id": "swingedouw2026_tipmip_ocean",
+   "forfattare": "Swingedouw et al.",
+   "ar": 2026,
+   "datum": "2026-04-08",
+   "tidskrift": "EGUsphere (förtryck)",
+   "titel": "TIPMIP-OCEAN experimental protocol phase 1: Tipping dynamics of the AMOC",
+   "doi": "10.5194/egusphere-2026-1698",
+   "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1698/",
+   "typ": "preprint",
+   "amne": "tipmip",
+   "fynd": "Föreslår experiment där sötvatten tillförs Nordatlanten för att testa hur AMOC försvagas vid 2 °C, hur känslig den är och om den kan återhämta sig.",
+   "metod_omfang": "Protokoll med 45 författare och fyra grupper av experiment, bland annat sötvatten från Grönland och en jämförelse med en händelse för 8 200 år sedan.",
+   "osakerhet": "Detta är ett protokoll, inte resultat, och artikeln är ännu inte publicerad i tidskrift.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1698/"
+  },
+  {
+   "id": "smith2026_ukesm_isar",
+   "forfattare": "Smith et al.",
+   "ar": 2026,
+   "datum": "2026-05-06",
+   "tidskrift": "Earth System Dynamics 17, 475–493",
+   "titel": "Response of ice sheets, sea-ice and sea level in climate stabilisation and reversibility simulations using a state-of-the-art Earth System Model",
+   "doi": "10.5194/esd-17-475-2026",
+   "url": "https://esd.copernicus.org/articles/17/475/2026/",
+   "typ": "modell",
+   "amne": "tipmip",
+   "fynd": "Med nollutsläpp fortsätter Grönland att tappa is i jämn takt, ungefär 0,2 mm havsnivå per år vid 1,5 °C och 2 mm per år vid 5 °C. Havsnivåbidraget går i praktiken inte att vända på dessa tidsskalor. Havsisen i Arktis återhämtar sig när klimatet kyls av, men havsisen runt Antarktis fortsätter att minska och börjar återhämta sig först efter 150–200 år i de varmaste fallen.",
+   "metod_omfang": "En modell (UKESM1.2) med kopplade inlandsisar och experiment enligt TIPMIP-protokollet, utökade till uppvärmningsnivåer mellan 1,5 och 5 °C.",
+   "osakerhet": "Bara en modell och en körning per fall, och bara koldioxid som drivkraft. Författarna skriver att resultaten beror på modellen och behöver jämföras med andra TIPMIP-modeller. Startläget för Antarktis är osäkert, och vissa processer saknas.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://esd.copernicus.org/articles/17/475/2026/"
+  },
+  {
+   "id": "lenton2025_gtpr",
+   "forfattare": "Lenton et al.",
+   "ar": 2025,
+   "datum": "2025-10-13",
+   "tidskrift": "University of Exeter (rapport, Global Tipping Points Report 2025)",
+   "titel": "The Global Tipping Points Report 2025",
+   "doi": "",
+   "url": "https://global-tipping-points.org",
+   "typ": "rapport",
+   "amne": "tippunkter",
+   "fynd": "Rapporten bedömer att varmvattenkorallrev redan håller på att passera sin tippunkt för värme. Centralvärdet för tröskeln är 1,2 °C och övre gränsen 1,5 °C, så reven bedöms vara 'virtually certain' (över 99 procent) att tippa även om uppvärmningen stannar vid 1,5 °C. Grönlandsisen, Västantarktis, permafrost och subpolära virveln bedöms troligen ha en tippunkt runt 1,5 °C, och bergsglaciärer, boreal skog och AMOC runt 2 °C. Amazonas och AMOC bedöms vara i riskzonen under 2 °C.",
+   "metod_omfang": "Bedömning av litteraturen gjord av över 160 forskare från 87 institutioner, ledd av Tim Lenton vid University of Exeter. Rapporten bygger på modellstudier, observationer och paleodata men är själv en expertbedömning och inte ett nytt modellresultat.",
+   "osakerhet": "Rapporten skriver själv att man inte vet exakt var tippunkterna ligger. För AMOC och subpolära virveln anges att begränsade modeller och observationer gör sannolikheten osäker. Permafrost och glaciärer bedöms med 'medium confidence'. Rapporten och dess policybrief anger olika nuvarande uppvärmning: 1,4 °C i sammanfattningen och 1,3 °C i policybriefen.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://global-tipping-points.org/download/1419/"
+  },
+  {
+   "id": "millman2026_gtpr_kryosfar",
+   "forfattare": "Millman et al.",
+   "ar": 2026,
+   "datum": "2026-11",
+   "tidskrift": "University of Exeter (rapport)",
+   "titel": "Global Tipping Points Report: Cryosphere Briefing",
+   "doi": "",
+   "url": "https://global-tipping-points.org/download/4585/",
+   "typ": "rapport",
+   "amne": "tippunkter",
+   "fynd": "Uppdaterar läget för den frusna delen av jorden. Västantarktis har tröskeln 1–3 °C med en försiktighetsgräns på 0,5 °C och kan redan vara passerad. Grönland har 0,8–3,4 °C med centralvärdet 1,5 °C, och subpolära virveln 1,1–3,8 °C med centralvärdet 1,8 °C. Båda kan redan vara passerade. För permafrost finns ingen global tröskel, men lokal tippning pågår redan.",
+   "metod_omfang": "Kort bedömning från fem författare (Exeter och British Antarctic Survey) som sammanfattar nya studier sedan 2025-rapporten, bland annat Winkelmann et al. 2026.",
+   "osakerhet": "Detta är en bedömning och inte ett nytt modellresultat. Rapporten betonar att en passerad tröskel startar förlopp som pågår i hundratals år, inte en kollaps över en natt.",
+   "ny": true,
+   "verifierad": true,
+   "kalla_last": "https://global-tipping-points.org/download/4585/"
+  },
+  {
+   "id": "winkelmann2026_antarktis",
+   "forfattare": "Winkelmann et al.",
+   "ar": 2026,
+   "datum": "2026-02-16",
+   "tidskrift": "Nature Climate Change",
+   "titel": "Mapping tipping risks from Antarctic ice basins under global warming",
+   "doi": "10.1038/s41558-025-02554-0",
+   "url": "https://www.nature.com/articles/s41558-025-02554-0",
+   "typ": "modell",
+   "amne": "tippunkter",
+   "fynd": "Antarktis fungerar inte som ett enda tippsystem utan som flera. En första tröskel, kanske så låg som 1–2 °C, startar på lång sikt kollaps av cirka 40 procent av den marina isen i Västantarktis. Marina delar av Östantarktis, motsvarande cirka 5 meter havsnivå, riskerar att bli instabila vid 2–5 °C.",
+   "metod_omfang": "Simuleringar över lång tid med inlandsismodellen PISM för vart och ett av Antarktis avrinningsområden. Studien ingår inte i TIPMIP.",
+   "osakerhet": "En enda ismodell. Uppgiften att Amundsenhavet och Ronne kan vara passerade vid cirka 1,3 °C finns i pressmaterial och i Exeters briefing men inte i abstraktet, så den har inte kontrollerats i fulltexten.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://www.nature.com/articles/s41558-025-02554-0"
+  },
+  {
+   "id": "myhre2025_energiobalans",
+   "forfattare": "Myhre et al.",
+   "ar": 2025,
+   "datum": "2025-06-12",
+   "tidskrift": "Science 388(6752), 1210–1213",
+   "titel": "Observed trend in Earth energy imbalance may provide a constraint for low climate sensitivity models",
+   "doi": "10.1126/science.adt0647",
+   "url": "https://www.science.org/doi/10.1126/science.adt0647",
+   "typ": "modell",
+   "amne": "klimatkänslighet",
+   "fynd": "Jordens energiobalans har ökat enligt satellitdata 2001–2023. Modeller med låg klimatkänslighet, särskilt under 2,5 grader, klarar inte att återskapa den trenden.",
+   "metod_omfang": "Jämförelse mellan satellitmätningar (2001–2023) och CMIP6-modeller, uppdelat på kortvågig och långvågig strålning.",
+   "osakerhet": "Titeln säger 'may provide a constraint', alltså en möjlig begränsning. Studien talar emot låga värden men säger inte att de 'heta' modellerna är rätt. Fulltexten har inte lästs, bara abstraktet.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://www.science.org/doi/10.1126/science.adt0647"
+  },
+  {
+   "id": "bimpiri2026_energiobalans",
+   "forfattare": "Bimpiri et al.",
+   "ar": 2026,
+   "datum": "2026-06-29",
+   "tidskrift": "Earth System Dynamics 17, 877–892",
+   "titel": "Climate models with moderate climate sensitivity best simulate the magnitude of Earth's energy imbalance",
+   "doi": "10.5194/esd-17-877-2026",
+   "url": "https://esd.copernicus.org/articles/17/877/2026/",
+   "typ": "modell",
+   "amne": "klimatkänslighet",
+   "fynd": "Modeller med en jämviktskänslighet på cirka 3–5 grader stämmer bäst med den uppmätta energiobalansen. Av 30 modeller ligger 13 i linje med observationerna för 2001–2025. Modellerna underskattar i allmänhet hur snabbt obalansen ökar.",
+   "metod_omfang": "239 körningar från 30 CMIP6-modeller jämförs med satellitdata (CERES) 2001–2025. Författarna är från Stockholms universitet.",
+   "osakerhet": "Kopplingen till klimatkänslighet bygger på en enkel tvålagersmodell och på känslighetsvärden från en annan studie. Det är svårt att skilja naturlig variation från fel i modellerna, och data före 2001 är osäkra.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://esd.copernicus.org/articles/17/877/2026/"
+  },
+  {
+   "id": "lin_watanabe2026_stillahavet",
+   "forfattare": "Lin & Watanabe",
+   "ar": 2026,
+   "datum": "2026-05-28",
+   "tidskrift": "Nature Communications",
+   "titel": "North Atlantic influence reconciling model-observation discrepancy in the tropical Pacific warming pattern",
+   "doi": "10.1038/s41467-026-73763-0",
+   "url": "https://www.nature.com/articles/s41467-026-73763-0",
+   "typ": "modell",
+   "amne": "klimatkänslighet",
+   "fynd": "Skillnaden mellan väst och öst i tropiska Stilla havets yttemperatur har ökat i observationerna de senaste fyra decennierna men minskat i de flesta modeller. En del av felet beror på att modellerna ger fel mönster i Stilla havet när Nordatlanten är varm (AMV). Om det korrigeras minskar skillnaden mellan modeller och mätningar delvis.",
+   "metod_omfang": "50 körningar med den japanska modellen MIROC6 samt stora ensembler från 10 CMIP5- och CMIP6-modeller, jämförda med observationer.",
+   "osakerhet": "Studien förklarar bara en del av skillnaden. Författarna skriver att AMV-mönstret 'likely' är en påtvingad respons, alltså inte säkert.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://www.nature.com/articles/s41467-026-73763-0"
+  },
+  {
+   "id": "kang2026_kmskala",
+   "forfattare": "Kang et al.",
+   "ar": 2026,
+   "datum": "2026-02-19",
+   "tidskrift": "PNAS",
+   "titel": "Km-scale coupled simulation and model–observation SST trend discrepancy",
+   "doi": "10.1073/pnas.2522161123",
+   "url": "https://www.pnas.org/doi/full/10.1073/pnas.2522161123",
+   "typ": "modell",
+   "amne": "klimatkänslighet",
+   "fynd": "En modell med mycket hög upplösning (ICON) återskapar den uppmätta avkylningen i Södra oceanen och sydöstra tropiska Stilla havet, något de flesta CMIP-modeller inte klarar. Förklaringen är att havsvirvlar räknas ut direkt och att molnens återkoppling blir realistiskt stark.",
+   "metod_omfang": "En historisk simulering med ICON med 5 km upplösning i havet och 10 km i atmosfären. Författarna kommer från Max Planck-institutet för meteorologi.",
+   "osakerhet": "En enda modell och en enda körning. Författarna skriver att hög upplösning 'could' förbättra modellerna, alltså inte att problemet är löst.",
+   "ny": false,
+   "verifierad": true,
+   "kalla_last": "https://www.pnas.org/doi/full/10.1073/pnas.2522161123"
+  }
+ ],
+ "ej_verifierat": [
+  "Vilka 11–12 jordsystemmodeller som kör TIPMIP-protokollet: namnen står bara i en figur (bild) i GMD-artikeln och kunde inte läsas. Texten säger både '11 ESMs' och '12 ESMs'.",
+  "Ett formellt startdatum för TIPMIP finns inte i någon källa vi läst. Seminariet 'Towards TIPMIP' (5–8 november 2023, Templin) syns i sökresultat, men projektets nyhetssida tipmip.pik-potsdam.de gick inte att öppna (utgånget certifikat).",
+  "Sidan wcrp-cmip.org om TIPMIP och AMOC från CMIP 2026-workshopen, och TIPMIP:s presentationsbilder från februari 2026, var blockerade och har inte lästs. Sökresultat sammanfattar dem med att UKESM visar en tröskel för AMOC vid nollutsläpp, men det är inte kontrollerat.",
+  "Exakt sista datum för vilka studier som kan komma med i WG1-rapporten (literature cut-off) hittades inte på ipcc.ch. IPCC:s dokument säger bara att WG1 vill ha högst sex månader mellan arbetsgruppernas cut-off-datum.",
+  "Om WG1:s tredje författarmöte i Arusha (2–6 november 2026) har hållits är inte bekräftat.",
+  "Uppgifter om ett digitalt IPCC-möte 1–3 december 2026 för att lösa tidsplanen finns bara i en sekundär källa och har inte kontrollerats.",
+  "Nedre gränsen 1,0 °C för korallrevens tippunkt (spannet 1–1,5 °C) finns i medier men inte i de delar av Global Tipping Points Report som vi läst. Där står centralvärdet 1,2 °C och övre gränsen 1,5 °C.",
+  "Uppgiften att 22 procents avskogning sänker Amazonas tippunkt till 1,5 °C finns i medier men hittades inte i rapportens sammanfattning eller policybrief.",
+  "Fulltexten för Myhre et al. (2025) har inte lästs, bara abstraktet."
+ ]
+}

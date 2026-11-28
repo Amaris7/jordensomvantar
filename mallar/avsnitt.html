@@ -1,0 +1,68 @@
+<!--HEAD-->
+<title>Avsnitt – Jorden som väntar</title>
+<meta name="description" content="Alla avsnitt av Jorden som väntar, som video och ljudpodd.">
+<style>
+/* Avsnittssidan: mörkt sidhuvudband och en lista med avsnitten, nyast först. */
+main { padding-block: clamp(36px, 4vw, 64px) 40px }
+.phead { background: var(--hdr); color: var(--hdr-fg) }
+.phead .wrap { padding-block: clamp(40px, 4.5vw, 80px); display: grid; gap: 14px; position: relative }
+.phead .eyebrow { color: var(--hdr-mark) }
+.phead h1 { font: 400 clamp(2.1rem, 1.3rem + 2.6vw, 4rem)/1.06 var(--f-display); margin: 0 }
+.phead p { margin: 0; color: var(--hdr-muted); font-size: clamp(1rem, .92rem + .25vw, 1.25rem); max-width: 60ch }
+.eps { display: grid; gap: 22px }
+article.ep { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r) + 4px); box-shadow: var(--shadow); padding: 18px; align-items: center }
+article.ep img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); background: var(--hdr) }
+article.ep .body { display: grid; gap: 10px; padding-right: 10px }
+article.ep .nr { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
+article.ep h3 { font: 500 1.5rem/1.15 var(--f-display); margin: 0; text-wrap: balance }
+article.ep .who { color: var(--fg); font-weight: 600; font-size: .95rem }
+article.ep .who span { color: var(--muted); font-weight: 400 }
+article.ep p { margin: 0; color: var(--muted); max-width: 68ch }
+.links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px }
+.links .btn { padding: 8px 14px; font-size: .88rem }
+a.follow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; padding: 8px 14px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent) }
+a.follow:hover { text-decoration: underline }
+article.ep { scroll-margin-top: 90px }
+article.ep:target { box-shadow: 0 0 0 2px var(--accent) }
+@media (max-width: 900px) {
+  article.ep { grid-template-columns: 1fr; gap: 16px }
+  article.ep .body { padding: 0 6px 8px }
+}
+@media (max-width: 640px) { article.ep { padding: 12px } }
+</style>
+</head>
+<body>
+<!--SIDHUVUD-->
+</header>
+<div class="phead"><div class="wrap">
+  <span class="eyebrow">Podden</span>
+  <h1>Avsnitt</h1>
+  <p>Samtal med forskare och journalister om det som händer med vår planet. Varje avsnitt finns som video med grafer och källor på YouTube, och som ljudpodd.</p>
+</div></div>
+<main class="wrap">
+  <div class="eps" id="eps"></div>
+</main>
+<!--SIDFOT-->
+<script>
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const LNK = {youtube: "Se på YouTube", spotify: "Spotify", apple: "Apple Podcasts", podbean: "Lyssna"};
+const AMNE = {gruvkartan: ["../gruvkartan/index.html", "Följ gruvplanerna på Gruvkartan"], amoc: ["../amoc/index.html", "Följ AMOC-forskningen"], klimatmodeller: ["../klimatmodeller/index.html", "Följ klimatmodellerna"]};
+document.getElementById("eps").innerHTML = DATA.map(e => `
+  <article class="ep" id="avsnitt-${e.nr}">
+    <img src="../${esc(e.bild)}" alt="" loading="lazy" width="720" height="405">
+    <div class="body">
+      <span class="nr">Avsnitt ${e.nr} · ${esc(e.manad)}</span>
+      <h3>${esc(e.titel)}</h3>
+      <div class="who">${esc(e.gast)} <span>– ${esc(e.roll)}</span></div>
+      <p>${esc(e.text)}</p>
+      <div class="links">
+        ${Object.entries(e.lankar).filter(([, u]) => u).map(([k, u], i) => `<a class="btn ${i ? "line" : ""}" href="${esc(u)}" rel="noopener">${LNK[k]}</a>`).join("")}
+        ${e.amnen.map(a => `<a class="follow" href="${AMNE[a][0]}">${AMNE[a][1]} →</a>`).join("")}
+      </div>
+    </div>
+  </article>`).join("");
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

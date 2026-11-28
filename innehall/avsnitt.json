@@ -1,0 +1,59 @@
+{
+  "_om": "Avsnitten på startsidan. Fyll i länkarna när de finns; tomma länkar visas inte. 'amnen' kopplar avsnittet till bevakningssidor (gruvkartan, amoc).",
+  "avsnitt": [
+    {
+      "nr": 3,
+      "titel": "670 ton malm för ett ton koppar – vem tjänar på gruvboomen?",
+      "gast": "Arne Müller",
+      "roll": "författare och frilansjournalist i Umeå",
+      "manad": "november 2026",
+      "bild": "assets/bilder/avsnitt3.jpg",
+      "text": "Sverige står inför en ny gruvboom. Är det den gröna omställningen som driver den, eller vinsterna? Vi pratar om sjunkande kopparhalter, Aitik och Pajala, lokalt motstånd som gjort skillnad, och om alternativen: återvinning, färre bilar och service nära människor.",
+      "amnen": [
+        "gruvkartan"
+      ],
+      "lankar": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "podbean": ""
+      }
+    },
+    {
+      "nr": 2,
+      "titel": "Kan AMOC kollapsa? Atlantens stora havsströmmar",
+      "gast": "Ola Kalén",
+      "roll": "oceanograf vid SMHI",
+      "manad": "oktober 2026",
+      "bild": "assets/bilder/avsnitt2.jpg",
+      "text": "Vad är skillnaden mellan Golfströmmen och AMOC, hur mäts strömmarna och vad säger forskningen om försvagning och kollaps? Om kalla vintrar i Norden, ett tropiskt regnbälte som flyttar söderut och vad vi kan göra.",
+      "amnen": [
+        "amoc"
+      ],
+      "lankar": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "podbean": ""
+      }
+    },
+    {
+      "nr": 1,
+      "titel": "Samtal med klimatforskaren Erik Kjellström",
+      "gast": "Erik Kjellström",
+      "roll": "professor i klimatologi vid SMHI",
+      "manad": "oktober 2026",
+      "bild": "assets/bilder/avsnitt1.jpg",
+      "text": "Om klimatmodeller och scenarier, varför Sverige blir varmare ungefär dubbelt så snabbt som jorden i genomsnitt, om nederbörd och tippunkter – och varför det finns hopp.",
+      "amnen": [
+        "klimatmodeller"
+      ],
+      "lankar": {
+        "youtube": "",
+        "spotify": "",
+        "apple": "",
+        "podbean": ""
+      }
+    }
+  ]
+}

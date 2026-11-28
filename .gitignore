@@ -1,0 +1,7 @@
+tester/skillnader/
+kontroller/forslag.json
+__pycache__/
+.pytest_cache/
+.DS_Store
+skarmbilder/
+**/gamla versioner*/
