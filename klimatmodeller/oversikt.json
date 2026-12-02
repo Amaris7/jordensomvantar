@@ -1,0 +1,296 @@
+{
+ "_om": "Översikten 'Hur långt har de kommit?' och 'Vad väntar?' på Klimatmodellerna. Varje steg har status klar, pågår eller kommande och en källa. Uppgifterna är hämtade ur milstolparna och studierna i cmip7.json och tipmip_ipcc.json. Kommande datum med 'osaker': true är förslag som inte är beslutade. I 'framat' bestämmer 'datum' bara var punkten hamnar på tidsaxeln; 'nar' är den tidsuppgift som källan faktiskt ger och som visas i texten.",
+ "genomgang_datum": "2026-12-01",
+ "spar": [
+  {
+   "id": "cmip",
+   "namn": "CMIP7",
+   "fraga": "Nya klimatmodeller och scenarier",
+   "farg": "var(--l5)",
+   "steg": [
+    {
+     "namn": "Design",
+     "status": "klar",
+     "datum": "2024-11 – 2025-10",
+     "text": "Experimenten och listan över vilka data modellerna ska leverera bestäms. Designartikeln publiceras i oktober 2025.",
+     "kalla": "https://doi.org/10.5194/gmd-18-6671-2025"
+    },
+    {
+     "namn": "Scenarier och drivdata",
+     "status": "klar",
+     "datum": "2025-02 – 2026-11",
+     "text": "De sju utsläppsscenarierna och de data som driver modellerna (utsläpp, ozon, markanvändning) tas fram. Nästan allt är klart; de sista markanvändningsdata väntas före årsskiftet 2026/27.",
+     "kalla": "https://github.com/WCRP-CMIP/cmip7-guidance/blob/main/docs/Updates_for_Modellers.md"
+    },
+    {
+     "namn": "Modellerna körs",
+     "status": "pågår",
+     "datum": "sedan 2026-08",
+     "text": "Modellcentren kör experimenten och lägger ut data på ESGF. Den 28 november 2026 fanns data från 14 modeller och 8 modellcenter. Många stora center har ännu inte publicerat något.",
+     "kalla": "https://api.stac.esgf.ceda.ac.uk/collections/CMIP7"
+    },
+    {
+     "namn": "Utvärdering",
+     "status": "pågår",
+     "datum": "sedan 2026-09",
+     "text": "Verktyget REF jämför modellerna med observationer så fort data kommer ut. Resultaten kallas preliminära tills fler modeller finns.",
+     "kalla": "https://github.com/WCRP-CMIP/cmip7-guidance/blob/main/docs/Updates_for_Users.md"
+    },
+    {
+     "namn": "Underlag till IPCC",
+     "status": "kommande",
+     "datum": "oklart",
+     "text": "Studier som bygger på CMIP7 ska kunna användas i IPCC:s sjunde rapport. Hur mycket som hinner med beror på IPCC:s tidplan, som inte är beslutad.",
+     "kalla": "https://www.ipcc.ch/2026/10/19/statement-by-the-ipcc-chair-jim-skea-on-suspension-of-the-65th-plenary-session-of-the-ipcc/"
+    }
+   ],
+   "matare": {
+    "rubrik": "Scenarier med data på ESGF",
+    "klara": [
+     "VL",
+     "H",
+     "M"
+    ],
+    "alla": [
+     "VL",
+     "LN",
+     "L",
+     "ML",
+     "M",
+     "HL",
+     "H"
+    ],
+    "datum": "2026-11-28",
+    "kalla": "https://api.stac.esgf.ceda.ac.uk/collections/CMIP7"
+   }
+  },
+  {
+   "id": "tipmip",
+   "namn": "TIPMIP",
+   "fraga": "Hur nära är tippunkterna?",
+   "farg": "var(--l1)",
+   "steg": [
+    {
+     "namn": "Planering",
+     "status": "klar",
+     "datum": "2022 – 2025",
+     "text": "Forskargrupper planerar ett gemensamt jämförelseprojekt för tippunkter. Översiktsartikeln kommer som förtryck 2025.",
+     "kalla": "https://www.issibern.ch/ws-report-tipmip/"
+    },
+    {
+     "namn": "Gemensamma experiment",
+     "status": "klar",
+     "datum": "2026-07",
+     "text": "Protokollet för jordsystemmodeller publiceras i juli 2026. Protokollet för AMOC (TIPMIP-OCEAN) är ännu ett förtryck som granskas.",
+     "kalla": "https://gmd.copernicus.org/articles/19/6941/2026/"
+    },
+    {
+     "namn": "Modellerna körs",
+     "status": "pågår",
+     "datum": "2026",
+     "text": "Enligt protokollartikeln har 11–12 jordsystemmodeller kört den första fasen av experimenten.",
+     "kalla": "https://gmd.copernicus.org/articles/19/6941/2026/"
+    },
+    {
+     "namn": "Resultat",
+     "status": "pågår",
+     "datum": "sedan 2026-05",
+     "text": "Den första referentgranskade resultatstudien bygger på en enda modell (UKESM). Jämförelser mellan många modeller är utlovade men inte publicerade.",
+     "kalla": "https://esd.copernicus.org/articles/17/475/2026/"
+    },
+    {
+     "namn": "Atlas över tippunkter",
+     "status": "kommande",
+     "datum": "inget datum",
+     "text": "Målet är en första samlad bild av var tippunkterna kan ligga och hur osäkra bedömningarna är. Inget datum är satt.",
+     "kalla": "https://egusphere.copernicus.org/preprints/2025/egusphere-2025-1899/"
+    }
+   ]
+  },
+  {
+   "id": "ipcc",
+   "namn": "IPCC:s sjunde rapport",
+   "fraga": "Arbetsgrupp 1, den naturvetenskapliga grunden",
+   "farg": "var(--l4)",
+   "steg": [
+    {
+     "namn": "Innehåll bestäms",
+     "status": "klar",
+     "datum": "2025-02",
+     "text": "Länderna godkänner vad rapporterna ska innehålla, men inte tidplanen.",
+     "kalla": "https://apps.ipcc.ch/eventmanager/documents/97/240320260623-Doc.%209%20-%20Progress%20with%20timeline%20of%20AR7.pdf"
+    },
+    {
+     "namn": "Första utkastet",
+     "status": "klar",
+     "datum": "2026-08 – 2026-10",
+     "text": "Författarna skriver ett första utkast, som experter granskar 10 augusti–2 oktober 2026.",
+     "kalla": "https://www.ipcc.ch/site/assets/uploads/2026/07/PR_WGIAR7-FOD.pdf"
+    },
+    {
+     "namn": "Andra utkastet skrivs",
+     "status": "pågår",
+     "datum": "hösten 2026",
+     "text": "Författarna går igenom kommentarerna och skriver om texten. Ett författarmöte var planerat till november 2026.",
+     "kalla": "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/"
+    },
+    {
+     "namn": "Granskning av andra utkastet",
+     "status": "kommande",
+     "datum": "2027-05",
+     "osaker": true,
+     "text": "Experter och regeringar granskar. Datumet är bara föreslaget.",
+     "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf"
+    },
+    {
+     "namn": "Godkännande",
+     "status": "kommande",
+     "datum": "2028",
+     "osaker": true,
+     "text": "Länderna godkänner sammanfattningen rad för rad. Alla förslag lägger det under 2028, men länderna har inte kommit överens.",
+     "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sverige",
+   "namn": "Till Sverige",
+   "fraga": "När syns CMIP7 i SMHI:s klimatscenarier?",
+   "farg": "var(--l2)",
+   "steg": [
+    {
+     "namn": "Globala data",
+     "status": "pågår",
+     "datum": "sedan 2026-08",
+     "text": "De första globala CMIP7-data finns, bland annat från EC-Earth, där SMHI ingår i konsortiet.",
+     "kalla": "https://api.stac.esgf.ceda.ac.uk/collections/CMIP7"
+    },
+    {
+     "namn": "Regional nedskalning",
+     "status": "kommande",
+     "datum": "sista kvartalet 2026",
+     "text": "Projektet FUTURA planerar att börja skala ned CMIP7 till regioner (inom CORDEX) under sista kvartalet 2026.",
+     "kalla": "https://www.ecmwf.int/sites/default/files/special_projects/2026/spesmilo-2026-request.pdf"
+    },
+    {
+     "namn": "Användbart för SMHI",
+     "status": "kommande",
+     "datum": "2027",
+     "text": "SMHI bedömer att ett första set globala CMIP7-data blir användbart 2027 och en första liten regional ensemble sent 2027.",
+     "kalla": "https://www.smhi.se/publikationer-fran-smhi/sok-publikationer/2026-10-28-analys-av-klimatscenarier-som-utgangspunkt-for-nationella-riktlinjer----delredovisning-av-regeringsuppdrag-att-ta-fram-forslag-pa-nationella-riktlinjer-om-val-av-klimatscenarier"
+    },
+    {
+     "namn": "Nya klimatscenarier",
+     "status": "kommande",
+     "datum": "2029",
+     "text": "Regionala klimatscenarier för Sverige som bygger på CMIP7 väntas 2029. Fram till dess bygger SMHI:s scenarier för län och kommuner på CMIP5.",
+     "kalla": "https://www.smhi.se/publikationer-fran-smhi/sok-publikationer/2026-10-28-analys-av-klimatscenarier-som-utgangspunkt-for-nationella-riktlinjer----delredovisning-av-regeringsuppdrag-att-ta-fram-forslag-pa-nationella-riktlinjer-om-val-av-klimatscenarier"
+    }
+   ]
+  }
+ ],
+ "framat": [
+  {
+   "spar": "cmip",
+   "datum": "2026-12",
+   "text": "De sista drivdata för scenarierna väntas.",
+   "kalla": "https://github.com/WCRP-CMIP/cmip7-guidance/blob/main/docs/Updates_for_Modellers.md",
+   "kort": "Sista drivdata",
+   "nar": "december 2026",
+   "plan": true
+  },
+  {
+   "spar": "cmip",
+   "datum": "2027-02",
+   "text": "EC-Earth4 börjar köra CMIP7.",
+   "kalla": "https://www.ecmwf.int/sites/default/files/special_projects/2025/spnltune-2025-report2.pdf",
+   "kort": "EC-Earth4 börjar köra",
+   "nar": "början av 2027",
+   "plan": true
+  },
+  {
+   "spar": "ipcc",
+   "datum": "2027-03",
+   "text": "IPCC:s specialrapport om städer ska godkännas.",
+   "kalla": "https://www.ipcc.ch/site/assets/uploads/2026/07/PR_WGIAR7-FOD.pdf",
+   "kort": "Rapport om städer",
+   "nar": "mars 2027",
+   "plan": true
+  },
+  {
+   "spar": "ipcc",
+   "datum": "2027-05",
+   "osaker": true,
+   "text": "Granskning av andra utkastet.",
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf",
+   "kort": "Granskning av andra utkastet",
+   "nar": "maj 2027",
+   "plan": true
+  },
+  {
+   "spar": "ipcc",
+   "datum": "2028-05",
+   "osaker": true,
+   "text": "Arbetsgrupp 1:s rapport godkänns.",
+   "kalla": "https://apps.ipcc.ch/eventmanager/documents/99/280920260343-INF.%2013%20-%20Work%20Plan%20for%20the%20AR7.pdf",
+   "kort": "Rapporten godkänns",
+   "nar": "någon gång 2028",
+   "plan": true
+  },
+  {
+   "spar": "ipcc",
+   "datum": "2029-12",
+   "text": "Syntesrapporten ska vara klar senast i slutet av 2029.",
+   "kalla": "https://www.ipcc.ch/2026/10/19/statement-by-the-ipcc-chair-jim-skea-on-suspension-of-the-65th-plenary-session-of-the-ipcc/",
+   "kort": "Syntesrapport",
+   "nar": "senast i slutet av 2029",
+   "plan": true
+  },
+  {
+   "spar": "sverige",
+   "datum": "2026-12",
+   "text": "Regional nedskalning (CORDEX) ska börja.",
+   "kalla": "https://www.ecmwf.int/sites/default/files/special_projects/2026/spesmilo-2026-request.pdf",
+   "kort": "Nedskalning börjar",
+   "nar": "sista kvartalet 2026",
+   "plan": true
+  },
+  {
+   "spar": "sverige",
+   "datum": "2027-06",
+   "text": "Första globala CMIP7-data användbara för SMHI.",
+   "kalla": "https://www.smhi.se/publikationer-fran-smhi/sok-publikationer/2026-10-28-analys-av-klimatscenarier-som-utgangspunkt-for-nationella-riktlinjer----delredovisning-av-regeringsuppdrag-att-ta-fram-forslag-pa-nationella-riktlinjer-om-val-av-klimatscenarier",
+   "kort": "Data användbara för SMHI",
+   "nar": "2027",
+   "plan": true
+  },
+  {
+   "spar": "sverige",
+   "datum": "2027-11",
+   "text": "En första liten regional ensemble.",
+   "kalla": "https://www.smhi.se/publikationer-fran-smhi/sok-publikationer/2026-10-28-analys-av-klimatscenarier-som-utgangspunkt-for-nationella-riktlinjer----delredovisning-av-regeringsuppdrag-att-ta-fram-forslag-pa-nationella-riktlinjer-om-val-av-klimatscenarier",
+   "kort": "Första regionala körningar",
+   "nar": "sent 2027",
+   "plan": true
+  },
+  {
+   "spar": "sverige",
+   "datum": "2029-06",
+   "text": "Nya regionala klimatscenarier för Sverige.",
+   "kalla": "https://www.smhi.se/publikationer-fran-smhi/sok-publikationer/2026-10-28-analys-av-klimatscenarier-som-utgangspunkt-for-nationella-riktlinjer----delredovisning-av-regeringsuppdrag-att-ta-fram-forslag-pa-nationella-riktlinjer-om-val-av-klimatscenarier",
+   "kort": "Nya scenarier för Sverige",
+   "nar": "2029",
+   "plan": true
+  }
+ ],
+ "utan_datum": [
+  {
+   "spar": "cmip",
+   "text": "Fler modeller och de fyra scenarier som saknas (L, LN, ML, HL)."
+  },
+  {
+   "spar": "tipmip",
+   "text": "Jämförelser mellan många modeller och en första atlas över tippunkter."
+  }
+ ]
+}

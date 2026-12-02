@@ -173,3 +173,75 @@ def test_U11_gruvkartans_flikvaljare(bas, webblasare):
     expect(knapp).to_contain_text("Arne Müllers 28")
     expect(knapp).to_have_attribute("aria-expanded", "false")
     page.context.close()
+
+
+def test_U12_alla_forkortningar_pa_klimatmodeller_forklaras(bas, webblasare):
+    """Många förkortningar (DECK, ESGF, AFT, MAGICC …) förklarades inte (påpekat av Samira).
+    Varje förkortning i löptexten ska finnas i sidans ordlista, och förklaringen ska gå att öppna."""
+    page = oppna(webblasare, bas + "klimatmodeller/index.html")
+    page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+    saknas = page.evaluate(r"""() => { const keys = ORD.map(o => o[0]); const ok = new Set(["EU", "USA", "UK", "CO2", "TipMIP", "VI", "ESMs", "EC"]);
+      const tw = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest("a, script, style, svg, td[data-l='Modell'], .who, .src2, .ttl, .ordlista, .sc") ? 2 : 1});
+      const ut = new Set(); while (tw.nextNode()) for (const m of tw.currentNode.nodeValue.matchAll(/(?<![A-Za-z0-9ÅÄÖåäö-])([A-Z][A-Za-z]*[A-Z][A-Za-z0-9]*(?:-[A-Z][A-Z]*)?)(?![a-zåäö])/g)) {
+        const k = m[1]; if (ok.has(k) || keys.some(x => k === x || (k.startsWith(x) && /^[0-9-]/.test(k.slice(x.length))))) continue; ut.add(k) }
+      return [...ut] }""")
+    assert not saknas, f"förkortningar utan förklaring i ordlistan: {saknas}"
+    # förklaringen öppnas vid tryck och stängs med Esc
+    a = page.locator("main abbr.ord").first
+    a.click()
+    expect(page.locator("#ordtip")).to_be_visible()
+    expect(page.locator("#ordtip")).to_contain_text(a.inner_text())
+    page.keyboard.press("Escape")
+    expect(page.locator("#ordtip")).to_be_hidden()
+    # varje länk i ordlistan till en studie på sidan pekar på en studie som finns
+    for href in page.evaluate("[...document.querySelectorAll('#ordlista-dl a[href^=\"#\"]')].map(a => a.getAttribute('href'))"):
+        assert page.locator(href).count() == 1, f"ordlistan länkar till {href} som saknas"
+    page.context.close()
+
+
+def test_U12_oversikten_visar_alla_spar_med_kallor(bas, webblasare):
+    """Översikten 'Hur långt har de kommit?' ritas från oversikt.json: rätt antal steg per spår och en källa per steg."""
+    O = las("klimatmodeller/oversikt.json")
+    page = oppna(webblasare, bas + "klimatmodeller/index.html")
+    spar = page.locator("#spar article.spar")
+    expect(spar).to_have_count(len(O["spar"]))
+    for i, sp in enumerate(O["spar"]):
+        expect(spar.nth(i).locator("ol.steg li")).to_have_count(len(sp["steg"]))
+        expect(spar.nth(i).locator("ol.steg li.klar")).to_have_count(sum(x["status"] == "klar" for x in sp["steg"]))
+        assert spar.nth(i).locator("details dd a").count() == len(sp["steg"])
+    expect(page.locator("#fl-lista li:not(.utan)")).to_have_count(len(O["framat"]))
+    for w in (375, 1366):
+        page.set_viewport_size({"width": w, "height": 800}); page.wait_for_timeout(400)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{w}px: sidan blev bredare än skärmen"
+    page.context.close()
+
+
+def test_U13_sidan_krymper_nar_fonstret_blir_smalare(bas, webblasare):
+    """Diagrammen överst på AMOC och Klimatmodellerna höll kvar sin bredd när fönstret gick från dator- till mobilbredd
+    (till exempel när en surfplatta vrids), så sidan blev bredare än skärmen."""
+    for sida in ["index.html", "avsnitt/index.html", "gruvkartan/index.html", "amoc/index.html", "klimatmodeller/index.html"]:
+        page = oppna(webblasare, bas + sida)
+        page.set_viewport_size({"width": 375, "height": 800}); page.wait_for_timeout(500)
+        over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+        assert over <= 1, f"{sida}: {over}px bredare än skärmen efter att fönstret krympt"
+        page.context.close()
+
+
+def test_U14_sverigekartan_har_ratt_form(bas, webblasare):
+    """Kartan ritades med en enkel platt projektion: Norrbotten blev för brett och Götaland för smalt (påpekat av Samira).
+    Nu SWEREF 99 TM. Avstånden mellan städerna på kartan ska stå i samma proportion som de verkliga avstånden."""
+    import math
+    STAD = {"Kiruna": (67.856, 20.225), "Luleå": (65.584, 22.155), "Östersund": (63.179, 14.636),
+            "Stockholm": (59.329, 18.069), "Göteborg": (57.709, 11.974), "Malmö": (55.605, 13.0)}
+
+    def km(a, b):  # storcirkelavstånd, räcker för proportionerna
+        (la1, lo1), (la2, lo2) = [(math.radians(x), math.radians(y)) for x, y in (a, b)]
+        return 6371 * math.acos(min(1, math.sin(la1) * math.sin(la2) + math.cos(la1) * math.cos(la2) * math.cos(lo2 - lo1)))
+    page = oppna(webblasare, bas + "gruvkartan/index.html")
+    pos = {t: (x, y) for t, x, y, *_ in page.evaluate("DATA.stader")}
+    page.context.close()
+    par = [("Malmö", "Göteborg"), ("Göteborg", "Stockholm"), ("Kiruna", "Luleå"), ("Östersund", "Luleå"), ("Malmö", "Kiruna"), ("Stockholm", "Östersund")]
+    kvot = {f"{a}–{b}": math.dist(pos[a], pos[b]) / km(STAD[a], STAD[b]) for a, b in par}
+    snitt = sum(kvot.values()) / len(kvot)
+    fel = {k: f"{(v / snitt - 1) * 100:+.1f} %" for k, v in kvot.items() if abs(v / snitt - 1) > 0.02}
+    assert not fel, f"kartan är förvrängd, avstånd jämfört med verkligheten: {fel}"

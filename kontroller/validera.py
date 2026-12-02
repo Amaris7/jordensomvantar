@@ -160,11 +160,34 @@ def klimatmodeller():
         elif m["datum"] > IDAG and not m.get("plan"): fel(v, "ligger i framtiden men är inte märkt som plan")
         if not m.get("kalla"): varn(v, "saknar källa")
     scenariodiagram()
+    oversikt()
     for u in C.get("anvandare", []):
         v = f"klimatmodeller/användare {u.get('namn')}"
         if u.get("status") not in {"publicerat", "körs", "planerar", "använder ännu CMIP6"}: fel(v, f"okänd status {u.get('status')}")
         if not u.get("kalla"): fel(v, "saknar källa")
         if u.get("verifierad") is not True: fel(v, "inte verifierad")
+
+
+def oversikt():
+    """Översikten 'Hur långt har de kommit?' och 'Vad väntar?': varje steg och varje kommande händelse ska ha källa och giltig status."""
+    p = "klimatmodeller/oversikt.json"
+    if not os.path.exists(os.path.join(W, p)): fel("klimatmodeller/översikt", "oversikt.json saknas"); return
+    O = las(p); ids = {sp["id"] for sp in O.get("spar", [])}
+    for sp in O.get("spar", []):
+        for x in sp.get("steg", []):
+            v = f"klimatmodeller/översikt {sp['namn']}/{x.get('namn')}"
+            if x.get("status") not in {"klar", "pågår", "kommande"}: fel(v, f"okänd status {x.get('status')}")
+            if not str(x.get("kalla", "")).startswith("http"): fel(v, "saknar källa")
+            text_regler(v, x.get("text", ""))
+        st = [x["status"] for x in sp.get("steg", [])]
+        if st != sorted(st, key=["klar", "pågår", "kommande"].index): varn(f"klimatmodeller/översikt {sp['namn']}", f"stegen står inte i ordningen klar → pågår → kommande: {st}")
+    for f in O.get("framat", []):
+        v = f"klimatmodeller/framåt {f.get('datum')} {f.get('kort')}"
+        if f.get("spar") not in ids: fel(v, f"okänt spår {f.get('spar')}")
+        if not giltigt_datum(f.get("datum")): fel(v, "ogiltigt datum")
+        elif f["datum"] > IDAG and not f.get("plan"): fel(v, "ligger i framtiden men är inte märkt som plan")
+        if not str(f.get("kalla", "")).startswith("http"): fel(v, "saknar källa")
+        if not f.get("nar"): fel(v, "saknar 'nar' (tidsuppgiften som källan ger)")
 
 
 def scenariodiagram():

@@ -43,13 +43,45 @@ def centroid(geom):
     return sum(p[1] for p in pts) / len(pts), sum(p[0] for p in pts) / len(pts)
 
 
-# --- karta: länsgränser, enkel projektion ---
-LON0, LAT0, K = 10.6, 69.3, 60
-COS = math.cos(math.radians(62.5))
+# --- karta: länsgränser i SWEREF 99 TM (transversal Mercator, mittmeridian 15° Ö, GRS80) ---
+# Samma projektion som Lantmäteriets Sverigekartor, så att landets form blir rätt i både norr och söder.
+# Formlerna är Gauss–Krügers, som Lantmäteriet redovisar dem ("Gauss konforma projektion").
+_A, _F = 6378137.0, 1 / 298.257222101
+_E2, _N = _F * (2 - _F), _F / (2 - _F)
+_AR = _A / (1 + _N) * (1 + _N ** 2 / 4 + _N ** 4 / 64)
+_PA, _PB = _E2, (5 * _E2 ** 2 - _E2 ** 3) / 6
+_PC, _PD = (104 * _E2 ** 3 - 45 * _E2 ** 4) / 120, 1237 * _E2 ** 4 / 1260
+_BETA = [_N / 2 - 2 * _N ** 2 / 3 + 5 * _N ** 3 / 16 + 41 * _N ** 4 / 180,
+         13 * _N ** 2 / 48 - 3 * _N ** 3 / 5 + 557 * _N ** 4 / 1440,
+         61 * _N ** 3 / 240 - 103 * _N ** 4 / 140,
+         49561 * _N ** 4 / 161280]
+
+
+def sweref(lat, lon):
+    """Grader (WGS84) -> SWEREF 99 TM (norr, öst) i meter."""
+    f, dl = math.radians(lat), math.radians(lon - 15)
+    sf = math.sin(f)
+    fs = f - sf * math.cos(f) * (_PA + _PB * sf ** 2 + _PC * sf ** 4 + _PD * sf ** 6)
+    xi, eta = math.atan(math.tan(fs) / math.cos(dl)), math.atanh(math.cos(fs) * math.sin(dl))
+    n = xi + sum(b * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, b in enumerate(_BETA, 1))
+    e = eta + sum(b * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, b in enumerate(_BETA, 1))
+    return 0.9996 * _AR * n, 0.9996 * _AR * e + 500000
+
+
+# kartrutan: Sverige ryms i 846 enheters höjd, med 4 enheters marginal
+_KANT = {"n0": 7680000, "n1": 6125000, "e0": 260000, "e1": 925000}
+_SKALA = 838 / (_KANT["n0"] - _KANT["n1"])
 
 
 def xy(lat, lon):
-    return round((lon - LON0) * COS * K, 1), round((LAT0 - lat) * K, 1)
+    n, e = sweref(lat, lon)
+    return round((e - _KANT["e0"]) * _SKALA + 4, 1), round((_KANT["n0"] - n) * _SKALA + 4, 1)
+
+
+KARTBOX = f"0 0 {round((_KANT['e1'] - _KANT['e0']) * _SKALA + 8)} 846"
+# sista fältet: etiketten till vänster om punkten (Kirunas gruvor ligger öster om staden och skymmer annars namnet)
+STADER = [["Kiruna", 67.856, 20.225, "v"], ["Luleå", 65.584, 22.155], ["Umeå", 63.826, 20.263], ["Östersund", 63.179, 14.636],
+          ["Stockholm", 59.329, 18.069], ["Göteborg", 57.709, 11.974], ["Malmö", 55.605, 13.0]]
 
 
 def lan_paths():
@@ -141,7 +173,8 @@ def main():
 
     os.makedirs(SITE, exist_ok=True)
     out = {"uppdaterad": datetime.date.today().isoformat(), "sgu_export": export,
-           "antal_koncessioner": sum(len(s["koncessioner"]) for s in platser), "platser": platser, "lan": lan_paths()}
+           "antal_koncessioner": sum(len(s["koncessioner"]) for s in platser), "platser": platser, "lan": lan_paths(),
+           "kartbox": KARTBOX, "stader": [[t, *xy(la, lo), *v] for t, la, lo, *v in STADER]}
     json.dump(out, open(f"{SITE}/data.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(nu, open(forra_fil, "w"))
     nya = [k["namn"] for s in platser for k in s["koncessioner"] if k["ny"]]

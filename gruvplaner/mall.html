@@ -56,10 +56,15 @@ nav.tabs a:focus-visible { outline: 2px solid var(--hdr-mark); outline-offset: -
 .hero .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px }
 .strata { width: 100%; height: auto; max-width: 100% }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
-.facts div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 4px; align-content: start }
+.facts > * { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 4px; align-content: start; min-width: 0 }
 .facts b { font: 500 2rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--accent) }
 .facts span { color: var(--muted); font-size: .88rem; line-height: 1.35; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word }
-.facts div { min-width: 0 }
+/* klickbara faktarutor: visar platserna bakom siffran i listan */
+.facts button.fact { font: inherit; color: inherit; text-align: left; cursor: pointer; grid-template-rows: auto 1fr auto; transition: border-color .15s, background .15s }
+.facts button.fact .go { color: var(--accent); font-size: .8rem; font-weight: 600; margin-top: 6px }
+.facts button.fact:hover { border-color: var(--accent) }
+.facts button.fact:hover .go { text-decoration: underline; text-underline-offset: 3px }
+.facts button.fact:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .ovgrid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start }
 .ovright { display: grid; gap: 24px; min-width: 0 }
 .bars { display: grid; gap: 2px }
@@ -121,6 +126,8 @@ button.reset { font: 600 .9rem var(--f-body); background: none; border: 0; color
 .card h3 { font-size: 1.15rem }
 .card .meta { color: var(--muted); font-size: .92rem }
 .card .desc { font-size: .95rem; line-height: 1.6 }
+.card .delav { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; max-width: none }
+.card .delav button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
 .card .konf { font-size: .9rem; color: var(--signal); background: var(--signal-soft); border-radius: 8px; padding: 8px 12px; max-width: none }
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 20px; margin: 0; padding-top: 10px; border-top: 1px solid var(--line) }
 .kv dt { font: 600 .68rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
@@ -152,6 +159,49 @@ table.at button:focus-visible { outline: 2px solid var(--accent) }
 .diff { font-size: .84rem; color: var(--signal) }
 
 /* processen */
+
+/* gruvans stadier: översiktsbild med var man kan påverka och överklaga */
+.gang { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 }
+.gang .gs { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; padding: 0 4px; text-decoration: none; color: var(--fg) }
+.gang .gs::before { content: ""; position: absolute; top: 19px; right: 50%; width: 100%; height: 3px; background: var(--line-strong); z-index: 0 }
+.gang .gs:first-child::before { display: none }
+.gang .gs .no { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 500 1.05rem var(--f-display); background: var(--surface); box-shadow: inset 0 0 0 3px var(--line-strong) }
+.gang .gs.viktig .no { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent) }
+.gang .gs .t { font-weight: 700; font-size: .86rem; line-height: 1.25 }
+.gang .gs .w { font-size: .76rem; color: var(--muted); line-height: 1.25 }
+.gang .gs:hover .t { text-decoration: underline; text-underline-offset: 3px }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center }
+.tag { font: 600 .7rem/1.2 var(--f-body); padding: 3px 7px; border-radius: 999px; white-space: nowrap }
+.tag.syn { background: color-mix(in srgb, #5AA8FF 22%, var(--surface)); color: var(--fg) }
+.tag.ovk { background: var(--signal-soft); color: var(--signal) }
+.tag.vik { background: var(--accent); color: var(--on-accent) }
+.klamrar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 16px; gap: 0 }
+.klamrar div { border-top: 3px solid var(--accent); border-radius: 0; padding: 8px 6px 0; font-size: .84rem; color: var(--fg); text-align: center; margin: 0 8px; position: relative }
+.klamrar div::before, .klamrar div::after { content: ""; position: absolute; top: -9px; height: 9px; width: 3px; background: var(--accent) }
+.klamrar div::before { left: 0 } .klamrar div::after { right: 0 }
+.klamrar b { display: block }
+.gnyckel { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .84rem; color: var(--muted); align-items: center }
+.gkort { display: grid; gap: 14px }
+.gkort article { border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 10px; background: var(--surface); scroll-margin-top: 110px; border-left: 4px solid var(--line-strong) }
+.gkort article.viktig { border-left-color: var(--accent) }
+.gkort .hd { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center }
+.gkort h3 { margin: 0 }
+.gkort .avgor { font-size: .95rem; color: var(--fg); margin: 0 }
+.gkort dl { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; margin: 0; font-size: .92rem }
+.gkort dt { font: 600 .72rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px }
+.gkort dd { margin: 0; color: var(--fg) }
+.gkort dd.ovk { color: var(--fg) }
+.gkort .bed { font-size: .9rem; color: var(--muted); font-style: italic; margin: 0 }
+.gkort .src { margin: 0 }
+@media (max-width: 900px) {
+  .gang { grid-template-columns: 1fr; gap: 0 }
+  .gang .gs { grid-template-columns: 40px 1fr; justify-items: start; text-align: left; column-gap: 14px; padding: 0 0 16px; row-gap: 3px }
+  .gang .gs::before { top: -16px; right: auto; left: 18.5px; width: 3px; height: 16px }
+  .gang .gs .no { grid-row: span 3 }
+  .tags { justify-content: start }
+  .klamrar { display: none }
+  .gkort dl { grid-template-columns: 1fr; gap: 2px } .gkort dd { margin-bottom: 8px }
+}
 .steps { display: grid; gap: 0; counter-reset: st }
 .step { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line) }
 .step:last-child { border-bottom: 0 }
@@ -240,7 +290,7 @@ table.at button:focus-visible { outline: 2px solid var(--accent) }
     </div>
     <div class="ovright">
       <div class="panel">
-        <div class="phead"><h3>Hur långt har planerna kommit?</h3><p>Antal platser per fas. Klicka på en fas för att se platserna.</p></div>
+        <div class="phead"><h3>Hur långt har planerna kommit?</h3><p>Antal platser per fas. Klicka på en fas för att se platserna. <a href="#processen">Så går det till: från fynd till gruva →</a></p></div>
         <div class="bars" id="phasebars"></div>
       </div>
       <div class="panel">
@@ -256,7 +306,7 @@ table.at button:focus-visible { outline: 2px solid var(--accent) }
 </section>
 
 <section class="view" id="v-projekt" hidden>
-  <div class="vhead"><span class="eyebrow">Sök och filtrera</span><h2>Alla platser med koncession eller ansökan</h2>
+  <div class="vhead"><span class="eyebrow">Sök och filtrera</span><h2>Alla platser</h2>
     <p>Filtrera på län, mineral, storlek, fas och bolag. Kartan och listan följer filtren.</p></div>
   <div class="panel filterpanel">
     <div class="fgrid">
@@ -279,6 +329,7 @@ table.at button:focus-visible { outline: 2px solid var(--accent) }
       <label><input type="checkbox" id="f-arne"> Bara Arne Müllers 28</label>
       <label><input type="checkbox" id="f-drift" checked> Visa gruvor i drift</label>
       <label><input type="checkbox" id="f-ej" checked> Visa platser där läget inte är bedömt</label>
+      <label><input type="checkbox" id="f-reg"> Bara platser i Bergsstatens register</label>
     </div>
     <div class="bar"><span class="count" id="count"></span><button class="reset" id="reset" type="button">Rensa filter</button></div>
   </div>
@@ -298,13 +349,22 @@ table.at button:focus-visible { outline: 2px solid var(--accent) }
 
 <section class="view" id="v-processen" hidden>
   <div class="vhead"><span class="eyebrow">Tillståndsprocessen</span><h2>Från fynd till gruva</h2>
-    <p>En gruva i Sverige behöver flera tillstånd från olika myndigheter. Stegen nedan är de faser som används på sidan, i den ordning de brukar komma. Siffran till höger är hur många platser som ligger i varje fas just nu.</p></div>
+    <p>En gruva i Sverige behöver flera tillstånd från olika myndigheter. Här är stegen, vem som beslutar och när du som bor nära, är markägare, renskötare eller engagerad kan säga ditt eller överklaga.</p></div>
+  <div class="panel">
+    <div class="phead"><h3>Gruvans sju steg, och var du kan påverka</h3><p>Ett nytt gruvprojekt går igenom de här stegen. Tryck på ett steg för att läsa mer: vem som beslutar, var du kan följa ärendet, när du kan lämna synpunkter och hur du överklagar.</p></div>
+    <div class="gnyckel"><span class="tag syn">Lämna synpunkter</span><span class="tag ovk">Överklaga</span><span class="tag vik">Viktigast att följa</span></div>
+    <nav class="gang" id="gang" aria-label="Gruvans steg"></nav>
+    <div class="klamrar" aria-hidden="true"><div style="grid-column: 2 / 4"><b>Koncessionen</b>avgör OM och VAR gruvan får finnas</div><div style="grid-column: 4 / 5"><b>Miljötillståndet</b>avgör HUR den får drivas</div></div>
+  </div>
+  <div class="gkort" id="gkort"></div>
+  <p class="note">Sammanställningen bygger på lagtexten i minerallagen (1991:45), mineralförordningen (1992:285), miljöbalken (1998:808) och förvaltningslagen (2017:900), läst 1 december 2026. Kursiv text är vår egen bedömning, inte lag. Det här är en förenklad översikt, inte juridisk rådgivning: tidsfrister och var man skickar ett överklagande står alltid i själva beslutet. <span id="pagang"></span></p>
+  <div class="phead" style="margin-top:8px"><h3>Var platserna på kartan befinner sig</h3><p>Faserna som används på kartan, och hur många platser som ligger i varje fas just nu.</p></div>
   <div class="panel"><div class="steps" id="steps"></div></div>
   <div class="panel prose">
     <h3>Vad betyder orden?</h3>
     <ul>
       <li><b>Undersökningstillstånd</b> ger rätt att leta efter mineral, till exempel att borra. Det ger ingen rätt att bryta.</li>
-      <li><b>Bearbetningskoncession</b> ger ett bolag ensamrätt att bryta en fyndighet i 25 år. Bergsstaten beslutar, men regeringen avgör om ärendet överklagas eller berör ett allmänt intresse, till exempel rennäring.</li>
+      <li><b>Bearbetningskoncession</b> ger ett bolag ensamrätt att bryta en fyndighet i 25 år. Bergsstaten beslutar. Regeringen tar över om ärendet är särskilt betydelsefullt ur allmän synpunkt eller om Bergsstaten vill gå emot länsstyrelsen, och regeringen prövar också överklaganden.</li>
       <li><b>Miljötillstånd</b> enligt miljöbalken prövas av mark- och miljödomstolen. Det är ofta här det tar längst tid och där projekt stoppas.</li>
       <li><b>Natura 2000-prövning</b> behövs när en gruva kan påverka ett skyddat naturområde. Sedan 2024 sker den i samband med miljöprövningen.</li>
       <li><b>Markanvisning</b> bestämmer vilken mark bolaget får använda för till exempel vägar och sandmagasin.</li>
@@ -353,15 +413,14 @@ const dateTxt = d => { if (!d) return ""; const m = ["jan", "feb", "mar", "apr",
 const tip = document.getElementById("tip");
 const r = p => p.mt ? Math.max(4, Math.min(11, 3 + Math.log10(p.mt + 1) * 2.6)) : p.fas === "ejbedomd" ? 3.4 : 4.6;
 function drawMap(svg, onPick) {
-  svg.setAttribute("viewBox", "4 4 382 846");
+  svg.setAttribute("viewBox", DATA.kartbox);
   const ns = "http://www.w3.org/2000/svg";
   let h = DATA.lan.map(l => `<path class="lan" data-lan="${esc(l.namn)}" d="${l.d}"/>`).join("");
   const order = [...P].sort((a, b) => FAS[b.fas].o - FAS[a.fas].o);
   h += order.map(p => `<circle class="dot${p.fas === "ejbedomd" ? " ej" : ""}${p.ungefar ? " ungefar" : ""}" data-id="${p.id}" cx="${p.x}" cy="${p.y}" r="${r(p)}" style="fill:var(--f-${p.fas})"/>` +
     (p.arne ? `<circle class="ring" data-ring="${p.id}" cx="${p.x}" cy="${p.y}" r="${r(p) + 2.6}"/>` : "")).join("");
-  const XY = (lat, lon) => [((lon - 10.6) * Math.cos(62.5 * Math.PI / 180) * 60), (69.3 - lat) * 60];
-  h += [["Kiruna", 67.856, 20.225], ["Luleå", 65.584, 22.155], ["Umeå", 63.826, 20.263], ["Östersund", 63.179, 14.636], ["Stockholm", 59.329, 18.069], ["Göteborg", 57.709, 11.974], ["Malmö", 55.605, 13.0]]
-    .map(([t, la, lo]) => { const [x, y] = XY(la, lo); return `<circle cx="${x}" cy="${y}" r="1.6" style="fill:var(--muted)"/><text x="${x + 4}" y="${y + 3}">${t}</text>` }).join("");
+  h += DATA.stader
+    .map(([t, x, y, v]) => `<circle cx="${x}" cy="${y}" r="1.6" style="fill:var(--muted)"/><text x="${v ? x - 15 : x + 4}" y="${y + 3}"${v ? ' text-anchor="end"' : ""}>${t}</text>`).join("");
   svg.innerHTML = h;
   svg.addEventListener("click", e => { const id = e.target.dataset?.id; if (id) onPick(id) });
   svg.addEventListener("mousemove", e => { const id = e.target.dataset?.id; if (!id) { tip.hidden = true; return }
@@ -394,17 +453,30 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && subnav.cla
 document.addEventListener("click", e => { if (!subnav.contains(e.target)) flikmeny(false) });
 addEventListener("hashchange", () => { route(); scrollTo(0, 0) });
 
+/* ---------- klickbara faktarutor ---------- */
+/* v = filtret som visar platserna bakom siffran: {fas, arne, reg} */
+function faktaruta([b, s, v]) {
+  return `<button type="button" class="fact" data-vis='${esc(JSON.stringify(v))}'><b>${b}</b><span>${s}</span><span class="go" aria-hidden="true">Visa vilka →</span></button>`;
+}
+function visaLista(v) {
+  resetFilters();
+  if (v.fas) el("f-fas").value = v.fas;
+  el("f-arne").checked = !!v.arne; el("f-reg").checked = !!v.reg;
+  sel = null; render(); location.hash = "projekt";
+}
+document.addEventListener("click", e => { const b = e.target.closest("button.fact[data-vis]"); if (b) visaLista(JSON.parse(b.dataset.vis)) });
+
 /* ---------- översikt ---------- */
 function overview() {
   const n = f => P.filter(p => f.includes(p.fas)).length;
   const pending = P.filter(p => p.koncessioner.some(k => k.status === "Ansökt")).length;
   const soon = P.flatMap(p => p.koncessioner.filter(k => k.giltig_till && k.giltig_till <= addYears(2))).length;
-  document.getElementById("facts").innerHTML = [
-    [P.length, "platser med koncession, ansökan eller i Arne Müllers lista"],
-    [n(["drift"]), "gruvor i drift"],
-    [n(PLANERAD), "planerade gruvor i någon fas, från tidigt skede till bygge"],
-    [DATA.antal_koncessioner, `bearbetningskoncessioner och ansökningar i registret (${dateTxt(DATA.sgu_export)})`]
-  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  el("facts").innerHTML = [
+    [P.length, "platser med koncession eller ansökan, i Arne Müllers lista eller utpekade som riksintresse", {}],
+    [n(["drift"]), "gruvor i drift", {fas: "drift"}],
+    [n(PLANERAD), "planerade gruvor i någon fas, från tidigt skede till bygge", {fas: "planerad"}],
+    [DATA.antal_koncessioner, `bearbetningskoncessioner och ansökningar i registret (${dateTxt(DATA.sgu_export)})`, {reg: true}]
+  ].map(faktaruta).join("");
   const counts = Object.keys(FAS).map(k => [k, n([k])]).filter(x => x[1]);
   const max = Math.max(...counts.map(x => x[1]));
   document.getElementById("phasebars").innerHTML = counts.map(([k, c]) =>
@@ -436,23 +508,24 @@ function setupFilters() {
   opts("f-lan", "Alla län", lan.map(l => [l, l]));
   const min = [...new Set(P.flatMap(p => p.grupper))].filter(g => g !== "Övrigt").sort((a, b) => a.localeCompare(b, "sv"));
   opts("f-min", "Alla mineral", [...min, "Övrigt"].map(m => [m, m]));
-  opts("f-fas", "Alla faser", [["planerad", "Alla planerade (ej i drift)"], ...Object.entries(FAS).filter(([k]) => P.some(p => p.fas === k)).map(([k, v]) => [k, v.n])]);
+  opts("f-fas", "Alla faser", [["planerad", "Alla planerade (ej i drift)"], ["konc,overkl", "Koncession men inget miljötillstånd"], ...Object.entries(FAS).filter(([k]) => P.some(p => p.fas === k)).map(([k, v]) => [k, v.n])]);
   const bolag = [...new Set(P.map(p => p.bolag).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv"));
   opts("f-bolag", "Alla bolag", bolag.map(b => [b, `${b} (${P.filter(p => p.bolag === b).length})`]));
   opts("f-mt", "Alla", [...MT.map(([v, t]) => [v, t]), ["okand", "Uppgift saknas"]]);
   opts("f-ha", "Alla", HA.map(([v, t]) => [v, t]));
-  ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha", "f-sort", "f-arne", "f-drift", "f-ej"].forEach(id => el(id).addEventListener("input", () => { shown = 25; render() }));
+  ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha", "f-sort", "f-arne", "f-drift", "f-ej", "f-reg"].forEach(id => el(id).addEventListener("input", () => { shown = 25; render() }));
   el("reset").onclick = () => { resetFilters(); render() };
   el("ftoggle").onclick = () => { const o = el("morefilters").classList.toggle("open"); el("ftoggle").setAttribute("aria-expanded", o) };
 }
-function resetFilters() { ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha"].forEach(i => el(i).value = ""); el("f-sort").value = "fas"; el("f-arne").checked = false; el("f-drift").checked = true; el("f-ej").checked = true; shown = 25 }
+function resetFilters() { ["f-q", "f-lan", "f-min", "f-fas", "f-bolag", "f-mt", "f-ha"].forEach(i => el(i).value = ""); el("f-sort").value = "fas"; el("f-arne").checked = false; el("f-reg").checked = false; el("f-drift").checked = true; el("f-ej").checked = true; shown = 25 }
 function filtered() {
   const q = el("f-q").value.trim().toLowerCase(), lan = el("f-lan").value, min = el("f-min").value, fas = el("f-fas").value, bolag = el("f-bolag").value, mt = el("f-mt").value, ha = el("f-ha").value;
   let L = P.filter(p => {
     if (q && ![p.namn, p.bolag, p.kommun, p.lan, ...(p.agare || []), ...p.mineral, ...p.grupper, ...p.koncessioner.map(k => k.namn)].join(" ").toLowerCase().includes(q)) return false;
     if (lan && p.lan !== lan) return false;
     if (min && !p.grupper.includes(min)) return false;
-    if (fas === "planerad" ? !PLANERAD.includes(p.fas) : fas && p.fas !== fas) return false;
+    if (fas === "planerad" ? !PLANERAD.includes(p.fas) : fas && !fas.split(",").includes(p.fas)) return false;
+    if (el("f-reg").checked && !p.koncessioner.length) return false;
     if (bolag && p.bolag !== bolag) return false;
     if (mt === "okand" ? p.mt : mt && !(p.mt && MT.find(x => x[0] === mt)[2](p.mt))) return false;
     if (ha && !HA.find(x => x[0] === ha)[2](p.ha)) return false;
@@ -478,6 +551,7 @@ function card(p) {
     <div class="top"><div style="display:grid;gap:3px;min-width:0"><h3>${esc(p.namn)}</h3><span class="meta">${esc(p.kommun)}${p.lan ? ", " + esc(p.lan) : ""}</span></div>
       <div class="chips">${fasChip(p.fas)}${p.arne ? '<span class="chip arne">Arne Müllers 28</span>' : ""}${p.ny ? '<span class="chip ny">Ny koncession</span>' : ""}</div></div>
     ${p.text ? `<p class="desc">${esc(p.text)}</p>` : `<p class="desc muted">Ingen bedömning av läget ännu. Uppgifterna nedan kommer från registret.</p>`}
+    ${delAv(p)}
     ${p.konflikt ? `<p class="konf"><b>Konflikt:</b> ${esc(p.konflikt)}</p>` : ""}
     <dl class="kv">
       <div><dt>Bolag</dt><dd>${esc(p.bolag)}${p.agare?.length && p.agare[0] !== p.bolag ? `<br><span class="small muted">${esc(p.agare.join(", "))}</span>` : ""}</dd></div>
@@ -485,14 +559,23 @@ function card(p) {
       <div><dt>Malmmängd</dt><dd>${p.mt_text ? esc(p.mt_text) : '<span class="muted">Uppgift saknas</span>'}</dd></div>
       <div><dt>Koncessionsyta</dt><dd>${p.ha ? nf.format(Math.round(p.ha)) + " ha" : "–"}</dd></div>
     </dl>
-    <details class="more"><summary>Koncessioner, händelser och källor</summary>${kt}${hand}${p.mineral.length ? `<p class="small" style="margin-top:10px"><b>Mineral i koncessionen:</b> ${esc(p.mineral.join(", "))}</p>` : ""}<p class="src" style="margin-top:10px">Källa: ${src}</p></details>
+    <details class="more"${el("f-reg").checked ? " open" : ""}><summary>Koncessioner, händelser och källor</summary>${kt}${hand}${p.mineral.length ? `<p class="small" style="margin-top:10px"><b>Mineral i koncessionen:</b> ${esc(p.mineral.join(", "))}</p>` : ""}<p class="src" style="margin-top:10px">Källa: ${src}</p></details>
   </article>`;
+}
+/* platser som hör till samma projekt men visas separat, t.ex. för att delarna är i olika faser */
+function delAv(p) {
+  if (!p.projekt) return "";
+  const andra = P.filter(x => x.projekt === p.projekt && x.id !== p.id);
+  return `<p class="delav">Del av <b>${esc(p.projekt)}</b>, tillsammans med ${andra.map(x => `<button type="button" data-go="${x.id}">${esc(x.namn)}</button>`).join(" och ")}. Delarna visas som egna platser eftersom de har kommit olika långt i tillståndsprocessen.</p>`;
 }
 function render() {
   const L = filtered(), ids = new Set(L.map(p => p.id));
-  el("count").textContent = `${L.length} av ${P.length} platser`;
+  const reg = el("f-reg").checked;
+  const proj = new Set(L.map(p => p.arne_grupp || p.id)).size;
+  el("count").textContent = `${L.length} av ${P.length} platser` + (el("f-arne").checked && proj < L.length ? ` (${proj} projekt i boken)` : "") + (reg ? ` · ${nf.format(L.reduce((s, p) => s + p.koncessioner.length, 0))} koncessioner och ansökningar` : "");
   el("plist").innerHTML = L.length ? L.slice(0, shown).map(card).join("") + (L.length > shown ? `<button class="morebtn" id="more" type="button">Visa ${Math.min(25, L.length - shown)} till</button>` : "") :
     `<div class="empty">Inga platser matchar filtren. <button class="reset" type="button" onclick="resetFilters();render()">Rensa filter</button></div>`;
+  el("plist").onclick = e => { const b = e.target.closest("[data-go]"); if (b) openProject(b.dataset.go) };
   if (el("more")) el("more").onclick = () => { shown += 25; render() };
   const svg = el("map-p");
   svg.querySelectorAll("circle.dot").forEach(c => { c.classList.toggle("off", !ids.has(c.dataset.id)); c.classList.toggle("sel", c.dataset.id === sel) });
@@ -514,8 +597,8 @@ function openProject(id) {
 function arne() {
   const A = P.filter(p => p.arne);
   const n = f => A.filter(p => f.includes(p.fas)).length;
-  el("afacts").innerHTML = [[new Set(A.map(p => p.arne_grupp || p.id)).size, "projekt i listan (Nunasvaara/Niska är ett projekt i boken men två platser här)"], [n(["bygg"]), "byggs nu"], [n(["klar"]), "har tillstånden klara men ingen beslutad start"], [n(["konc", "overkl"]), "har koncession men saknar miljötillstånd"]]
-    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  el("afacts").innerHTML = [[new Set(A.map(p => p.arne_grupp || p.id)).size, "projekt i listan (Talgas Vittangi är ett projekt i boken men två platser här: Nunasvaara södra och Nunasvaara norra/Niska)", {arne: true}], [n(["bygg"]), "byggs nu", {arne: true, fas: "bygg"}], [n(["klar"]), "har tillstånden klara men ingen beslutad start", {arne: true, fas: "klar"}], [n(["konc", "overkl"]), "har koncession men saknar miljötillstånd", {arne: true, fas: "konc,overkl"}]]
+    .map(faktaruta).join("");
   const groups = Object.keys(FAS).filter(k => A.some(p => p.fas === k));
   const diff = {"liden": "Bokens fotnot citerar rubriken ”Statligt ja till indisk gruvdröm” (2025), men registret visar bara en ansökan om koncession (augusti 2025).", "nunasvaara-niska": "Boken säger beviljad. Registret anger att koncessionerna är överklagade.", "haggan": "Registret anger Vanadis Battery Metals AB (Aura Energys dotterbolag) som sökande och listar inte uran.", "per-geijer": "Boken anger inte tillståndsläget. Registret visar en ansökan om koncession (Luossavaara K nr 2, 2023)."};
   el("atable").innerHTML = `<thead><tr><th>Projekt</th><th>Bolag</th><th>Metall</th><th>Län</th><th>Läge enligt boken</th><th>Sida</th></tr></thead><tbody>` +
@@ -542,6 +625,74 @@ function steps() {
     `<p class="note">Därtill ${P.filter(p => p.fas === "vilande").length} vilande gruvor eller projekt och ${P.filter(p => p.fas === "ejbedomd").length} platser med koncession där läget inte är bedömt.</p>`;
 }
 
+
+/* ---------- gruvans steg: vem beslutar, var man påverkar och hur man överklagar ---------- */
+const LAG = {ML: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/minerallag-199145_sfs-1991-45/",
+  MF: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mineralforordning-1992285_sfs-1992-285/",
+  MB: "https://lagen.nu/1998:808", FL: "https://lagen.nu/2017:900", RP: "https://lagen.nu/2006:304",
+  KUNG: "https://www.sgu.se/bergsstaten/om-bergsstaten/kungorelser/", DOM: "https://www.domstol.se/amnen/mark-och-miljo/miljotillstand/miljofarlig-verksamhet/",
+  NV: "https://www.naturvardsverket.se/vagledning-och-stod/avfall/utvinningsavfall/ahp-vid-ansokan-om-miljotillstand-och-bearbetningskoncession/",
+  LAVER: "https://www.sgu.se/bergsstaten/om-bergsstaten/kungorelser/2025/september/beviljad-bearbetningskoncession", DIR: "https://regeringen.se/rattsliga-dokument/kommittedirektiv/2026/09/dir.-2026120"};
+const GSTEG = [
+  {id: "undersokning", t: "Undersökningstillstånd", w: "Bergsstaten", fas: ["tidig"], tags: ["syn", "ovk"],
+    avgor: "Ger bolaget rätt att leta och borra i tre år (kan förlängas). Det ger ingen rätt att bryta.",
+    info: "Bergsstaten underrättar markägare och andra kända sakägare. Länsstyrelsen, kommunen och, inom renskötselområdet, Sametinget får yttra sig.",
+    syn: "Innan något arbete får göras ska bolaget delge en arbetsplan till markägarna. Samebyn får den för renskötselns räkning. Invändningar ska vara skriftliga och ha kommit in till bolaget inom tre veckor från delgivningen (minerallagen 3 kap. 5 a §).",
+    ovk: "Till förvaltningsrätten (minerallagen 16 kap. 1 §), inom tre veckor från att du fick del av beslutet (förvaltningslagen 44 §).",
+    bed: "Säger lite om ifall det blir en gruva, men arbetsplanen är markägarnas och samebyarnas första formella chans att säga till.",
+    src: [["Minerallagen 2 kap. 5 §, 3 kap. 5 a §, 16 kap. 1 §", LAG.ML], ["Mineralförordningen 3 och 6 §§", LAG.MF], ["Förvaltningslagen 44 §", LAG.FL]]},
+  {id: "ansokan", t: "Ansökan om koncession", w: "Bergsstaten och länsstyrelsen", fas: ["ansokt"], tags: ["syn", "vik"], viktig: true,
+    avgor: "Bolaget söker ensamrätt att bryta och ska visa att fyndigheten är lönsam. En miljökonsekvensbeskrivning (MKB) ingår, och länsstyrelsen bedömer den.",
+    info: "Ansökan kungörs på Bergsstatens webbplats och i lokaltidningen. Där står diarienumret och sista dag för synpunkter.",
+    syn: "Redan innan ansökan lämnas in ska bolaget hålla samråd med länsstyrelsen, berörda enskilda, myndigheter, kommuner, organisationer och allmänheten (miljöbalken 6 kap. 29–31 §§). Efter kungörelsen kan du lämna skriftliga invändningar till Bergsstaten och synpunkter på MKB:n till länsstyrelsen, inom minst fyra veckor (mineralförordningen 21 §).",
+    bed: "Samrådet är det tidigaste och billigaste tillfället att påverka. Det som tas upp där ska redovisas i MKB:n.",
+    src: [["Miljöbalken 6 kap. 29–31 och 35 §§", LAG.MB], ["Mineralförordningen 21 §", LAG.MF], ["Bergsstatens kungörelser", LAG.KUNG]]},
+  {id: "koncession", t: "Beslut om koncession", w: "Bergsstaten, ibland regeringen", fas: ["konc", "overkl"], tags: ["ovk", "vik"], viktig: true,
+    avgor: "Avgör OM fyndigheten får brytas och VAR. Konflikten mellan olika riksintressen, till exempel rennäring och mineral, prövas här en gång för alla. Den kan inte tas upp igen i miljöprövningen (minerallagen 4 kap. 2 §). Koncessionen gäller i 25 år.",
+    info: "Beslutet kungörs på Bergsstatens webbplats med sista dag för överklagande. Regeringen tar över ärendet om det är särskilt betydelsefullt ur allmän synpunkt, eller om Bergsstaten vill gå emot länsstyrelsen (minerallagen 8 kap. 2 §).",
+    ovk: "Till regeringen, inom tre veckor från att du fick del av beslutet. Får överklaga gör sakägare, kommunen och miljöorganisationer (minerallagen 16 kap. 1, 4 och 4 a §§). Exempel: Laver K nr 2 beslutades 2 september 2025, och sista dag att överklaga var 7 oktober 2025. När regeringen själv har beslutat går det bara att begära rättsprövning i Högsta förvaltningsdomstolen inom tre månader, och då prövas bara om lagen har tillämpats rätt.",
+    bed: "Det viktigaste steget att följa: här avgörs om gruvan får finnas på platsen.",
+    src: [["Minerallagen 4 kap. 2 och 7 §§, 8 kap. 2 §, 16 kap.", LAG.ML], ["Lag om rättsprövning 4 §", LAG.RP], ["Kungörelse Laver K nr 2", LAG.LAVER]]},
+  {id: "miljo", t: "Miljöprövning", w: "Mark- och miljödomstolen", fas: ["avslag", "klar"], tags: ["syn", "ovk", "vik"], viktig: true,
+    avgor: "Avgör HUR gruvan får drivas: villkor för vatten, damm, buller, avfall och efterbehandling, och hur stor ekonomisk säkerhet bolaget ska ställa. Sedan 1 juli 2024 prövas också påverkan på Natura 2000-områden här.",
+    info: "Domstolen kungör ansökan i lokaltidningen med målnummer och tid för yttranden. Huvudförhandlingen är öppen för allmänheten.",
+    syn: "Samråd före ansökan, som för koncessionen. Efter kungörelsen kan du yttra dig till domstolen inom den tid som anges, minst 30 dagar för MKB:n (miljöbalken 6 kap. 39 §).",
+    ovk: "Till Mark- och miljööverdomstolen inom tre veckor från den dag domen meddelades, alltså inte från när du fick den. Prövningstillstånd krävs. Får överklaga gör den som berörs och miljöorganisationer med minst tre års verksamhet i Sverige och minst 100 medlemmar (miljöbalken 16 kap. 12–13 §§).",
+    bed: "Det är ofta här projekt stoppas eller får hårda villkor. Eftersom det krävs prövningstillstånd för att överklaga måste invändningarna komma fram redan i första instans.",
+    src: [["Miljöbalken 6 kap. 39 §, 16 kap. 12–13 §§, 22 kap. 25 §", LAG.MB], ["Domstolsverket om miljötillstånd", LAG.DOM], ["Naturvårdsverket om samråd för gruvor", LAG.NV]]},
+  {id: "mark", t: "Markanvisning", w: "Bergsstaten", fas: [], tags: ["ovk"],
+    avgor: "Bestämmer vilken mark bolaget får använda, till exempel för vägar och sandmagasin, och vilken ersättning markägarna ska få. Görs först när koncessionen har vunnit laga kraft.",
+    info: "Berörda markägare kallas till förrättningen.",
+    ovk: "Till mark- och miljödomstolen (minerallagen 16 kap. 1 §). Tidsfristen står i beslutet.",
+    bed: "Viktigt för markägare och ersättningen, men ger litet utrymme att stoppa en gruva.",
+    src: [["Minerallagen 9 kap. och 16 kap. 1 §", LAG.ML]]},
+  {id: "drift", t: "Bygge och drift", w: "Tillsynsmyndigheten", fas: ["bygg", "drift"], tags: ["syn"],
+    avgor: "Gruvan byggs och drivs enligt villkoren i miljödomen. Tillsynsmyndigheten kontrollerar att villkoren följs.",
+    info: "Villkoren står i domen. Bolaget lämnar en miljörapport varje år till tillsynsmyndigheten.",
+    syn: "Du kan anmäla störningar eller misstänkta brott mot villkoren till tillsynsmyndigheten.",
+    bed: "Följ miljörapporterna och om villkoren hålls.",
+    src: [["Miljöbalken 26 kap.", LAG.MB]]},
+  {id: "avslut", t: "Avslut och efterbehandling", w: "Bolaget, tillsyn av länsstyrelsen", fas: [], tags: [],
+    avgor: "När brytningen är slut ska området återställas enligt villkoren i miljödomen. Bolaget måste ha ställt en ekonomisk säkerhet för att det ska bli gjort även om bolaget går i konkurs (miljöbalken 15 kap. 59 §).",
+    info: "Säkerheten lämnas till länsstyrelsen.",
+    bed: "Hur stor säkerheten ska vara bestäms redan i miljöprövningen. Det är där det går att ifrågasätta om den räcker.",
+    src: [["Miljöbalken 15 kap. 59 §, 16 kap. 3 a §, 22 kap. 25 a §", LAG.MB]]}
+];
+const TAGN = {syn: "Lämna synpunkter", ovk: "Överklaga", vik: "Viktigast att följa"};
+function gang() {
+  el("gang").innerHTML = GSTEG.map((s, i) => `<a class="gs${s.viktig ? " viktig" : ""}" href="#gs-${s.id}"><span class="no">${i + 1}</span><span class="t">${s.t}</span><span class="w">${s.w}</span>
+    <span class="tags">${s.tags.map(t => `<span class="tag ${t}">${TAGN[t]}</span>`).join("")}</span></a>`).join("");
+  el("gkort").innerHTML = GSTEG.map((s, i) => `<article id="gs-${s.id}" class="${s.viktig ? "viktig" : ""}">
+    <div class="hd"><h3>${i + 1}. ${s.t}</h3><span class="tags">${s.tags.map(t => `<span class="tag ${t}">${TAGN[t]}</span>`).join("")}</span></div>
+    <p class="avgor">${s.avgor}</p>
+    <dl><dt>Beslutar</dt><dd>${s.w}</dd><dt>Följ ärendet</dt><dd>${s.info}</dd>${s.syn ? `<dt>Lämna synpunkter</dt><dd>${s.syn}</dd>` : ""}${s.ovk ? `<dt>Överklaga</dt><dd class="ovk">${s.ovk}</dd>` : ""}</dl>
+    ${s.bed ? `<p class="bed">${s.bed}</p>` : ""}
+    <p class="src">Källa: ${s.src.map(([t, u]) => `<a href="${u}" rel="noopener">${t}</a>`).join(" · ")}</p></article>`).join("");
+  el("pagang").innerHTML = `På gång: regeringen har gett en utredare i uppdrag att se över koncessionsprövningen, med redovisning senast 30 september 2028 (<a href="${LAG.DIR}" rel="noopener">dir. 2026:120</a>). Reglerna kan alltså ändras.`;
+  /* länkarna i stegraden byter inte flik: de rullar till kortet */
+  el("gang").onclick = e => { const a = e.target.closest("a.gs"); if (!a) return; e.preventDefault(); const k = document.querySelector(a.getAttribute("href")); k?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); k?.focus?.() };
+}
+
 /* ---------- om ---------- */
 function om() {
   el("om").innerHTML = `
@@ -560,7 +711,7 @@ function om() {
   </ul>
   <h3>Bra att veta</h3>
   <ul>
-    <li>Projekt utan koncession eller ansökan finns bara med om de står i Arne Müllers lista. Deras läge på kartan är ungefärligt (streckad punkt).</li>
+    <li>Projekt utan koncession eller ansökan finns med om de står i Arne Müllers lista, eller om SGU har förklarat fyndigheten som riksintresse för mineralutvinning och det finns en publicerad beräkning av mineraltillgången (Lappvattnet och Olserum/Djupedal, tillagda december 2026). Deras läge på kartan är ungefärligt (streckad punkt).</li>
     <li>Malmmängd anges som mineraltillgång eller planerad brytning enligt boken. Bolagens siffror är inte oberoende granskade.</li>
     <li>Koncessionsyta säger hur stort område koncessionen gäller, inte hur stor gruvan blir. Sandmagasin och vägar kommer till i markanvisningen.</li>
     <li>Kalkbrott, täkter och industrimineral som inte kräver bearbetningskoncession finns inte med.</li>
@@ -573,7 +724,7 @@ function om() {
 drawMap(el("map-ov"), openProject); legend(el("legend-ov"));
 drawMap(el("map-p"), id => { sel = id; const i = filtered().findIndex(x => x.id === id); if (i >= shown) shown = i + 1; render(); const c = el("c-" + id); if (c) { c.scrollIntoView({block: "start", behavior: "smooth"}); c.querySelector("details")?.setAttribute("open", "") } });
 legend(el("legend-p"));
-overview(); setupFilters(); render(); arne(); steps(); om(); route();
+overview(); setupFilters(); render(); arne(); steps(); gang(); om(); route();
 { const dl = location.hash.match(/^#p=(.+)$/); if (dl && byId[dl[1]]) openProject(dl[1]); }
 </script>
 </body>

@@ -7,7 +7,7 @@ Sätter ihop sidorna av mallarna i mallar/ och datan:
   avsnitt/index.html      ← mallar/avsnitt.html + innehall/avsnitt.json
   gruvkartan/index.html   ← gruvplaner/mall.html + gruvkartan/data.json  (data.json skrivs av gruvplaner/bygg.py)
   amoc/index.html         ← mallar/amoc.html + amoc/studier.json
-  klimatmodeller/index.html ← mallar/klimatmodeller.html + klimatmodeller/cmip7.json + tipmip_ipcc.json
+  klimatmodeller/index.html ← mallar/klimatmodeller.html + klimatmodeller/cmip7.json + tipmip_ipcc.json + oversikt.json
 Sidhuvud, sidfot och <head> kommer från mallar/head.html, sidhuvud.html och sidfot.html.
 Hela mappen (utom mallar/, innehall/ och bygg.py, som inte skadar) kan läggas upp som den är.
 """
@@ -57,6 +57,7 @@ def main():
         c7 = json.load(open(f"{km}/cmip7.json", encoding="utf-8")); tp = json.load(open(f"{km}/tipmip_ipcc.json", encoding="utf-8"))
         sida(las(f"{W}/mallar/klimatmodeller.html"), "../", "klimatmodeller",
              {"genomgang_datum": max(c7["genomgang_datum"], tp["genomgang_datum"]), "idag": datetime.date.today().isoformat(), "cmip7": c7, "tip": tp, **_scenarier(km),
+              "oversikt": json.load(open(f"{km}/oversikt.json", encoding="utf-8")) if os.path.exists(f"{km}/oversikt.json") else None,
               "avsnitt": next((a for a in avsnitt if "klimatmodeller" in a["amnen"]), None)}, "klimatmodeller/index.html")
     else:
         print("  (klimatmodeller: data saknas än, hoppar över)")

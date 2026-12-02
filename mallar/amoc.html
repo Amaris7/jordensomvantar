@@ -6,6 +6,7 @@
 main { padding-bottom: 40px }
 .hero { background: var(--hdr); color: var(--hdr-fg) }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding-block: 56px 60px }
+.hero .wrap > * { min-width: 0 } /* annars kan diagrammet hålla kvar sin gamla bredd när fönstret blir smalare */
 .hero .txt { display: grid; gap: 18px }
 .hero .eyebrow { color: var(--hdr-mark) }
 .hero .eyebrow a { color: inherit }

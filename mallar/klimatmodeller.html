@@ -6,6 +6,7 @@
 main { padding-bottom: 40px }
 .hero { background: var(--hdr); color: var(--hdr-fg) }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 56px); align-items: center; padding-block: clamp(40px, 4.5vw, 96px) }
+.hero .wrap > * { min-width: 0 } /* annars kan diagrammet hålla kvar sin gamla bredd när fönstret blir smalare */
 .hero .txt { display: grid; gap: 18px }
 .hero .eyebrow { color: var(--hdr-mark) }
 .hero .eyebrow a { color: inherit }
@@ -103,6 +104,102 @@ details.more dt { font: 600 .7rem var(--f-body); letter-spacing: .1em; text-tran
 details.more dd { margin: 0 }
 
 .explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.explain .wide { grid-column: 1 / -1 }
+.panel a { color: var(--fg) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.sclist { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 18px; margin: 0; padding: 0 !important; list-style: none }
+.sclist li { display: flex; gap: 8px; align-items: baseline; color: var(--muted) }
+.sclist b { font: 700 .78rem var(--f-mono); min-width: 2.4em; color: var(--fg) }
+.sclist i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc); flex: none; align-self: center }
+
+/* hur långt har de kommit: ett spår per projekt med steg */
+.spar-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+.spar { border-top: 4px solid var(--kc) }
+.spar .fraga { font-size: .92rem; margin-top: 2px }
+.spar .nu { color: var(--fg); font-size: .95rem; background: var(--surface-2); border-radius: 8px; padding: 10px 12px }
+ol.steg { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) }
+ol.steg li { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 0 3px; color: var(--muted); font-size: .8rem; line-height: 1.25 }
+ol.steg li::before { content: ""; position: absolute; top: 9px; right: 50%; width: 100%; height: 3px; background: var(--line-strong) }
+ol.steg li:first-child::before { display: none }
+ol.steg li.klar::before, ol.steg li.pagar::before { background: var(--kc) }
+ol.steg .pt { position: relative; z-index: 1; width: 21px; height: 21px; border-radius: 50%; box-sizing: border-box; background: var(--surface); border: 2px dashed var(--line-strong); display: grid; place-items: center; font: 700 .72rem/1 var(--f-body) }
+ol.steg li.klar .pt { background: var(--kc); border: 0 }
+ol.steg li.klar .pt::after { content: "✓"; color: var(--bg) }
+ol.steg li.pagar .pt { border: 3px solid var(--kc); background: linear-gradient(90deg, var(--kc) 50%, var(--surface) 50%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--kc) 28%, transparent) }
+ol.steg li.pagar .n { color: var(--fg); font-weight: 700 }
+ol.steg li.klar .n { color: var(--fg) }
+ol.steg .dt { font-size: .74rem }
+ol.steg .osaker { font-style: italic }
+.statusnyckel { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted) }
+.statusnyckel span { display: inline-flex; align-items: center; gap: 7px }
+.statusnyckel i { width: 15px; height: 15px; border-radius: 50%; box-sizing: border-box; display: inline-block }
+.statusnyckel .k1 { background: var(--fg) }
+.statusnyckel .k2 { border: 3px solid var(--fg); background: linear-gradient(90deg, var(--fg) 50%, transparent 50%) }
+.statusnyckel .k3 { border: 2px dashed var(--line-strong) }
+.matare { display: grid; gap: 6px; font-size: .88rem; color: var(--muted) }
+.matare .sc { display: flex; flex-wrap: wrap; gap: 5px }
+.matare .sc span { font: 700 .74rem var(--f-mono); padding: 3px 8px; border-radius: 6px; border: 1.5px dashed var(--line-strong); color: var(--muted) }
+.matare .sc span.ja { background: color-mix(in srgb, var(--kc) 30%, var(--surface)); border: 1.5px solid var(--kc); color: var(--fg) }
+.spar details.more dl { grid-template-columns: 150px 1fr }
+.spar details.more dd { color: var(--muted) }
+.st-lbl { display: inline-block; font: 600 .66rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); margin-right: 6px; color: var(--fg) }
+.st-lbl.pagar { background: var(--accent); color: var(--on-accent); box-shadow: none }
+
+/* vad väntar: tidslinje med ett spår per projekt */
+.framat { padding: 22px 24px 18px }
+.fl-axel, .fl-rad { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center }
+.fl-rad { border-top: 1px solid var(--line) }
+.fl-namn { font-weight: 700; font-size: .9rem; display: flex; gap: 8px; align-items: center }
+.fl-namn i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc); flex: none }
+.fl-spar { position: relative; height: 96px; margin-right: 50px }
+.fl-spar::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--line) }
+.fl-ar { position: relative; height: 34px; font: 600 .8rem var(--f-mono); color: var(--muted); margin-right: 50px }
+.fl-ar > span { position: absolute; transform: translateX(-50%); bottom: 4px }
+.fl-idag { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); opacity: .7 }
+.fl-ar .fl-idag { top: auto; bottom: -2px; height: 8px; opacity: 1 }
+.fl-ar .fl-idag span { position: absolute; bottom: 12px; right: 6px; font: 700 .66rem var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap }
+.fl-h { position: absolute; top: 50%; width: 0; height: 0 }
+.fl-h .pt { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--kc); box-shadow: 0 0 0 3px var(--surface); box-sizing: border-box }
+.fl-h.osaker .pt { background: var(--surface); border: 2px dashed var(--kc) }
+.fl-h .l { position: absolute; left: 0; transform: translateX(-50%); width: max-content; max-width: 122px; text-align: center; font-size: .75rem; line-height: 1.2; color: var(--fg); background: var(--surface); padding: 1px 4px; border-radius: 4px; z-index: 2 }
+.fl-tom { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 2px 10px; font-size: .8rem; font-style: italic; color: var(--muted); white-space: nowrap }
+.fl-h.upp .l { bottom: 13px } .fl-h.ner .l { top: 13px }
+.fl-h.osaker .l { font-style: italic; color: var(--muted) }
+.fl-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.fl-lista h4 { margin: 0 0 8px; font: 700 .95rem var(--f-body); display: flex; gap: 8px; align-items: center }
+.fl-lista h4 i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc) }
+.fl-lista ul { margin: 0; padding: 0 !important; list-style: none; display: grid; gap: 7px }
+.fl-lista li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; align-items: baseline; font-size: .9rem }
+.fl-lista li > i { width: 10px; height: 10px; border-radius: 50%; background: var(--kc); box-sizing: border-box }
+.fl-lista li.osaker > i { background: transparent; border: 2px dashed var(--kc) }
+.fl-lista li.utan > i { background: transparent; border: 2px dotted var(--line-strong) }
+.fl-lista li b { color: var(--fg); font-weight: 600 }
+.fl-lista li a { color: var(--muted); font-size: .8rem }
+@media (max-width: 900px) { .spar-lista { grid-template-columns: 1fr } }
+@media (max-width: 760px) { .fl-graf { display: none } .fl-lista { margin-top: 0; padding-top: 0; border-top: 0 } }
+@media (max-width: 480px) {
+  ol.steg { grid-template-columns: 1fr }
+  ol.steg li { grid-template-columns: 22px 1fr; justify-items: start; text-align: left; column-gap: 10px; padding: 0 0 12px }
+  ol.steg li::before { top: -12px; right: auto; left: 9px; width: 3px; height: 14px }
+  ol.steg .pt { grid-row: span 2 }
+  .spar details.more dl { grid-template-columns: 1fr }
+}
+
+/* ordlista: förkortningar får en förklaring vid hovring, fokus eller tryck */
+abbr.ord { text-decoration: underline dotted 1.5px; text-underline-offset: 3px; text-decoration-color: var(--accent); cursor: help; border-radius: 3px }
+abbr.ord:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.hero abbr.ord { text-decoration-color: var(--hdr-mark) }
+#ordtip { position: absolute; z-index: 60; max-width: min(320px, calc(100vw - 24px)); background: var(--surface); color: var(--fg); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.22); padding: 12px 14px; font-size: .88rem; line-height: 1.45; display: grid; gap: 5px }
+#ordtip[hidden] { display: none }
+#ordtip span { color: var(--muted) }
+#ordtip a { color: var(--accent); font-size: .82rem; font-weight: 600 }
+.ordlista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px 28px; margin: 0 }
+.ordlista div { scroll-margin-top: 90px; border-top: 1px solid var(--line); padding-top: 10px }
+.ordlista div:target { background: var(--surface-2); border-radius: 8px; padding: 10px }
+.ordlista dt { font-weight: 700 }
+.ordlista dt span { font-weight: 400; color: var(--muted) }
+.ordlista dd { margin: 3px 0 0; color: var(--muted); font-size: .93rem }
+.ordlista dd a { color: var(--muted); font-size: .84rem }
 .note { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0 }
 
 @media (max-width: 900px) {
@@ -132,8 +229,9 @@ details.more dd { margin: 0 }
       <h1>Klimatmodellerna</h1>
       <p class="lead">Så räknar forskarna fram framtidens klimat.</p>
       <p>Klimatmodellerna är grunden för det mesta vi vet om framtiden, från IPCC:s rapporter till SMHI:s klimatscenarier för Sverige. Här följer vi den nya generationen modeller och scenarier i CMIP7, jämförelsen av tippunkter i TIPMIP och vägen fram till IPCC:s sjunde rapport.</p>
+      <p style="font-size:.95rem">Förkortningar med prickad understrykning förklaras när du pekar eller trycker på dem. Alla finns också i <a href="#ordlista" style="color:inherit">ordlistan</a> längst ner.</p>
       <div class="meta" id="meta"></div>
-      <nav class="jump" aria-label="På sidan"><a href="#lage">Läget</a><a href="#vem">Vem använder CMIP7?</a><a href="#tidslinje">Tidslinje</a><a href="#studier">Studierna</a><a href="#vad">Vad är CMIP?</a></nav>
+      <nav class="jump" aria-label="På sidan"><a href="#framsteg">Hur långt har de kommit?</a><a href="#framat">Vad väntar?</a><a href="#vem">Vem använder CMIP7?</a><a href="#tidslinje">Tidslinje</a><a href="#studier">Studierna</a><a href="#vad">Vad är CMIP?</a><a href="#ordlista">Ordlista</a></nav>
     </div>
     <figure class="chart" style="margin:0">
       <div id="chart"></div>
@@ -143,8 +241,21 @@ details.more dd { margin: 0 }
 </div>
 
 <main class="wrap">
+  <section class="blk" id="framsteg">
+    <div class="bhead"><span class="eyebrow">Översikt</span><h2>Hur långt har de kommit?</h2>
+      <p>Från nya klimatmodeller till nya klimatscenarier för Sverige är det en lång kedja. Här är de fyra delarna vi följer, steg för steg. Under varje del kan du öppna <i>Stegen förklarade</i> och se källorna.</p></div>
+    <div class="statusnyckel" aria-hidden="true"><span><i class="k1"></i>Klart</span><span><i class="k2"></i>Pågår just nu</span><span><i class="k3"></i>Kommer</span></div>
+    <div class="spar-lista" id="spar"></div>
+  </section>
+
+  <section class="blk" id="framat">
+    <div class="bhead"><span class="eyebrow">Framåt</span><h2>Vad väntar?</h2>
+      <p>Det som är planerat de kommande åren. En streckad punkt betyder att datumet bara är föreslaget och inte beslutat. Många datum hänger på IPCC:s tidplan, som länderna ännu inte har kommit överens om.</p></div>
+    <div class="panel framat"><div class="fl-graf" id="fl-graf" aria-hidden="true"></div><div class="fl-lista" id="fl-lista"></div></div>
+  </section>
+
   <section class="blk" id="lage">
-    <div class="bhead"><span class="eyebrow">Lägesbild</span><h2>Var står det just nu?</h2></div>
+    <div class="bhead"><span class="eyebrow">Lägesbild</span><h2>Läget i detalj</h2></div>
     <div class="lage" id="lagebild"></div>
   </section>
 
@@ -157,7 +268,8 @@ details.more dd { margin: 0 }
   </section>
 
   <section class="blk" id="nytt">
-    <div class="bhead"><span class="eyebrow">CMIP6 → CMIP7</span><h2>Vad är nytt?</h2></div>
+    <div class="bhead"><span class="eyebrow">CMIP6 → CMIP7</span><h2>Vad är nytt?</h2>
+      <p>CMIP7 är inte bara nya körningar av samma sak. Här är de viktigaste skillnaderna mot förra omgången, CMIP6, som låg till grund för IPCC:s sjätte rapport 2021.</p></div>
     <div class="diffs" id="diffs"></div>
   </section>
 
@@ -180,17 +292,32 @@ details.more dd { margin: 0 }
     <div class="explain">
       <div class="panel">
         <h3>CMIP: samma experiment, många modeller</h3>
-        <p><b>CMIP</b> (Coupled Model Intercomparison Project) är ett samarbete där klimatmodellgrupper världen över kör sina modeller med samma förutsättningar: samma historiska utsläpp, samma framtidsscenarier och samma standardexperiment. Det gör det möjligt att jämföra modellerna och se hur säkra resultaten är.</p>
-        <p>Projektet drivs inom Världsklimatforskningsprogrammet (WCRP). Resultaten från varje omgång är ett av de viktigaste underlagen för IPCC. CMIP6 låg till grund för IPCC:s sjätte rapport 2021, och CMIP7 är nästa omgång.</p>
-        <p>Modellerna räknar fram <b>projektioner</b>, inte prognoser: vad som händer <i>om</i> utsläppen följer ett visst scenario.</p>
+        <p><b>CMIP</b> (Coupled Model Intercomparison Project) är ett samarbete där klimatmodellgrupper världen över kör sina modeller med samma förutsättningar: samma historiska utsläpp, samma framtidsscenarier och samma standardexperiment. Det gör det möjligt att jämföra modellerna och se hur säkra resultaten är. När många modeller ger liknande svar ökar förtroendet för resultatet; när de spretar visar det hur stor osäkerheten är.</p>
+        <p>Projektet drivs inom Världsklimatforskningsprogrammet (<a href="https://www.wcrp-climate.org/" rel="noopener">WCRP</a>). Resultaten från varje omgång är ett av de viktigaste underlagen för IPCC. CMIP6 låg till grund för IPCC:s sjätte rapport 2021, och CMIP7 är nästa omgång. Hur CMIP7 är upplagt beskrivs i designartikeln av <a href="#dunne2025">Dunne et al. (2025)</a>.</p>
+        <p>Modellerna räknar fram <b>projektioner</b>, inte prognoser: vad som händer <i>om</i> utsläppen följer ett visst scenario. Ingen vet vilket scenario världen kommer att följa, eftersom det beror på politiska beslut.</p>
+        <p class="src">Mer: <a href="https://wcrp-cmip.org/" rel="noopener">wcrp-cmip.org</a> (CMIP:s egen sida) · <a href="https://www.ipcc.ch/report/ar6/wg1/" rel="noopener">IPCC:s sjätte rapport, arbetsgrupp 1</a></p>
       </div>
       <div class="panel">
         <h3>TIPMIP: jämförelse av tippunkter</h3>
-        <p><b>TIPMIP</b> (Tipping Point Modelling Intercomparison Project) gör samma sak för tippunkter: delar av klimatsystemet som kan förändras snabbt och svårt kan gå tillbaka när en gräns passeras, till exempel inlandsisar, AMOC och Amazonas regnskog. Modellerna körs med gemensamma experiment för att se var gränserna kan gå och hur säkra bedömningarna är.</p>
+        <p><b>TIPMIP</b> (Tipping Point Modelling Intercomparison Project) gör samma sak för tippunkter: delar av klimatsystemet som kan förändras snabbt och svårt kan gå tillbaka när en gräns passeras, till exempel inlandsisar, <a href="../amoc/index.html">AMOC</a> och Amazonas regnskog. Modellerna körs med gemensamma experiment för att se var gränserna kan gå och hur säkra bedömningarna är. Projektet beskrivs av <a href="#winkelmann2025_tipmip_oversikt">Winkelmann et al. (2025)</a>, och de första gemensamma experimenten av <a href="#jones2026_tipmip_esm">Jones et al. (2026)</a>.</p>
         <h3 style="margin-top:6px">Från modell till Sverige</h3>
-        <p>Globala modeller har grov upplösning. För att säga något om Sverige skalas resultaten ned med regionala modeller, till exempel inom CORDEX. Det är så SMHI tar fram klimatscenarier för län och kommuner. Därför dröjer det ofta flera år innan en ny CMIP-omgång syns i nationella klimattjänster.</p>
+        <p>Globala modeller har grov upplösning. För att säga något om Sverige skalas resultaten ned med regionala modeller, till exempel inom CORDEX. Det är så SMHI tar fram klimatscenarier för län och kommuner. Därför dröjer det ofta flera år innan en ny CMIP-omgång syns i nationella klimattjänster: SMHI:s scenarier för län och kommuner bygger i dag på CMIP5, och de första som bygger på CMIP7 väntas 2029 (<a href="#wilcke2026">Wilcke 2026</a>).</p>
+        <p class="src">Mer: <a href="https://cordex.org/" rel="noopener">cordex.org</a> · <a href="https://www.smhi.se/klimat/framtidens-klimat" rel="noopener">SMHI: Framtidens klimat</a></p>
+      </div>
+      <div class="panel wide">
+        <h3>Så läser du diagrammet överst på sidan</h3>
+        <p>Diagrammet visar hur mycket varmare jorden blir fram till 2100 i CMIP7:s sju nya <b>scenarier</b>, räknat från perioden 1850–1900, innan människan på allvar började påverka klimatet. Ett scenario är en tänkt utveckling av utsläppen, från mycket snabba minskningar till fortsatt höga utsläpp. Scenarierna är framtagna med ekonomi- och energimodeller (IAM) och beskrivs av <a href="#vanvuuren2026">van Vuuren et al. (2026)</a>.</p>
+        <ul class="sclist" id="sclist"></ul>
+        <p>Kurvorna är inte körningar med de stora klimatmodellerna, som ännu inte är klara för alla scenarier. De är räknade med en förenklad klimatmodell, en <b>emulator</b> (<a href="https://magicc.org/" rel="noopener">MAGICC</a>), som efterliknar de stora modellerna och snabbt kan räkna på hundratals varianter. Linjen är medianen. Det skuggade fältet för det lägsta och det högsta scenariot visar spannet där två tredjedelar av beräkningarna hamnar (33–67 %).</p>
+        <p>Den ljusa linjen är den <b>observerade</b> globala temperaturen enligt <a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/" rel="noopener">HadCRUT 5.2</a>, en temperaturserie från brittiska Met Office och University of East Anglia. Den visar årsmedelvärden, som varierar från år till år.</p>
       </div>
     </div>
+  </section>
+
+  <section class="blk" id="ordlista">
+    <div class="bhead"><span class="eyebrow">Ordlista</span><h2>Förkortningar och begrepp</h2>
+      <p>Klimatforskningen är full av förkortningar. Här är de som används på sidan, med en länk till var du kan läsa mer.</p></div>
+    <dl class="ordlista" id="ordlista-dl"></dl>
   </section>
 
   <section class="blk" id="om">
@@ -261,9 +388,47 @@ new ResizeObserver(() => rita()).observe(document.getElementById("chart"));
 
 el("meta").textContent = `Senast genomgången ${dTxt(DATA.genomgang_datum)}`;
 
-/* lägesbild */
+/* ---------- hur långt har de kommit (data: klimatmodeller/oversikt.json) ---------- */
+const OV = DATA.oversikt || {spar: [], framat: [], utan_datum: []};
+const STN = {klar: "Klart", "pågår": "Pågår", kommande: "Kommer"};
+const datumTxt = t => String(t).replace(/\b(\d{4})-(\d{2})\b/g, (m, y, mo) => `${M[+mo - 1]} ${y}`);
+const stKlass = s => ({klar: "klar", "pågår": "pagar", kommande: "kommande"}[s] || "kommande");
+el("spar").innerHTML = OV.spar.map(sp => {
+  const n = sp.steg.length, klara = sp.steg.filter(x => x.status === "klar").length, pag = sp.steg.filter(x => x.status === "pågår");
+  const nasta = sp.steg.find(x => x.status === "kommande");
+  const nu = (pag.length ? `Pågår just nu: <b>${pag.map(x => esc(x.namn)).join("</b> och <b>")}</b>. ` : "") + `${klara} av ${n} steg är klara.` + (nasta ? ` Nästa steg: <b>${esc(nasta.namn)}</b> (${esc(datumTxt(nasta.datum))}${nasta.osaker ? ", förslag" : ""}).` : "");
+  const m = sp.matare ? `<div class="matare"><span>${esc(sp.matare.rubrik)}, ${dTxt(sp.matare.datum)}: <b>${sp.matare.klara.length} av ${sp.matare.alla.length}</b> <a href="${esc(sp.matare.kalla)}" rel="noopener" class="src">${esc(host(sp.matare.kalla))}</a></span>
+      <div class="sc">${sp.matare.alla.map(k => { const ja = sp.matare.klara.includes(k), nm = (SC.find(x => x.kod === k) || {}).namn || k; return `<span class="${ja ? "ja" : ""}" title="${esc(nm)}: ${ja ? "data finns" : "inte körd än"}">${k}<span class="sr"> (${esc(nm)}: ${ja ? "data finns" : "inte körd än"})</span></span>` }).join("")}</div></div>` : "";
+  return `<article class="panel spar" style="--kc:${sp.farg}">
+    <div><h3>${esc(sp.namn)}</h3><p class="fraga">${esc(sp.fraga)}</p></div>
+    <ol class="steg" style="--n:${n}">${sp.steg.map((x, i) => `<li class="${stKlass(x.status)}"><span class="pt" aria-hidden="true"></span><span class="n">${esc(x.namn)}<span class="sr">: ${STN[x.status] || x.status}</span></span><span class="dt${x.osaker ? " osaker" : ""}">${esc(datumTxt(x.datum))}${x.osaker ? " (förslag)" : ""}</span></li>`).join("")}</ol>
+    <p class="nu">${nu}</p>${m}
+    <details class="more"><summary>Stegen förklarade</summary><dl>${sp.steg.map(x => `<dt>${esc(x.namn)}</dt><dd><span class="st-lbl ${stKlass(x.status)}">${STN[x.status] || x.status}</span>${esc(x.text)} <a href="${esc(x.kalla)}" rel="noopener" class="src">${esc(host(x.kalla))}</a></dd>`).join("")}</dl></details>
+  </article>` }).join("");
+
+/* ---------- vad väntar: ett spår per projekt på en tidsaxel, plus samma sak som lista ---------- */
+(() => {
+  const F = (OV.framat || []).slice().sort((a, b) => a.datum.localeCompare(b.datum));
+  const spar = OV.spar.filter(sp => F.some(f => f.spar === sp.id) || (OV.utan_datum || []).some(u => u.spar === sp.id));
+  const tal = d => { const [y, m] = d.split("-").map(Number); return y + ((m || 7) - 1) / 12 };
+  const nu = tal(today.slice(0, 7));
+  const a0 = Math.floor(Math.min(nu, ...F.map(f => tal(f.datum))) * 2) / 2 - 0.15, a1 = Math.max(...F.map(f => tal(f.datum))) + 0.15;
+  const X = v => ((v - a0) / (a1 - a0) * 100).toFixed(2) + "%";
+  const ar = []; for (let y = Math.ceil(a0); y <= a1; y++) ar.push(y);
+  el("fl-graf").innerHTML = `<div class="fl-axel"><span></span><div class="fl-ar">${ar.map(y => `<span style="left:${X(y)}">${y}</span>`).join("")}<div class="fl-idag" style="left:${X(nu)}"><span>I dag</span></div></div></div>` +
+    spar.map(sp => { let i = 0; return `<div class="fl-rad" style="--kc:${sp.farg}"><div class="fl-namn"><i></i>${esc(sp.namn)}</div><div class="fl-spar"><div class="fl-idag" style="left:${X(nu)}"></div>${F.filter(f => f.spar === sp.id).map(f =>
+      `<div class="fl-h ${f.osaker ? "osaker" : ""} ${i++ % 2 ? "ner" : "upp"}" style="left:${X(tal(f.datum))}"><span class="pt"></span><span class="l">${esc(f.kort || f.text)}</span></div>`).join("")}${i ? "" : `<span class="fl-tom">Inga datum satta, se listan nedan</span>`}</div></div>` }).join("");
+  el("fl-lista").innerHTML = spar.map(sp => `<div style="--kc:${sp.farg}"><h4><i></i>${esc(sp.namn)}</h4><ul>${F.filter(f => f.spar === sp.id).map(f =>
+      `<li class="${f.osaker ? "osaker" : ""}"><i></i><span><b>${esc(f.nar || datumTxt(f.datum))}${f.osaker ? " (förslag)" : ""}:</b> ${esc(f.text)} <a href="${esc(f.kalla)}" rel="noopener">${esc(host(f.kalla))}</a></span></li>`).join("")}${(OV.utan_datum || []).filter(u => u.spar === sp.id).map(u =>
+      `<li class="utan"><i></i><span><b>Inget datum:</b> ${esc(u.text)}</span></li>`).join("")}</ul></div>`).join("");
+})();
+
+/* ---------- scenarierna i förklaringen av diagrammet ---------- */
+el("sclist").innerHTML = SC.map(s => `<li style="--kc:${s.farg}"><i></i><b>${esc(s.kod)}</b><span>${esc(s.namn)}: ${fmt1(s.ar2100)} °C år 2100</span></li>`).join("");
+
+/* lägesbild (text) */
 el("lagebild").innerHTML = [
-  ["CMIP7", "var(--l5)", C.sammanfattning, null],
+  ["CMIP7", "var(--l5)", C.sammanfattning, "https://api.stac.esgf.ceda.ac.uk/collections/CMIP7"],
   ["TIPMIP", "var(--l1)", T.tipmip?.status || T.tipmip?.vad, T.tipmip?.kalla],
   ["IPCC:s sjunde rapport", "var(--l4)", T.ipcc_ar7?.status, T.ipcc_ar7?.kalla],
 ].filter(x => x[2]).map(([k, c, t, u]) => `<div class="panel" style="--kc:${c}"><span class="k">${k}</span><p>${esc(t)}</p>${u ? `<span class="src">Källa: ${srcLink(u)}</span>` : ""}</div>`).join("");
@@ -342,6 +507,151 @@ el("om-text").innerHTML = `
     <li>Bevakningen hör till ${DATA.avsnitt ? `<a href="../avsnitt/index.html#avsnitt-${DATA.avsnitt.nr}">avsnitt ${DATA.avsnitt.nr} med ${esc(DATA.avsnitt.gast)}</a>` : "avsnitt 1"}, som handlar om klimatmodeller, scenarier och tippunkter.</li>
   </ul>
   ${ev.length ? `<p class="note"><b>Inte bekräftat ännu:</b> ${ev.map(esc).join(" ")}</p>` : ""}`;
+
+/* ---------- ordlista ---------- */
+/* [förkortning, vad den står för, förklaring, källa (# = studie på sidan)]. Längre former står före kortare (ESGF-NG före ESGF). */
+const ORD = [
+  ["AFT", "Assessment Fast Track", "Den prioriterade delen av CMIP7: ett mindre antal experiment som modellcentren ska köra först, så att resultaten hinner med till IPCC:s rapport.", "#dunne2025"],
+  ["AMOC", "Atlantic Meridional Overturning Circulation", "Atlantens omvältningscirkulation, havsströmmarna som för varmt vatten norrut i Atlanten. En möjlig tippunkt.", "../amoc/index.html"],
+  ["AMV", "Atlantic Multidecadal Variability", "Naturliga svängningar i Nordatlantens yttemperatur som pågår i flera årtionden.", ""],
+  ["AR6", "Sixth Assessment Report", "IPCC:s sjätte utvärderingsrapport, klar 2021–2023.", "https://www.ipcc.ch/report/ar6/wg1/"],
+  ["AR7", "Seventh Assessment Report", "IPCC:s sjunde utvärderingsrapport, som skrivs nu. Tidplanen är inte beslutad.", "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/"],
+  ["C3S", "Copernicus Climate Change Service", "EU:s klimattjänst, som bland annat sprider klimatdata och kontrollerar kvaliteten på CMIP-data.", "https://climate.copernicus.eu/"],
+  ["CERES", "Clouds and the Earth's Radiant Energy System", "NASA:s satellitmätningar av hur mycket solstrålning jorden tar emot och strålar ut.", "https://ceres.larc.nasa.gov/"],
+  ["CMIP7", "Coupled Model Intercomparison Project, fas 7", "Den sjunde omgången av CMIP, som pågår nu.", "#dunne2025"],
+  ["CMIP6", "CMIP, fas 6", "Förra omgången. Underlag för IPCC:s sjätte rapport.", "https://wcrp-cmip.org/"],
+  ["CMIP5", "CMIP, fas 5", "Omgången före CMIP6. SMHI:s nuvarande scenarier för län och kommuner bygger på den.", "https://wcrp-cmip.org/"],
+  ["CMIP", "Coupled Model Intercomparison Project", "Internationellt samarbete där klimatmodellgrupper kör sina modeller med samma förutsättningar, så att resultaten går att jämföra.", "https://wcrp-cmip.org/"],
+  ["EURO-CORDEX", "CORDEX för Europa", "Den europeiska delen av CORDEX. Grunden för SMHI:s regionala klimatscenarier.", "https://cordex.org/"],
+  ["CORDEX", "Coordinated Regional Climate Downscaling Experiment", "Samarbete om regionala klimatmodeller, som skalar ned globala resultat till en region, till exempel Europa.", "https://cordex.org/"],
+  ["DECK", "Diagnostic, Evaluation and Characterization of Klima", "De grundläggande experiment som alla modeller i CMIP kör, till exempel en körning med förindustriellt klimat och en där koldioxidhalten plötsligt fyrdubblas. De visar hur modellen fungerar.", "#dunne2025"],
+  ["DMI", "Danmarks Meteorologiske Institut", "Danmarks motsvarighet till SMHI.", ""],
+  ["DOI", "Digital Object Identifier", "En permanent länk till en vetenskaplig publikation.", "https://www.doi.org/"],
+  ["EGUsphere", "EGUsphere", "Europeiska geovetenskapliga unionens (EGU) server för förtryck: artiklar som ännu inte är referentgranskade.", "https://www.egu.eu/"],
+  ["ESGF-NG", "ESGF Next Generation", "Den nya versionen av ESGF, som tog emot de första CMIP7-data 2026.", "https://esgf.llnl.gov/"],
+  ["ESGF", "Earth System Grid Federation", "Ett internationellt nätverk av dataservrar där CMIP-data publiceras fritt för alla.", "https://esgf.llnl.gov/"],
+  ["ESM", "Earth System Model", "Jordsystemmodell: en klimatmodell som också räknar med till exempel kolets kretslopp, växtlighet och havets kemi.", ""],
+  ["GMD", "Geoscientific Model Development", "Referentgranskad vetenskaplig tidskrift där många artiklar om klimatmodeller och CMIP publiceras.", "https://www.geoscientific-model-development.net/"],
+  ["HadCRUT", "Hadley Centre/Climatic Research Unit Temperature", "En global temperaturserie från brittiska Met Office och University of East Anglia, med mätningar från 1850.", "https://www.metoffice.gov.uk/hadobs/hadcrut5/"],
+  ["IAM", "Integrated Assessment Model", "Modeller av ekonomi, energi och markanvändning. De räknar fram hur utsläppen utvecklas i olika scenarier.", "#vanvuuren2026"],
+  ["IIASA", "International Institute for Applied Systems Analysis", "Forskningsinstitut i Österrike som driver databasen med CMIP7:s scenarier.", "https://scenariomip.apps.ece.iiasa.ac.at"],
+  ["IPCC", "Intergovernmental Panel on Climate Change", "FN:s klimatpanel. Sammanställer forskningsläget i rapporter som länderna godkänner.", "https://www.ipcc.ch/"],
+  ["ISIMIP", "Inter-Sectoral Impact Model Intercomparison Project", "Jämför effektmodeller, till exempel för jordbruk, vatten och hälsa, med samma klimatdata. ISIMIP4b är omgången som bygger på CMIP7.", "https://www.isimip.org/"],
+  ["ISMIP7", "Ice Sheet Model Intercomparison Project för CMIP7", "Jämför modeller av inlandsisarna på Grönland och i Antarktis.", "https://www.ismip.org/"],
+  ["JSC", "Joint Scientific Committee", "WCRP:s styrande vetenskapliga kommitté.", "https://www.wcrp-climate.org/"],
+  ["KNMI", "Koninklijk Nederlands Meteorologisch Instituut", "Nederländernas motsvarighet till SMHI.", ""],
+  ["MAGICC", "Model for the Assessment of Greenhouse Gas Induced Climate Change", "En förenklad klimatmodell (emulator) som snabbt räknar ut temperaturen från utsläppen och efterliknar de stora modellerna.", "https://magicc.org/"],
+  ["ScenarioMIP", "Scenario Model Intercomparison Project", "Delprojektet i CMIP som tar fram framtidsscenarierna.", "#vanvuuren2026"],
+  ["TIPMIP-OCEAN", "TIPMIP:s havsdel", "Delprojektet i TIPMIP som jämför modeller av AMOC.", "#swingedouw2026_tipmip_ocean"],
+  ["TIPMIP", "Tipping Points Modelling Intercomparison Project", "Jämförelseprojekt för tippunkter i klimatsystemet.", "#winkelmann2025_tipmip_oversikt"],
+  ["MIP", "Model Intercomparison Project", "Ett jämförelseprojekt där många modeller kör samma experiment. CMIP består av många sådana delprojekt.", "#dunne2025"],
+  ["NGFS", "Network for Greening the Financial System", "Nätverk av centralbanker och tillsynsmyndigheter som tar fram klimatscenarier för finanssektorn.", "https://www.ngfs.net/"],
+  ["PIK", "Potsdam-Institut für Klimafolgenforschung", "Tyskt klimatforskningsinstitut som samordnar TIPMIP.", "https://www.pik-potsdam.de/"],
+  ["REF", "Rapid Evaluation Framework", "Ett verktyg som automatiskt jämför CMIP7-modellerna med observationer så fort data publiceras.", "#hoffman2026"],
+  ["RCP", "Representative Concentration Pathways", "CMIP5:s scenarier, till exempel RCP4.5 och RCP8.5. Siffran anger hur mycket växthusgaserna förstärker strålningen år 2100, i watt per kvadratmeter.", ""],
+  ["SMHI", "Sveriges meteorologiska och hydrologiska institut", "Tar fram klimatscenarier för Sverige och ingår i EC-Earth-konsortiet, som utvecklar klimatmodellen EC-Earth.", "https://www.smhi.se/klimat/framtidens-klimat"],
+  ["SSP", "Shared Socioeconomic Pathways", "CMIP6:s scenarier, till exempel SSP1-2.6 och SSP5-8.5. De kombinerar en samhällsutveckling (1–5) med en strålningsnivå år 2100.", ""],
+  ["SST", "Sea Surface Temperature", "Havsytans temperatur.", ""],
+  ["UKESM", "UK Earth System Model", "Brittisk jordsystemmodell från Met Office och brittiska forskningsinstitut.", "https://www.ukesm.ac.uk/"],
+  ["WCRP", "World Climate Research Programme", "Världsklimatforskningsprogrammet, som CMIP hör till.", "https://www.wcrp-climate.org/"],
+  ["WG1", "Working Group I", "IPCC:s arbetsgrupp 1, som skriver om den naturvetenskapliga grunden. Skrivs ibland WGI.", "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/"],
+  ["WGII", "Working Group II", "IPCC:s arbetsgrupp 2, som skriver om effekter, anpassning och sårbarhet.", "https://www.ipcc.ch/"],
+  ["WGI", "Working Group I", "Samma som WG1: IPCC:s arbetsgrupp 1.", "https://www.ipcc.ch/report/seventh-assessment-report-working-group-i/"],
+  ["ACCESS", "Australian Community Climate and Earth System Simulator", "Australiens klimatmodell.", ""],
+  ["CAS", "Chinese Academy of Sciences", "Kinas vetenskapsakademi, som har egna klimatmodeller.", ""],
+  ["CCCma", "Canadian Centre for Climate Modelling and Analysis", "Kanadas klimatmodellcenter.", ""],
+  ["CNRM-CERFACS", "Centre National de Recherches Météorologiques och CERFACS", "Franskt modellcenter, ett samarbete mellan Météo-Frances forskningscenter och forskningsinstitutet CERFACS.", ""],
+  ["IFCA", "Instituto de Física de Cantabria", "Spanskt forskningsinstitut som arbetar med regional nedskalning.", ""],
+  ["NIMS-KMA", "National Institute of Meteorological Sciences, Korea Meteorological Administration", "Sydkoreas meteorologiska forskningsinstitut.", ""],
+  ["PISM", "Parallel Ice Sheet Model", "En datormodell av inlandsisar, bland annat använd för Antarktis.", ""],
+  ["UKNCSP", "UK National Climate Science Partnership", "Samarbete mellan Met Office och forskningsrådet NERC om brittisk klimatforskning.", ""],
+  ["XPP", "ICON XPP", "Den version av den tyska modellen ICON som används för klimatprognoser och projektioner.", "#muller2025"],
+  ["CanESM", "Canadian Earth System Model", "Kanadas jordsystemmodell, från CCCma.", ""],
+  ["CESM", "Community Earth System Model", "Klimatmodell från NCAR i USA.", "https://www.cesm.ucar.edu/"],
+  ["E3SM", "Energy Exascale Earth System Model", "Klimatmodell från USA:s energidepartement.", ""],
+  ["EC-Earth", "EC-Earth", "En europeisk klimatmodell som utvecklas av ett konsortium där SMHI ingår.", "https://ec-earth.org/"],
+  ["ESD", "Earth System Dynamics", "Referentgranskad vetenskaplig tidskrift om jordsystemet.", ""],
+  ["FUTURA", "FUTURA", "EU-projekt som ska leda den första regionala nedskalningen av CMIP7.", "https://www.ecmwf.int/sites/default/files/special_projects/2026/spesmilo-2026-request.pdf"],
+  ["ICON", "ICON", "Tysk klimat- och vädermodell från Max-Planck-institutet för meteorologi och tyska vädertjänsten. ICON XPP är versionen för klimatprognoser och projektioner.", "#muller2025"],
+  ["IPSL", "Institut Pierre-Simon Laplace", "Franskt klimatforskningsinstitut med en egen klimatmodell.", ""],
+  ["ISSI", "International Space Science Institute", "Forskningsinstitut i Bern som höll den första workshopen om TIPMIP.", "https://www.issibern.ch/ws-report-tipmip/"],
+  ["JMA", "Japan Meteorological Agency", "Japans meteorologiska myndighet.", ""],
+  ["MIROC", "Model for Interdisciplinary Research on Climate", "Japansk klimatmodell.", ""],
+  ["MPI-M", "Max-Planck-Institut für Meteorologie", "Tyskt forskningsinstitut i Hamburg med en egen klimatmodell.", ""],
+  ["MRI", "Meteorological Research Institute", "Japans meteorologiska forskningsinstitut, som har en egen klimatmodell.", ""],
+  ["NCAR", "National Center for Atmospheric Research", "Amerikanskt forskningscenter som utvecklar klimatmodellen CESM.", "https://www.cesm.ucar.edu/"],
+  ["NERC", "Natural Environment Research Council", "Brittiskt forskningsråd för miljövetenskap.", ""],
+  ["NOAA-GFDL", "Geophysical Fluid Dynamics Laboratory", "Klimatmodellcenter inom USA:s havs- och atmosfärsmyndighet NOAA.", ""],
+  ["NorESM", "Norwegian Earth System Model", "Norsk jordsystemmodell.", ""],
+  ["PBL", "Planbureau voor de Leefomgeving", "Nederländernas myndighet för miljöanalys. Var med och tog fram ett av CMIP7-scenarierna.", ""],
+  ["PNAS", "Proceedings of the National Academy of Sciences", "Referentgranskad vetenskaplig tidskrift från USA:s vetenskapsakademi.", ""],
+  ["UKCP18", "UK Climate Projections 2018", "Storbritanniens nationella klimatscenarier från Met Office.", ""],
+  ["UKCI", "UKCI", "Met Office planerade efterföljare till de brittiska klimatscenarierna UKCP18.", ""],
+  ["WIP", "WGCM Infrastructure Panel", "Panelen som ansvarar för CMIP:s datainfrastruktur, till exempel standarder och ESGF.", ""],
+  ["VL", "Very Low, mycket låg", "CMIP7-scenariot med de snabbaste utsläppsminskningarna.", "#vanvuuren2026"],
+  ["LN", "Low with Negative emissions, låg till negativ", "CMIP7-scenario där utsläppen till slut blir negativa: mer koldioxid tas bort ur luften än som släpps ut.", "#vanvuuren2026"],
+  ["ML", "Medium-Low, medel–låg", "CMIP7-scenario mellan medel och låg.", "#vanvuuren2026"],
+  ["HL", "High to Low, hög till låg", "CMIP7-scenario där utsläppen först är höga och sedan minskar snabbt.", "#vanvuuren2026"]
+];
+const ordId = k => "ord-" + k.replace(/[^A-Za-z0-9]/g, "");
+const ordLank = u => !u ? "" : u.startsWith("#") ? `<a href="${u}">Se studien på sidan</a>` : `<a href="${esc(u)}" rel="noopener">${esc(host(u))}</a>`;
+el("ordlista-dl").innerHTML = ORD.slice().sort((a, b) => a[0].localeCompare(b[0], "sv")).map(([k, f, t, u]) =>
+  `<div id="${ordId(k)}"><dt>${esc(k)} <span>${esc(f)}</span></dt><dd>${esc(t)}${u ? " " + ordLank(u) : ""}</dd></div>`).join("");
+const ORDK = Object.fromEntries(ORD.map(o => [o[0], o]));
+/* en förkortning räknas bara som hel: inte inuti ett annat ord (CanESM5), men gärna före bindestreck (CMIP7-data). SSP och RCP får följas av siffror (SSP5-8.5). */
+const ordRe = new RegExp(`(?<![A-Za-z0-9ÅÄÖåäö-])(${ORD.map(o => o[0].replace(/-/g, "\\-") + (["SSP", "RCP", "CanESM", "CESM", "NorESM", "EC-Earth", "MIROC", "UKESM", "ICON"].includes(o[0]) ? "(?![A-Za-z])" : o[0] === "ESM" ? "(?![A-Za-rt-zÅÄÖåäö0-9])" : "(?![A-Za-z0-9ÅÄÖåäö])")).join("|")})`, "g");
+const HOPPA = "a, abbr, button, script, style, svg, h1, h2, h3, h4, th, summary, nav, .eyebrow, .k, .chip, .sc, .ordlista, #ordtip, .fl-graf, ol.steg, .who, .src2, .ttl";
+const BLOCK = "p, li, td, dd, .panel, article";
+/* markerar första förekomsten av varje förkortning per stycke, kort eller tabellrad */
+function markera(rot) {
+  if (!rot) return;
+  const tw = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest(HOPPA) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const noder = []; while (tw.nextNode()) noder.push(tw.currentNode);
+  const sett = new Map();
+  for (const n of noder) {
+    const blk = n.parentElement.closest(BLOCK) || rot;
+    if (!sett.has(blk)) sett.set(blk, new Set([...blk.querySelectorAll("abbr.ord")].map(a => a.dataset.ord)));
+    const s = sett.get(blk), txt = n.nodeValue; let last = 0, frag = null, m;
+    ordRe.lastIndex = 0;
+    while ((m = ordRe.exec(txt))) {
+      if (s.has(m[1])) continue; s.add(m[1]); frag ||= document.createDocumentFragment();
+      frag.append(txt.slice(last, m.index));
+      const a = document.createElement("abbr"); a.className = "ord"; a.tabIndex = 0; a.dataset.ord = m[1]; a.textContent = m[1]; frag.append(a);
+      last = m.index + m[1].length;
+    }
+    if (frag) { frag.append(txt.slice(last)); n.replaceWith(frag) }
+  }
+}
+/* förklaringsrutan: visas vid hovring och fokus, och ligger kvar efter ett tryck tills man trycker någon annanstans */
+const tip = Object.assign(document.createElement("div"), {id: "ordtip", hidden: true}); tip.setAttribute("role", "tooltip"); document.body.append(tip);
+let tipFor = null, tipFast = false, tipTimer;
+function visaTip(a, fast) {
+  clearTimeout(tipTimer); const [k, f, t, u] = ORDK[a.dataset.ord];
+  tip.innerHTML = `<b>${esc(k)}: ${esc(f)}</b><span>${esc(t)}</span><a href="#${ordId(k)}">I ordlistan${u ? ", med länk till källan" : ""}</a>`;
+  tip.hidden = false; tipFor?.removeAttribute("aria-describedby"); tipFor = a; tipFast = fast; a.setAttribute("aria-describedby", "ordtip");
+  const r = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 12));
+  const top = r.bottom + 8 + h > innerHeight && r.top - h - 8 > 0 ? r.top - h - 8 : r.bottom + 8;
+  tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
+}
+function doljTip() { clearTimeout(tipTimer); tip.hidden = true; tipFor?.removeAttribute("aria-describedby"); tipFor = null; tipFast = false }
+document.addEventListener("mouseover", e => {
+  if (tipFast) return;
+  const a = e.target.closest("abbr.ord");
+  if (a) visaTip(a, false); else if (tipFor && !e.target.closest("#ordtip")) { clearTimeout(tipTimer); tipTimer = setTimeout(doljTip, 250) }
+});
+document.addEventListener("focusin", e => { const a = e.target.closest("abbr.ord"); if (a) visaTip(a, false) });
+document.addEventListener("focusout", e => { if (e.target.closest("abbr.ord") && !tipFast) tipTimer = setTimeout(() => { if (!tip.contains(document.activeElement)) doljTip() }, 150) });
+document.addEventListener("click", e => {
+  const a = e.target.closest("abbr.ord");
+  if (a) { tipFor === a && tipFast ? doljTip() : visaTip(a, true); return }
+  if (!e.target.closest("#ordtip") || e.target.closest("a")) doljTip();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !tip.hidden) { const a = tipFor; doljTip(); a?.focus() } });
+addEventListener("resize", () => doljTip());
+markera(document.querySelector(".hero .txt")); markera(document.querySelector("main"));
+/* tabellen och studielistan ritas om när man filtrerar: markera dem igen */
+for (const id of ["utable", "slist"]) new MutationObserver(() => markera(el(id))).observe(el(id), {childList: true});
 </script>
 </body>
 </html>

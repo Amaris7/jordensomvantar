@@ -144,6 +144,45 @@ def test_gruvkartan_filter_och_sok(bas, webblasare):
     page.context.close()
 
 
+def test_gruvkartan_faktarutorna_visar_vilka(bas, webblasare):
+    """Varje siffra i faktarutorna går att klicka på och visar exakt de platser (eller koncessioner) som siffran räknar."""
+    D = las("gruvkartan/data.json"); P = D["platser"]; A = [p for p in P if p.get("arne")]
+    vant = {"#facts": [(len(P), None), (sum(p["fas"] == "drift" for p in P), None), (sum(p["fas"] in PLANERAD for p in P), None),
+                       (sum(1 for p in P if p["koncessioner"]), D["antal_koncessioner"])],
+            "#afacts": [(len(A), None), (sum(p["fas"] == "bygg" for p in A), None), (sum(p["fas"] == "klar" for p in A), None),
+                        (sum(p["fas"] in ("konc", "overkl") for p in A), None)]}
+    assert D["antal_koncessioner"] == sum(len(p["koncessioner"]) for p in P), "registrets antal ska vara summan av platsernas koncessioner"
+    page, fel = oppna(webblasare, bas + "gruvkartan/index.html")
+    for box, rader in vant.items():
+        for i, (platser, konc) in enumerate(rader):
+            page.goto(bas + f"gruvkartan/index.html#{'arne' if box == '#afacts' else 'oversikt'}")
+            page.locator(f"{box} button.fact").nth(i).click()
+            expect(page).to_have_url(re.compile("#projekt$"))
+            expect(page.locator("#count")).to_contain_text(f"{platser} av {len(P)} platser")
+            if konc:
+                expect(page.locator("#count")).to_contain_text(f"{konc} koncessioner")
+    assert not fel, fel
+    page.context.close()
+
+
+def test_gruvkartan_gruvans_steg(bas, webblasare):
+    """Översikten 'Gruvans sju steg': sju steg, ett kort per steg med källa, och stegraden byter inte flik."""
+    page, fel = oppna(webblasare, bas + "gruvkartan/index.html#processen")
+    expect(page.locator("#gang a.gs")).to_have_count(7)
+    expect(page.locator("#gkort article")).to_have_count(7)
+    for i in range(7):
+        assert page.locator("#gkort article").nth(i).locator(".src a").count() >= 1, f"steg {i + 1} saknar källa"
+    page.locator("#gang a.gs").nth(2).click()
+    expect(page.locator("#v-processen")).to_be_visible()
+    expect(page.locator("#gs-koncession")).to_be_in_viewport()
+    # kartvyn länkar till processen
+    page.goto(bas + "gruvkartan/index.html#oversikt")
+    page.locator('a[href="#processen"]', has_text="Så går det till").click()
+    expect(page.locator("#v-processen")).to_be_visible()
+    assert not fel, fel
+    page.context.close()
+
+
 def test_gruvkartan_arnes_lista_ar_28(bas, webblasare):
     page, _ = oppna(webblasare, bas + "gruvkartan/index.html#arne")
     assert page.locator("#afacts b").first.inner_text().strip() == "28"
