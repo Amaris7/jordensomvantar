@@ -70,7 +70,12 @@ def forfattarform(var, f, typ):
 
 # ---------- avsnitt ----------
 def avsnitt():
-    A = las("innehall/avsnitt.json")["avsnitt"]
+    inn = las("innehall/avsnitt.json"); A = inn["avsnitt"]
+    # U15: avsnitten gick inte att klicka på och poddlänkarna saknades (påpekat av Samira dec 2026), eftersom länkarna var tomma
+    podd = inn.get("podd", {})
+    for k, u in podd.items():
+        if u and not u.startswith("https://"): fel("podd", f"länken {k} är inte https")
+    if not any(podd.values()): varn("podd", "inga länkar till podden (Spotify, Apple, Podbean …) – 'Lyssna på podden' visas inte någonstans")
     nr = [a["nr"] for a in A]
     if len(nr) != len(set(nr)): fel("avsnitt", "dubbla avsnittsnummer")
     for a in A:
@@ -82,7 +87,9 @@ def avsnitt():
             if x not in AMNEN: fel(v, f"okänt ämne {x}")
         for k, u in a.get("lankar", {}).items():
             if u and not u.startswith("https://"): fel(v, f"länken {k} är inte https")
-        if not any(a.get("lankar", {}).values()): varn(v, "saknar länkar till YouTube/Spotify/Apple – visas utan lyssna-knappar")
+        if not a.get("lankar", {}).get("youtube"): varn(v, "saknar YouTube-länk – bilden och rubriken går inte att klicka på")
+        if not any(a.get("lankar", {}).get(k) for k in ("podbean", "spotify", "apple")) and not podd.get("alla"):
+            varn(v, "saknar ljudlänk – ingen 'Lyssna på avsnittet'-knapp")
         text_regler(v, a.get("text"))
         if a.get("titel", "").startswith("Samtal med"): varn(v, f"titeln '{a['titel']}' är en platshållare – byt till avsnittets riktiga titel")
 

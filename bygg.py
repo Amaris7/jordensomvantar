@@ -21,10 +21,30 @@ def las(p):
     return open(p, encoding="utf-8").read()
 
 
+PODD_NAMN = {"alla": "Alla plattformar", "spotify": "Spotify", "apple": "Apple Podcasts", "podbean": "Podbean", "youtube": "YouTube", "rss": "RSS-flöde"}
+PODD = {}  # fylls i main() från innehall/avsnitt.json
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def poddlankar(klass):
+    """Poddens plattformar som klickbara länkar. Tomma hoppas över; finns ingen alls blir det inget."""
+    l = [(k, u) for k, u in PODD.items() if u and k in PODD_NAMN]
+    if not l:
+        return ""
+    return f'<ul class="{klass}">' + "".join(f'<li><a href="{esc(u)}" rel="noopener"{' class="alla"' if k == "alla" else ""}>{PODD_NAMN[k]}</a></li>' for k, u in l) + "</ul>"
+
+
 def sida(mall, root, aktiv, data, ut):
+    lista = poddlankar("podd")
+    mall = mall.replace("/*PODD_JSON*/{}", json.dumps(PODD, ensure_ascii=False))
+    mall = mall.replace("<!--PODD-->", f'<div class="lyssna"><h2>Lyssna på podden</h2>{lista}</div>' if lista else "")
     head = las(f"{W}/mallar/head.html").replace("{ROOT}", root)
     hdr = las(f"{W}/mallar/sidhuvud.html").replace("{ROOT}", root).replace(f'data-nav="{aktiv}"', f'data-nav="{aktiv}" aria-current="page"')
     fot = las(f"{W}/mallar/sidfot.html").replace("{ROOT}", root)
+    fot = fot.replace("<!--PODD-->", f"<div><h4>Lyssna</h4>{lista}</div>" if lista else "")
     for k, v in (("<!--HEAD-->", head), ("<!--SIDHUVUD-->", hdr), ("<!--SIDFOT-->", fot)):
         assert k in mall, f"{ut}: saknar {k}"
         mall = mall.replace(k, v, 1)
@@ -46,7 +66,9 @@ def _scenarier(km):
 def main():
     gruv = json.load(open(f"{W}/gruvkartan/data.json", encoding="utf-8"))
     amoc = json.load(open(f"{W}/amoc/studier.json", encoding="utf-8"))
-    avsnitt = json.load(open(f"{W}/innehall/avsnitt.json", encoding="utf-8"))["avsnitt"]
+    inn = json.load(open(f"{W}/innehall/avsnitt.json", encoding="utf-8"))
+    avsnitt = inn["avsnitt"]
+    PODD.update(inn.get("podd", {}))
 
     print("Bygger sajten:")
     sida(las(f"{W}/mallar/start.html"), "", "start", None, "index.html")

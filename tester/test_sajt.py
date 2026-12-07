@@ -106,11 +106,19 @@ def test_startsidan_har_lankar_ovanfor_vecket(bas, webblasare):
 
 # ---------- avsnitt ----------
 def test_avsnitten_visas(bas, webblasare):
-    A = las("innehall/avsnitt.json")["avsnitt"]
+    """Bild och rubrik leder till YouTube, knapparna 'Se på YouTube' och 'Lyssna på avsnittet' finns när länkarna finns (U15)."""
+    inn = las("innehall/avsnitt.json"); A, podd = inn["avsnitt"], inn.get("podd", {})
     page, _ = oppna(webblasare, bas + "avsnitt/index.html")
     expect(page.locator("article.ep")).to_have_count(len(A))
-    tomma = sum(1 for a in A for u in a["lankar"].values() if not u)
-    assert page.locator("article.ep .links .btn").count() == sum(1 for a in A for u in a["lankar"].values() if u), "tomma länkar ska inte visas"
+    for a in A:
+        kort, yt = page.locator(f"#avsnitt-{a['nr']}"), a["lankar"].get("youtube")
+        ljud = a["lankar"].get("podbean") or a["lankar"].get("spotify") or a["lankar"].get("apple") or podd.get("alla")
+        if yt:
+            assert kort.locator("a.bild").get_attribute("href") == yt, f"avsnitt {a['nr']}: bilden leder inte till YouTube"
+            assert kort.locator("h3 a").get_attribute("href") == yt, f"avsnitt {a['nr']}: rubriken leder inte till YouTube"
+        expect(kort.locator("a.bild")).to_have_count(1 if yt else 0)
+        expect(kort.locator(".links .btn")).to_have_count(bool(yt) + bool(ljud))
+    expect(page.locator(".lyssna ul.podd a")).to_have_count(sum(1 for k, u in podd.items() if u))
     page.context.close()
 
 

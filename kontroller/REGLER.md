@@ -36,6 +36,7 @@ Varje regel här kommer från ett fel som faktiskt har hänt, i podden eller på
 | **U12** | Många förkortningar på Klimatmodellerna förklarades inte, till exempel DECK, ESGF och AFT (påpekat av Samira). Nu en ordlista med förklaring vid hovring eller tryck; varje förkortning i texten måste finnas i ordlistan |
 | **U13** | Diagrammen överst på AMOC och Klimatmodellerna höll kvar sin bredd när fönstret blev smalare, så sidan blev bredare än skärmen (hittades av testet för U12) |
 | **U14** | Sverigekartan på Gruvkartan hade fel form: en enkel platt projektion gjorde Norrbotten för brett och Götaland för smalt (påpekat av Samira). Nu SWEREF 99 TM; avstånden mellan städer på kartan måste stämma med verkligheten inom 2 %. Tillgänglighetstestet körs nu också i alla fyra temalägen (Auto ljust/mörkt, Papper och Natt mot systemets inställning) |
+| **U15** | Avsnitten gick inte att klicka på och poddlänkarna syntes inte, eftersom länkarna i innehall/avsnitt.json var tomma (påpekat av Samira). Nu leder bild och rubrik till YouTube, varje kort har 'Se på YouTube' och 'Lyssna på avsnittet', och poddens plattformar listas på startsidan, avsnittssidan och i sidfoten. Valideringen varnar för varje tom länk |
 | **U8** | Temaknappens namn för skärmläsare stämde inte med den synliga texten (hittades av tillgänglighetstestet) |
 
 ## Regler som inte går att automatisera, utan kontrolleras för hand

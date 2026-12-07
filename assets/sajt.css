@@ -118,7 +118,8 @@ footer.site h4 { font: 500 .78rem var(--f-body); letter-spacing: .14em; text-tra
 footer.site a { color: var(--hdr-fg) }
 footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
 footer.site p { margin: 0 0 8px; max-width: 46ch }
-footer.site .fine { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; font-size: .8rem }
+@media (min-width: 761px) { footer.site .wrap:has(> div:nth-of-type(4)) { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) } }
+footer.site .fine { max-width: none; grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; font-size: .8rem }
 
 /* ---------- gemensamma byggstenar ---------- */
 .eyebrow { font: 600 .72rem/1.4 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent) }
@@ -149,3 +150,15 @@ footer.site .fine { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,
   a.logo svg { width: 28px; height: 19px } a.logo span { font-size: .74rem; letter-spacing: .05em }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+
+/* skärmläsartext */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+/* Lyssna på podden: poddens plattformar (innehall/avsnitt.json → podd), på mörk bakgrund */
+.lyssna { display: grid; gap: 10px; margin-top: 6px }
+.lyssna h2 { font: 600 .72rem var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--hdr-muted); margin: 0 }
+ul.podd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px }
+.lyssna ul.podd a { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; font: 600 .88rem var(--f-body); text-decoration: none; color: var(--hdr-fg); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.lyssna ul.podd a:hover { box-shadow: inset 0 0 0 1px var(--hdr-mark); color: var(--hdr-mark) }
+.lyssna ul.podd a.alla { background: var(--hdr-mark); color: #0B0F17; box-shadow: none }
+footer.site ul.podd { display: grid; gap: 6px }

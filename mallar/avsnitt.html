@@ -22,7 +22,16 @@ article.ep p { margin: 0; color: var(--muted); max-width: 68ch }
 .links .btn { padding: 8px 14px; font-size: .88rem }
 a.follow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; padding: 8px 14px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent) }
 a.follow:hover { text-decoration: underline }
-article.ep { scroll-margin-top: 90px }
+article.ep { scroll-margin-top: 90px; position: relative }
+/* bilden och rubriken leder till avsnittet på YouTube */
+article.ep a.bild { position: relative; display: block; border-radius: var(--r-sm); overflow: hidden }
+article.ep a.bild img { display: block; transition: transform .25s }
+article.ep a.bild:hover img { transform: scale(1.03) }
+article.ep a.bild .yt { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 9px; border-radius: 999px; background: rgba(11,15,23,.82); color: #F4F1EA; font: 600 .78rem var(--f-body); transition: background .15s, color .15s }
+article.ep a.bild .yt::before { content: ""; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor }
+article.ep a.bild:hover .yt { background: var(--hdr-mark); color: #0B0F17 }
+article.ep h3 a { color: inherit; text-decoration: none }
+article.ep h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
 article.ep:target { box-shadow: 0 0 0 2px var(--accent) }
 @media (max-width: 900px) {
   article.ep { grid-template-columns: 1fr; gap: 16px }
@@ -38,6 +47,7 @@ article.ep:target { box-shadow: 0 0 0 2px var(--accent) }
   <span class="eyebrow">Podden</span>
   <h1>Avsnitt</h1>
   <p>Samtal med forskare och journalister om det som händer med vår planet. Varje avsnitt finns som video med grafer och källor på YouTube, och som ljudpodd.</p>
+  <!--PODD-->
 </div></div>
 <main class="wrap">
   <div class="eps" id="eps"></div>
@@ -46,18 +56,22 @@ article.ep:target { box-shadow: 0 0 0 2px var(--accent) }
 <script>
 const DATA = /*DATA*/null;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const LNK = {youtube: "Se på YouTube", spotify: "Spotify", apple: "Apple Podcasts", podbean: "Lyssna"};
+const PODD = /*PODD_JSON*/{};
+/* ljudet för ett avsnitt: avsnittets egen länk (Podbean, Spotify eller Apple), annars poddens sida */
+const ljud = e => e.lankar.podbean || e.lankar.spotify || e.lankar.apple || "";
 const AMNE = {gruvkartan: ["../gruvkartan/index.html", "Följ gruvplanerna på Gruvkartan"], amoc: ["../amoc/index.html", "Följ AMOC-forskningen"], klimatmodeller: ["../klimatmodeller/index.html", "Följ klimatmodellerna"]};
 document.getElementById("eps").innerHTML = DATA.map(e => `
   <article class="ep" id="avsnitt-${e.nr}">
-    <img src="../${esc(e.bild)}" alt="" loading="lazy" width="720" height="405">
+    ${e.lankar.youtube ? `<a class="bild" href="${esc(e.lankar.youtube)}" rel="noopener" aria-label="Se avsnitt ${e.nr} på YouTube"><img src="../${esc(e.bild)}" alt="" loading="lazy" width="720" height="405"><span class="yt" aria-hidden="true">YouTube</span></a>`
+      : `<img src="../${esc(e.bild)}" alt="" loading="lazy" width="720" height="405">`}
     <div class="body">
       <span class="nr">Avsnitt ${e.nr} · ${esc(e.manad)}</span>
-      <h3>${esc(e.titel)}</h3>
+      <h3>${e.lankar.youtube ? `<a href="${esc(e.lankar.youtube)}" rel="noopener">${esc(e.titel)}<span class="sr"> (YouTube)</span></a>` : esc(e.titel)}</h3>
       <div class="who">${esc(e.gast)} <span>– ${esc(e.roll)}</span></div>
       <p>${esc(e.text)}</p>
       <div class="links">
-        ${Object.entries(e.lankar).filter(([, u]) => u).map(([k, u], i) => `<a class="btn ${i ? "line" : ""}" href="${esc(u)}" rel="noopener">${LNK[k]}</a>`).join("")}
+        ${e.lankar.youtube ? `<a class="btn" href="${esc(e.lankar.youtube)}" rel="noopener">Se på YouTube</a>` : ""}
+        ${ljud(e) ? `<a class="btn line" href="${esc(ljud(e))}" rel="noopener">Lyssna på avsnittet</a>` : PODD.alla ? `<a class="btn line" href="${esc(PODD.alla)}" rel="noopener">Lyssna på podden</a>` : ""}
         ${e.amnen.map(a => `<a class="follow" href="${AMNE[a][0]}">${AMNE[a][1]} →</a>`).join("")}
       </div>
     </div>

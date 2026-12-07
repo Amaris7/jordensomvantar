@@ -1,5 +1,13 @@
 {
-  "_om": "Avsnitten på startsidan. Fyll i länkarna när de finns; tomma länkar visas inte. 'amnen' kopplar avsnittet till bevakningssidor (gruvkartan, amoc).",
+  "_om": "Avsnitten på startsidan och avsnittssidan. Fyll i länkarna när de finns; tomma länkar visas inte. 'lankar.youtube' gör hela avsnittskortet klickbart. 'amnen' kopplar avsnittet till bevakningssidor (gruvkartan, amoc). 'podd' är poddens egna sidor på varje plattform (inte enskilda avsnitt); 'alla' är en sida som samlar alla plattformar, om du har en.",
+  "podd": {
+    "alla": "https://poddtoppen.se/podcast/6827491141/jorden-som-vantar",
+    "spotify": "",
+    "apple": "https://podcasts.apple.com/se/podcast/jorden-som-v%C3%A4ntar/id6827491141",
+    "podbean": "https://jordensomvantar.podbean.com",
+    "youtube": "https://www.youtube.com/@JordenSomV%C3%A4ntar",
+    "rss": "https://feed.podbean.com/jordensomvantar/feed.xml"
+  },
   "avsnitt": [
     {
       "nr": 3,
@@ -13,7 +21,7 @@
         "gruvkartan"
       ],
       "lankar": {
-        "youtube": "",
+        "youtube": "https://youtu.be/XamCIUXb-vc",
         "spotify": "",
         "apple": "",
         "podbean": ""
@@ -31,15 +39,15 @@
         "amoc"
       ],
       "lankar": {
-        "youtube": "",
+        "youtube": "https://youtu.be/6IHxneIm38g",
         "spotify": "",
-        "apple": "",
-        "podbean": ""
+        "apple": "https://podcasts.apple.com/se/podcast/ola-kal%C3%A9n-smhi-kan-amoc-kollapsa-och-vad-betyder-det/id6827491141?i=1000801169142",
+        "podbean": "https://jordensomvantar.podbean.com/e/ola-kalen-smhi-kan-amoc-kollapsa-%e2%80%93-och-vad-betyder-det-for-norden/"
       }
     },
     {
       "nr": 1,
-      "titel": "Samtal med klimatforskaren Erik Kjellström",
+      "titel": "Därför är det högsta klimatscenariot inte längre troligt",
       "gast": "Erik Kjellström",
       "roll": "professor i klimatologi vid SMHI",
       "manad": "oktober 2026",
@@ -49,10 +57,10 @@
         "klimatmodeller"
       ],
       "lankar": {
-        "youtube": "",
+        "youtube": "https://youtu.be/CJmHHi_DZow",
         "spotify": "",
-        "apple": "",
-        "podbean": ""
+        "apple": "https://podcasts.apple.com/se/podcast/erik-kjellstr%C3%B6m-smhi-d%C3%A4rf%C3%B6r-%C3%A4r-det-h%C3%B6gsta-klimatscenariot/id6827491141?i=1000798327286",
+        "podbean": "https://jordensomvantar.podbean.com/e/erik-kjellstrom-smhi-darfor-ar-det-hogsta-klimatscenariot-inte-langre-troligt/"
       }
     }
   ]
